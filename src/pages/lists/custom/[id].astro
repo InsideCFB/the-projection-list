@@ -1,0 +1,75 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getListMovieIds, getUserList } from '../../../lib/lists';
+import { getMovieStatusesForUser } from '../../../lib/movie-status';
+import { getMovie, posterUrl, yearFromDate } from '../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const listId = Astro.params.id;
+if (!listId) return Astro.redirect('/lists');
+
+const list = await getUserList(user.id, listId);
+if (!list) return Astro.redirect('/lists');
+
+const movieIds = await getListMovieIds(listId);
+const statuses = await getMovieStatusesForUser(user.id, movieIds);
+
+const movies = (
+  await Promise.all(
+    movieIds.map(async (id) => {
+      try {
+        return await getMovie(id);
+      } catch {
+        return null;
+      }
+    }),
+  )
+).filter((movie) => movie !== null);
+---
+
+<Layout title={list.name}>
+  <section class="hero">
+    <h1>{list.name}</h1>
+    <p>
+      <a href="/lists">← All lists</a>
+    </p>
+  </section>
+
+  {
+    movies.length === 0 ? (
+      <div class="empty-state">
+        <p>No movies in this list yet. Open a movie page and use “Add to list”.</p>
+      </div>
+    ) : (
+      <ul class="filmography-list">
+        {movies.map((movie) => {
+          const status = statuses.get(movie.id);
+          const poster = posterUrl(movie.poster_path, 'w342');
+          const year = yearFromDate(movie.release_date);
+          return (
+            <li class:list={['filmography-item', status === 'seen' && 'filmography-item--seen']}>
+              <a href={`/movie/${movie.id}`} class="filmography-link">
+                <div class="filmography-poster">
+                  {poster ? <img src={poster} alt="" loading="lazy" /> : <div class="poster-placeholder">No poster</div>}
+                </div>
+                <div class="filmography-copy">
+                  <h3>{movie.title}</h3>
+                  <p>{year ?? 'TBA'}</p>
+                </div>
+              </a>
+              <div class="filmography-status">
+                {status === 'seen' ? (
+                  <span class="status-badge status-badge--seen">Seen</span>
+                ) : (
+                  <span class="status-badge status-badge--unseen">Unseen</span>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</Layout>

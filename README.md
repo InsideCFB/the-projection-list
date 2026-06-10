@@ -2,19 +2,51 @@
 
 A movie discovery website powered by [The Movie Database (TMDB)](https://www.themoviedb.org/) API.
 
-## Status
+Built with [Astro](https://astro.build/) — server-rendered pages so your TMDB token stays on the server.
 
-Early setup — TMDB API integration and site features coming soon.
+## Local setup
 
-## Planned stack
+1. Copy environment variables:
 
-- Web app (TBD)
-- TMDB API for movie metadata, posters, and search
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Add your TMDB read access token to `.env`:
+
+   ```
+   TMDB_READ_ACCESS_TOKEN=...
+   ```
+
+3. Install dependencies and start the dev server:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+4. Open http://localhost:4321
+
+## What’s included
+
+- Home page with **Now playing** and **Popular** movie grids
+- **Release calendar** (`/calendar`) with month grid + list toggle
+- **Search** (`/search?q=...`)
+- **Movie detail** pages (`/movie/{id}`)
+- **Accounts** — register at `/register`, sign in at `/login`
+- **Global seen tracking** — mark a movie once; it updates everywhere
+- **Lists** (`/lists`)
+  - Custom lists you create
+  - **Directors** folder — pin Nolan, Fincher, etc.; filmography with seen/unseen
+  - **Best Picture Nominees** by year (2021–2024 seeded)
+- TMDB attribution in the footer
+
+Local data is stored in `data/projection-list.db` (SQLite). Reset with `npm run db:reset`.
 
 ## TMDB
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-## License
+## Deploy (later)
 
-Private project.
+The app uses Astro’s Node adapter (`output: 'server'`). Vercel, Railway, or any Node host works once you set `TMDB_READ_ACCESS_TOKEN` in production.

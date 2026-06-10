@@ -1,0 +1,27 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getBestPictureYears } from '../../../lib/lists';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const years = await getBestPictureYears();
+---
+
+<Layout title="Best Picture Nominees">
+  <section class="hero">
+    <h1>Best Picture Nominees</h1>
+    <p>Curated Oscar nominee slates by year. Seen status syncs everywhere on the site.</p>
+    <p><a href="/lists">← All lists</a></p>
+  </section>
+
+  <ul class="year-list">
+    {years.map((year) => (
+      <li>
+        <a href={`/lists/best-picture/${year}`} class="year-card">
+          <span>{year}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>

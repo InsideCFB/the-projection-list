@@ -1,0 +1,61 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import FilmographyList from '../../../components/FilmographyList.astro';
+import { getPinnedDirectors } from '../../../lib/lists';
+import { getMovieStatusesForUser } from '../../../lib/movie-status';
+import { getPerson, getPersonDirectedMovies } from '../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const personId = Number(Astro.params.personId);
+if (!Number.isFinite(personId)) return Astro.redirect('/lists/directors');
+
+const pinned = await getPinnedDirectors(user.id);
+const isPinned = pinned.some((row) => row.personId === personId);
+
+let personName = pinned.find((row) => row.personId === personId)?.personName ?? 'Director';
+let movies: Awaited<ReturnType<typeof getPersonDirectedMovies>> = [];
+
+try {
+  const person = await getPerson(personId);
+  personName = person.name;
+  movies = await getPersonDirectedMovies(personId);
+} catch {
+  return Astro.redirect('/lists/directors');
+}
+
+const statuses = await getMovieStatusesForUser(
+  user.id,
+  movies.map((movie) => movie.id),
+);
+const seenCount = movies.filter((movie) => statuses.get(movie.id) === 'seen').length;
+const showUnseenOnly = Astro.url.searchParams.get('filter') === 'unseen';
+---
+
+<Layout title={personName}>
+  <section class="hero">
+    <h1>{personName}</h1>
+    <p>
+      {seenCount} of {movies.length} directed films marked seen.
+      <a href="/lists/directors">← Directors</a>
+    </p>
+    <div class="movie-actions-row">
+      <a
+        class:list={['button button-secondary button-small', !showUnseenOnly && 'is-active']}
+        href={`/lists/directors/${personId}`}
+      >
+        All
+      </a>
+      <a
+        class:list={['button button-secondary button-small', showUnseenOnly && 'is-active']}
+        href={`/lists/directors/${personId}?filter=unseen`}
+      >
+        Unseen only
+      </a>
+    </div>
+    {!isPinned ? <p class="movie-actions-note">Pin this director from the directors hub to keep them in your folder.</p> : null}
+  </section>
+
+  <FilmographyList movies={movies} statuses={statuses} showUnseenOnly={showUnseenOnly} />
+</Layout>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['brand-logo', compact && 'brand-logo--compact']} aria-hidden="true">
+  <span class="brand-logo-cell">T</span>
+  <span class="brand-logo-cell">P</span>
+  <span class="brand-logo-cell">L</span>
+</div>

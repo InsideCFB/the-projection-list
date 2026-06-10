@@ -1,0 +1,53 @@
+---
+import type { MovieSummary } from '../lib/tmdb';
+import { formatReleaseHeading } from '../lib/calendar';
+import { posterUrl } from '../lib/tmdb';
+
+interface Props {
+  dates: string[];
+  moviesByDate: Map<string, MovieSummary[]>;
+}
+
+const { dates, moviesByDate } = Astro.props;
+---
+
+<div class="release-list">
+  {
+    dates.length === 0 ? (
+      <div class="empty-state">
+        <p>No releases found for this month.</p>
+      </div>
+    ) : (
+      dates.map((date) => {
+        const movies = moviesByDate.get(date) ?? [];
+        return (
+          <section class="release-list-day" id={date}>
+            <h2 class="release-list-date">{formatReleaseHeading(date)}</h2>
+            <ul class="release-list-items">
+              {movies.map((movie) => {
+                const poster = posterUrl(movie.poster_path, 'w342');
+                return (
+                  <li>
+                    <a href={`/movie/${movie.id}`} class="release-list-item">
+                      <div class="release-list-poster">
+                        {poster ? (
+                          <img src={poster} alt="" loading="lazy" width="342" height="513" />
+                        ) : (
+                          <div class="poster-placeholder">No poster</div>
+                        )}
+                      </div>
+                      <div>
+                        <h3>{movie.title}</h3>
+                        {movie.vote_average > 0 ? <p>★ {movie.vote_average.toFixed(1)} on TMDB</p> : null}
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })
+    )
+  }
+</div>

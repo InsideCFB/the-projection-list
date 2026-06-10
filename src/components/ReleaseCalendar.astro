@@ -1,0 +1,62 @@
+---
+import type { CalendarDay, ReleaseScope } from '../lib/calendar';
+import type { MovieSummary } from '../lib/tmdb';
+import { calendarPageUrl, getWeekdayLabels } from '../lib/calendar';
+
+interface Props {
+  days: CalendarDay[];
+  moviesByDate: Map<string, MovieSummary[]>;
+  year: number;
+  month: number;
+  scope: ReleaseScope;
+  maxVisible?: number;
+}
+
+const { days, moviesByDate, year, month, scope, maxVisible = 4 } = Astro.props;
+const weekdayLabels = getWeekdayLabels();
+---
+
+<div class="release-calendar" role="grid" aria-label="Movie release calendar">
+  <div class="calendar-weekdays" role="row">
+    {weekdayLabels.map((label) => <div class="calendar-weekday" role="columnheader">{label}</div>)}
+  </div>
+
+  <div class="calendar-grid">
+    {
+      days.map((day) => {
+        const releases = moviesByDate.get(day.iso) ?? [];
+        const hiddenCount = Math.max(0, releases.length - maxVisible);
+        const visible = releases.slice(0, maxVisible);
+
+        return (
+          <div
+            class:list={['calendar-day', !day.inMonth && 'calendar-day--muted', day.isToday && 'calendar-day--today']}
+            role="gridcell"
+            aria-label={day.iso}
+          >
+            <div class="calendar-day-header">
+              <span class="calendar-day-number">{day.day}</span>
+              {releases.length > 0 ? <span class="calendar-day-count">{releases.length}</span> : null}
+            </div>
+
+            <div class="calendar-day-events">
+              {visible.map((movie) => (
+                <a href={`/movie/${movie.id}`} class="calendar-event" title={movie.title}>
+                  {movie.title}
+                </a>
+              ))}
+              {hiddenCount > 0 ? (
+                <a
+                  href={`${calendarPageUrl(year, month, 'list', scope)}#${day.iso}`}
+                  class="calendar-event calendar-event--more"
+                >
+                  +{hiddenCount} more
+                </a>
+              ) : null}
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</div>

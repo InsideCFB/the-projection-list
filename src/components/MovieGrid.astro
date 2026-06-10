@@ -1,0 +1,14 @@
+---
+import type { MovieSummary } from '../lib/tmdb';
+import MovieCard from './MovieCard.astro';
+
+interface Props {
+  movies: MovieSummary[];
+}
+
+const { movies } = Astro.props;
+---
+
+<div class="movie-grid">
+  {movies.map((movie) => <MovieCard movie={movie} />)}
+</div>

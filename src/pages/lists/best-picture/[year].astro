@@ -1,0 +1,118 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getBestPictureNomineesForYear } from '../../../lib/lists';
+import { getMovieStatusesForUser } from '../../../lib/movie-status';
+import { posterUrl, yearFromDate } from '../../../lib/tmdb';
+import type { MovieStatus } from '../../../lib/db/schema';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const year = Number(Astro.params.year);
+if (!Number.isFinite(year)) return Astro.redirect('/lists/best-picture');
+
+const nominees = await getBestPictureNomineesForYear(year);
+if (nominees.length === 0) return Astro.redirect('/lists/best-picture');
+
+const movieIds = nominees.map((row) => row.movieId);
+const statuses = await getMovieStatusesForUser(user.id, movieIds);
+const seenCount = movieIds.filter((id) => statuses.get(id) === 'seen').length;
+const showUnseenOnly = Astro.url.searchParams.get('filter') === 'unseen';
+
+const visible = showUnseenOnly
+  ? nominees.filter((row) => statuses.get(row.movieId) !== 'seen')
+  : nominees;
+---
+
+<Layout title={`Best Picture ${year}`}>
+  <section class="hero">
+    <h1>Best Picture · {year}</h1>
+    <p>
+      {seenCount} of {nominees.length} nominees seen.
+      <a href="/lists/best-picture">← All years</a>
+    </p>
+    <div class="movie-actions-row">
+      <a
+        class:list={['button button-secondary button-small', !showUnseenOnly && 'is-active']}
+        href={`/lists/best-picture/${year}`}
+      >
+        All
+      </a>
+      <a
+        class:list={['button button-secondary button-small', showUnseenOnly && 'is-active']}
+        href={`/lists/best-picture/${year}?filter=unseen`}
+      >
+        Unseen only
+      </a>
+    </div>
+  </section>
+
+  {
+    visible.length === 0 ? (
+      <div class="empty-state">
+        <p>You have seen every nominee for {year}.</p>
+      </div>
+    ) : (
+      <ul class="filmography-list">
+        {visible.map((nominee) => {
+          const status: MovieStatus | undefined = statuses.get(nominee.movieId);
+          return (
+            <li
+              class:list={['filmography-item', status === 'seen' && 'filmography-item--seen']}
+              data-movie-status-root
+              data-movie-id={nominee.movieId}
+            >
+              <a href={`/movie/${nominee.movieId}`} class="filmography-link">
+                <div class="filmography-copy">
+                  <h3>{nominee.title}</h3>
+                  <p>{year}</p>
+                </div>
+              </a>
+              <div class="filmography-status">
+                {status === 'seen' ? (
+                  <span class="status-badge status-badge--seen">Seen</span>
+                ) : (
+                  <span class="status-badge status-badge--unseen">Unseen</span>
+                )}
+                <button type="button" class="button button-secondary button-small" data-toggle-seen>
+                  {status === 'seen' ? 'Mark unseen' : 'Mark seen'}
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</Layout>
+
+<script>
+  async function toggleSeen(movieId: number, button: HTMLButtonElement) {
+    const root = button.closest('[data-movie-status-root]');
+    const badge = root?.querySelector('.status-badge');
+    const isSeen = badge?.classList.contains('status-badge--seen');
+    const nextStatus = isSeen ? null : 'seen';
+
+    const response = await fetch(`/api/movies/${movieId}/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: nextStatus }),
+    });
+
+    if (!response.ok) {
+      window.location.href = '/login';
+      return;
+    }
+
+    window.location.reload();
+  }
+
+  document.querySelectorAll('[data-toggle-seen]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const root = button.closest('[data-movie-status-root]');
+      const movieId = Number(root?.getAttribute('data-movie-id'));
+      if (!Number.isFinite(movieId)) return;
+      toggleSeen(movieId, button as HTMLButtonElement);
+    });
+  });
+</script>

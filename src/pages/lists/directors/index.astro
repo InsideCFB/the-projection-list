@@ -1,0 +1,62 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { FEATURED_DIRECTORS, getPinnedDirectors } from '../../../lib/lists';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const pinned = await getPinnedDirectors(user.id);
+const pinnedIds = new Set(pinned.map((row) => row.personId));
+---
+
+<Layout title="Directors">
+  <section class="hero">
+    <h1>Directors</h1>
+    <p>
+      Pin directors you follow. Each director page shows their full filmography with global seen
+      tracking.
+    </p>
+    <p><a href="/lists">← All lists</a></p>
+  </section>
+
+  {
+    pinned.length > 0 ? (
+      <section class="list-section">
+        <h2 class="section-title">Your directors</h2>
+        <ul class="simple-list">
+          {pinned.map((director) => (
+            <li>
+              <a href={`/lists/directors/${director.personId}`}>{director.personName}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : (
+      <div class="empty-state">
+        <p>Pin a director below to get started.</p>
+      </div>
+    )
+  }
+
+  <section class="list-section">
+    <h2 class="section-title">Add a director</h2>
+    <div class="folder-grid">
+      {FEATURED_DIRECTORS.map((director) => (
+        <div class="folder-card folder-card--static">
+          <span class="folder-label">{director.name}</span>
+          {pinnedIds.has(director.id) ? (
+            <a class="button button-secondary button-small" href={`/lists/directors/${director.id}`}>
+              View
+            </a>
+          ) : (
+            <form method="post" action="/api/directors/pin">
+              <input type="hidden" name="personId" value={director.id} />
+              <input type="hidden" name="personName" value={director.name} />
+              <button class="button button-secondary button-small" type="submit">Pin</button>
+            </form>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

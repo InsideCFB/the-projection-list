@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MovieGrid from '../components/MovieGrid.astro';
+import { searchMovies } from '../lib/tmdb';
+
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+let results = [] as Awaited<ReturnType<typeof searchMovies>>['results'];
+let errorMessage: string | null = null;
+
+if (query) {
+  try {
+    const data = await searchMovies(query);
+    results = data.results;
+  } catch (error) {
+    errorMessage = error instanceof Error ? error.message : 'Search failed.';
+  }
+}
+---
+
+<Layout title={query ? `Search: ${query}` : 'Search'} description={`Search results for ${query || 'movies'}.`}>
+  <section class="hero">
+    <h1>Search</h1>
+    <p>{query ? `Results for “${query}”` : 'Enter a movie title in the header to search TMDB.'}</p>
+  </section>
+
+  {
+    errorMessage ? (
+      <div class="error-state">
+        <p>{errorMessage}</p>
+      </div>
+    ) : !query ? (
+      <div class="empty-state">
+        <p>Try “Dune”, “Paddington”, or any title you’re curious about.</p>
+      </div>
+    ) : results.length === 0 ? (
+      <div class="empty-state">
+        <p>No movies found for “{query}”.</p>
+      </div>
+    ) : (
+      <section class="section">
+        <MovieGrid movies={results.slice(0, 24)} />
+      </section>
+    )
+  }
+</Layout>

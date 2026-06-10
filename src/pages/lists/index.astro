@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getBestPictureYears, getPinnedDirectors, getUserLists } from '../../lib/lists';
+
+const user = Astro.locals.user;
+if (!user) {
+  return Astro.redirect('/login');
+}
+
+const [customLists, pinnedDirectors, bpYears] = await Promise.all([
+  getUserLists(user.id),
+  getPinnedDirectors(user.id),
+  getBestPictureYears(),
+]);
+---
+
+<Layout title="My Lists">
+  <section class="hero">
+    <h1>Lists</h1>
+    <p>
+      Seen status is global — mark a movie once and it updates everywhere: custom lists, directors,
+      and Best Picture nominees.
+    </p>
+  </section>
+
+  <section class="list-section">
+    <div class="section-header">
+      <h2 class="section-title">Curated</h2>
+    </div>
+    <div class="folder-grid">
+      <a href="/lists/directors" class="folder-card">
+        <span class="folder-label">Directors</span>
+        <span class="folder-meta">{pinnedDirectors.length} pinned</span>
+      </a>
+      <a href="/lists/best-picture" class="folder-card">
+        <span class="folder-label">Best Picture Nominees</span>
+        <span class="folder-meta">{bpYears.length} years</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="list-section">
+    <div class="section-header">
+      <h2 class="section-title">Your lists</h2>
+    </div>
+
+    <form method="post" action="/api/lists" class="inline-form">
+      <input class="search-input" type="text" name="name" placeholder="New list name…" required />
+      <button class="button" type="submit">Create list</button>
+    </form>
+
+    {
+      customLists.length === 0 ? (
+        <div class="empty-state" style="margin-top: 1rem;">
+          <p>No custom lists yet. Create one above.</p>
+        </div>
+      ) : (
+        <ul class="simple-list">
+          {customLists.map((list) => (
+            <li>
+              <a href={`/lists/custom/${list.id}`}>{list.name}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</Layout>

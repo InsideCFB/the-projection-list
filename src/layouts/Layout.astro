@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import BrandLogo from '../components/BrandLogo.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'The Projection List',
+  description = 'The entire cinematic release schedule — theatrical, home, and trailer dates.',
+} = Astro.props;
+
+const pageTitle = title === 'The Projection List' ? title : `${title} · The Projection List`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="header-leading">
+            <a href="/" class="brand">
+              <BrandLogo />
+              <span class="brand-copy">
+                <span class="brand-mark">The Projection List</span>
+                <span class="brand-tagline">Cinematic release schedule</span>
+              </span>
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+              <a href="/" class:list={['site-nav-link', Astro.url.pathname === '/' && 'is-active']}>Home</a>
+              <a href="/calendar" class:list={['site-nav-link', Astro.url.pathname === '/calendar' && 'is-active']}>
+                Calendar
+              </a>
+              <a
+                href="/lists"
+                class:list={['site-nav-link', Astro.url.pathname.startsWith('/lists') && 'is-active']}
+              >
+                Lists
+              </a>
+            </nav>
+          </div>
+          <div class="header-trailing">
+            {
+              Astro.locals.user ? (
+                <div class="user-menu">
+                  <span class="user-name">{Astro.locals.user.displayName}</span>
+                  <form method="post" action="/api/auth/logout">
+                    <button class="button button-secondary button-small" type="submit">Sign out</button>
+                  </form>
+                </div>
+              ) : (
+                <a class="button button-secondary button-small" href="/login">Sign in</a>
+              )
+            }
+            <form class="search-form" action="/search" method="get" role="search">
+            <input
+              class="search-input"
+              type="search"
+              name="q"
+              placeholder="Search movies…"
+              aria-label="Search movies"
+              value={Astro.url.pathname === '/search' ? Astro.url.searchParams.get('q') ?? '' : ''}
+            />
+              <button class="search-button" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p>
+            This product uses the TMDB API but is not endorsed or certified by TMDB.
+            <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">The Movie Database</a>
+          </p>
+          <p>
+            <a href="https://x.com/ProjectionList" target="_blank" rel="noreferrer">@ProjectionList</a>
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

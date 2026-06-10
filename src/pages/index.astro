@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MovieGrid from '../components/MovieGrid.astro';
+import { getNowPlayingMovies, getPopularMovies } from '../lib/tmdb';
+
+let popular = { results: [] as Awaited<ReturnType<typeof getPopularMovies>>['results'] };
+let nowPlaying = { results: [] as Awaited<ReturnType<typeof getNowPlayingMovies>>['results'] };
+let errorMessage: string | null = null;
+
+try {
+  [popular, nowPlaying] = await Promise.all([getPopularMovies(), getNowPlayingMovies()]);
+} catch (error) {
+  errorMessage = error instanceof Error ? error.message : 'Could not load movies from TMDB.';
+}
+---
+
+<Layout>
+  <section class="hero">
+    <h1>What’s on your list?</h1>
+    <p>
+      Browse what’s in theaters and what everyone’s talking about. Search any title, open a
+      movie page, and start building your projection list.
+    </p>
+  </section>
+
+  {
+    errorMessage ? (
+      <div class="error-state">
+        <p>{errorMessage}</p>
+        <p>Check that <code>TMDB_READ_ACCESS_TOKEN</code> is set in your <code>.env</code> file.</p>
+      </div>
+    ) : (
+      <>
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Now playing</h2>
+          </div>
+          <MovieGrid movies={nowPlaying.results.slice(0, 12)} />
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Popular</h2>
+          </div>
+          <MovieGrid movies={popular.results.slice(0, 12)} />
+        </section>
+      </>
+    )
+  }
+</Layout>

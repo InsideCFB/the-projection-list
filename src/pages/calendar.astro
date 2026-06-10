@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ReleaseCalendar from '../components/ReleaseCalendar.astro';
+import ReleaseList from '../components/ReleaseList.astro';
+import {
+  buildCalendarGrid,
+  calendarPageUrl,
+  formatMonthLabel,
+  getMonthRange,
+  groupMoviesByDate,
+  isMajorRelease,
+  parseMonthParam,
+  parseScopeParam,
+  parseViewParam,
+  shiftMonth,
+  sortedReleaseDates,
+} from '../lib/calendar';
+import { getMoviesReleasingBetween } from '../lib/tmdb';
+
+const { year, month } = parseMonthParam(Astro.url.searchParams.get('month'));
+const view = parseViewParam(Astro.url.searchParams.get('view'));
+const scope = parseScopeParam(Astro.url.searchParams.get('scope'));
+const { start, end } = getMonthRange(year, month);
+const prev = shiftMonth(year, month, -1);
+const next = shiftMonth(year, month, 1);
+const monthLabel = formatMonthLabel(year, month);
+const calendarDays = buildCalendarGrid(year, month);
+
+let movies: Awaited<ReturnType<typeof getMoviesReleasingBetween>> = [];
+let errorMessage: string | null = null;
+
+try {
+  const fetched = await getMoviesReleasingBetween(start, end, {
+    wideTheatrical: scope === 'major',
+  });
+  const inMonth = fetched.filter((movie) => movie.release_date >= start && movie.release_date <= end);
+  movies = scope === 'major' ? inMonth.filter(isMajorRelease) : inMonth;
+} catch (error) {
+  errorMessage = error instanceof Error ? error.message : 'Could not load release calendar.';
+}
+
+const moviesByDate = groupMoviesByDate(movies);
+const releaseDates = sortedReleaseDates(moviesByDate);
+const totalReleases = movies.length;
+const scopeSummary =
+  scope === 'major'
+    ? 'Major releases — wide theatrical, with strong TMDB buzz or ratings.'
+    : 'All releases — every US title with at least one TMDB rating.';
+---
+
+<Layout
+  title="Release Calendar"
+  description={`US movie release calendar for ${monthLabel}.`}
+>
+  <section class="hero calendar-hero">
+    <h1>Release calendar</h1>
+    <p>
+      See what opens when — calendar view or a scrollable release list, sorted by date.
+      Toggle <strong>Major</strong> for the mainstream stuff most people care about, or
+      <strong>All</strong> for the full list.
+    </p>
+  </section>
+
+  <section class="calendar-toolbar">
+    <div class="calendar-nav">
+      <a class="button button-secondary" href={calendarPageUrl(prev.year, prev.month, view, scope)}>
+        ← Previous
+      </a>
+      <h2 class="calendar-month-label">{monthLabel}</h2>
+      <a class="button button-secondary" href={calendarPageUrl(next.year, next.month, view, scope)}>
+        Next →
+      </a>
+    </div>
+
+    <div class="calendar-controls">
+      <div class="view-toggle" role="tablist" aria-label="Release scope">
+        <a
+          class:list={['view-toggle-btn', scope === 'major' && 'is-active']}
+          href={calendarPageUrl(year, month, view, 'major')}
+          role="tab"
+          aria-selected={scope === 'major'}
+        >
+          Major
+        </a>
+        <a
+          class:list={['view-toggle-btn', scope === 'all' && 'is-active']}
+          href={calendarPageUrl(year, month, view, 'all')}
+          role="tab"
+          aria-selected={scope === 'all'}
+        >
+          All
+        </a>
+      </div>
+
+      <div class="view-toggle" role="tablist" aria-label="Calendar view">
+        <a
+          class:list={['view-toggle-btn', view === 'calendar' && 'is-active']}
+          href={calendarPageUrl(year, month, 'calendar', scope)}
+          role="tab"
+          aria-selected={view === 'calendar'}
+        >
+          Calendar
+        </a>
+        <a
+          class:list={['view-toggle-btn', view === 'list' && 'is-active']}
+          href={calendarPageUrl(year, month, 'list', scope)}
+          role="tab"
+          aria-selected={view === 'list'}
+        >
+          List
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <p class="calendar-summary">
+    {totalReleases} release{totalReleases === 1 ? '' : 's'} in {monthLabel}. {scopeSummary}
+  </p>
+
+  {
+    errorMessage ? (
+      <div class="error-state">
+        <p>{errorMessage}</p>
+      </div>
+    ) : totalReleases === 0 ? (
+      <div class="empty-state">
+        <p>No releases match this filter for {monthLabel}.</p>
+        {scope === 'major' ? (
+          <p>
+            <a class="button button-secondary" href={calendarPageUrl(year, month, view, 'all')}>
+              Show all releases
+            </a>
+          </p>
+        ) : null}
+      </div>
+    ) : view === 'list' ? (
+      <ReleaseList dates={releaseDates} moviesByDate={moviesByDate} />
+    ) : (
+      <ReleaseCalendar
+        days={calendarDays}
+        moviesByDate={moviesByDate}
+        year={year}
+        month={month}
+        scope={scope}
+      />
+    )
+  }
+</Layout>

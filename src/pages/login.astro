@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+if (Astro.locals.user) {
+  return Astro.redirect('/lists');
+}
+
+const error = Astro.url.searchParams.get('error');
+---
+
+<Layout title="Sign in">
+  <section class="auth-panel">
+    <h1>Sign in</h1>
+    {error ? <p class="auth-error">Invalid email or password.</p> : null}
+    <form method="post" action="/api/auth/login" class="auth-form">
+      <label>
+        Email
+        <input class="search-input" type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>
+        Password
+        <input class="search-input" type="password" name="password" required autocomplete="current-password" />
+      </label>
+      <button class="button" type="submit">Sign in</button>
+    </form>
+    <p class="auth-footnote">
+      No account? <a href="/register">Create one</a>
+    </p>
+  </section>
+</Layout>

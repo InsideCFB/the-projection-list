@@ -1,0 +1,88 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MovieActions from '../../components/MovieActions.astro';
+import { getUserLists } from '../../lib/lists';
+import { getMovieStatus } from '../../lib/movie-status';
+import { formatRuntime, getMovie, posterUrl, yearFromDate } from '../../lib/tmdb';
+
+const id = Number(Astro.params.id);
+
+if (!Number.isFinite(id)) {
+  return Astro.redirect('/');
+}
+
+let movie: Awaited<ReturnType<typeof getMovie>> | null = null;
+let errorMessage: string | null = null;
+
+try {
+  movie = await getMovie(id);
+} catch {
+  errorMessage = 'Movie not found or TMDB is unavailable.';
+}
+
+const user = Astro.locals.user;
+const [statusRow, userLists] = movie && user
+  ? await Promise.all([getMovieStatus(user.id, movie.id), getUserLists(user.id)])
+  : [null, []];
+
+const poster = movie ? posterUrl(movie.poster_path, 'w780') : null;
+const backdrop = movie ? posterUrl(movie.backdrop_path, 'w1280') : null;
+const year = movie ? yearFromDate(movie.release_date) : null;
+const runtime = movie ? formatRuntime(movie.runtime) : null;
+---
+
+{
+  movie ? (
+    <Layout title={movie.title} description={movie.overview || `Details for ${movie.title}.`}>
+      {backdrop ? (
+        <div class="detail-backdrop">
+          <img src={backdrop} alt="" />
+        </div>
+      ) : null}
+
+      <article class="movie-detail">
+        <div class="movie-detail-poster">
+          {poster ? (
+            <img src={poster} alt={`${movie.title} poster`} width="780" height="1170" />
+          ) : (
+            <div class="poster-placeholder">No poster available</div>
+          )}
+        </div>
+
+        <div>
+          <h1 class="detail-title">{movie.title}</h1>
+          {movie.tagline ? <p class="detail-tagline">{movie.tagline}</p> : null}
+
+          <div class="detail-facts">
+            {year ? <span class="fact-pill">{year}</span> : null}
+            {runtime ? <span class="fact-pill">{runtime}</span> : null}
+            {movie.vote_average > 0 ? <span class="fact-pill">★ {movie.vote_average.toFixed(1)}</span> : null}
+            {movie.genres.map((genre) => (
+              <span class="fact-pill">{genre.name}</span>
+            ))}
+          </div>
+
+          <MovieActions
+            movieId={movie.id}
+            user={user}
+            status={statusRow?.status ?? null}
+            lists={userLists.map((list) => ({ id: list.id, name: list.name }))}
+          />
+
+          {movie.overview ? <p class="detail-overview">{movie.overview}</p> : null}
+
+          <p style="margin-top: 1.5rem;">
+            <a class="button button-secondary" href="/search">Back to search</a>
+          </p>
+        </div>
+      </article>
+    </Layout>
+  ) : (
+    <Layout title="Movie not found">
+      <div class="error-state">
+        <p>{errorMessage}</p>
+        <p><a class="button button-secondary" href="/">Return home</a></p>
+      </div>
+    </Layout>
+  )
+}

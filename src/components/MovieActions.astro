@@ -1,0 +1,113 @@
+---
+import type { User } from '../lib/db/schema';
+import type { MovieStatus } from '../lib/db/schema';
+
+interface ListOption {
+  id: string;
+  name: string;
+}
+
+interface Props {
+  movieId: number;
+  user: User | null;
+  status: MovieStatus | null;
+  lists: ListOption[];
+}
+
+const { movieId, user, status, lists } = Astro.props;
+---
+
+<div class="movie-actions" data-movie-actions data-movie-id={movieId}>
+  {
+    !user ? (
+      <p class="movie-actions-note">
+        <a href="/login">Sign in</a> to track seen status and save lists.
+      </p>
+    ) : (
+      <>
+        <div class="movie-actions-row">
+          <button
+            type="button"
+            class:list={['button', status === 'seen' ? 'button-secondary' : '']}
+            data-status-btn="seen"
+          >
+            {status === 'seen' ? '✓ Seen' : 'Mark seen'}
+          </button>
+          <button
+            type="button"
+            class:list={['button button-secondary', status === 'want' && 'is-active']}
+            data-status-btn="want"
+          >
+            {status === 'want' ? 'On watchlist' : 'Want to watch'}
+          </button>
+        </div>
+
+        {
+          lists.length > 0 ? (
+            <form class="movie-actions-row" method="post" action={`/api/lists/${lists[0]?.id}/movies`}>
+              <label class="sr-only" for="list-picker">Add to list</label>
+              <select id="list-picker" name="listId" class="search-input" data-list-picker>
+                {lists.map((list) => (
+                  <option value={list.id}>{list.name}</option>
+                ))}
+              </select>
+              <input type="hidden" name="movieId" value={movieId} />
+              <button class="button button-secondary" type="submit" formaction="" data-add-to-list>
+                Add to list
+              </button>
+            </form>
+          ) : (
+            <p class="movie-actions-note">
+              <a href="/lists">Create a list</a> to save this movie.
+            </p>
+          )
+        }
+      </>
+    )
+  }
+</div>
+
+<script>
+  const root = document.querySelector('[data-movie-actions]');
+  if (!root) {
+    /* no-op */
+  } else {
+    const movieId = Number(root.getAttribute('data-movie-id'));
+
+    root.querySelectorAll('[data-status-btn]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const target = button.getAttribute('data-status-btn');
+        const isActive =
+          (target === 'seen' && button.textContent?.includes('✓')) ||
+          (target === 'want' && button.classList.contains('is-active'));
+        const nextStatus = isActive ? null : target;
+
+        const response = await fetch(`/api/movies/${movieId}/status`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: nextStatus }),
+        });
+
+        if (!response.ok) {
+          window.location.href = '/login';
+          return;
+        }
+
+        window.location.reload();
+      });
+    });
+
+    const picker = root.querySelector('[data-list-picker]') as HTMLSelectElement | null;
+    const addButton = root.querySelector('[data-add-to-list]') as HTMLButtonElement | null;
+    const form = root.querySelector('form');
+
+    if (picker && addButton && form) {
+      addButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        const listId = picker.value;
+        form.action = `/api/lists/${listId}/movies`;
+        form.submit();
+      });
+    }
+  }
+</script>

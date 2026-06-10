@@ -1,0 +1,31 @@
+---
+import type { MovieSummary } from '../lib/tmdb';
+import { posterUrl, yearFromDate } from '../lib/tmdb';
+
+interface Props {
+  movie: MovieSummary;
+}
+
+const { movie } = Astro.props;
+const poster = posterUrl(movie.poster_path, 'w500');
+const year = yearFromDate(movie.release_date);
+---
+
+<a href={`/movie/${movie.id}`} class="movie-card">
+  <div class="poster-frame">
+    {
+      poster ? (
+        <img src={poster} alt={`${movie.title} poster`} loading="lazy" width="500" height="750" />
+      ) : (
+        <div class="poster-placeholder">No poster</div>
+      )
+    }
+  </div>
+  <div class="movie-meta">
+    <h3>{movie.title}</h3>
+    <p>
+      {year ?? 'Unknown year'}
+      {movie.vote_average > 0 ? ` · ★ ${movie.vote_average.toFixed(1)}` : ''}
+    </p>
+  </div>
+</a>

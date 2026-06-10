@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+if (Astro.locals.user) {
+  return Astro.redirect('/lists');
+}
+
+const error = Astro.url.searchParams.get('error');
+const errorMessage =
+  error === 'exists'
+    ? 'An account with that email already exists.'
+    : error === 'invalid'
+      ? 'Use a valid email and a password with at least 8 characters.'
+      : null;
+---
+
+<Layout title="Create account">
+  <section class="auth-panel">
+    <h1>Create account</h1>
+    {errorMessage ? <p class="auth-error">{errorMessage}</p> : null}
+    <form method="post" action="/api/auth/register" class="auth-form">
+      <label>
+        Display name
+        <input class="search-input" type="text" name="displayName" autocomplete="name" />
+      </label>
+      <label>
+        Email
+        <input class="search-input" type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>
+        Password
+        <input
+          class="search-input"
+          type="password"
+          name="password"
+          required
+          minlength="8"
+          autocomplete="new-password"
+        />
+      </label>
+      <button class="button" type="submit">Create account</button>
+    </form>
+    <p class="auth-footnote">
+      Already have an account? <a href="/login">Sign in</a>
+    </p>
+  </section>
+</Layout>
