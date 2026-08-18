@@ -53,6 +53,12 @@ const pageTitle = title === 'The Projection List' ? title : `${title} · The Pro
               >
                 Lists
               </a>
+              <a
+                href="/watchlist"
+                class:list={['site-nav-link', Astro.url.pathname.startsWith('/watchlist') && 'is-active']}
+              >
+                Watchlist
+              </a>
             </nav>
           </div>
           <div class="header-trailing">

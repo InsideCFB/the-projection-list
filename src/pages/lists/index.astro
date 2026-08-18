@@ -12,6 +12,9 @@ const [customLists, pinnedDirectors, bpYears] = await Promise.all([
   getPinnedDirectors(user.id),
   getBestPictureYears(),
 ]);
+
+const yours = customLists.filter((list) => list.role === 'owner');
+const shared = customLists.filter((list) => list.role === 'collaborator');
 ---
 
 <Layout title="My Lists">
@@ -19,7 +22,7 @@ const [customLists, pinnedDirectors, bpYears] = await Promise.all([
     <h1>Lists</h1>
     <p>
       Seen status is global — mark a movie once and it updates everywhere: custom lists, directors,
-      and Best Picture nominees.
+      and Best Picture nominees. Invite a friend onto a list to see who has seen what.
     </p>
   </section>
 
@@ -36,6 +39,10 @@ const [customLists, pinnedDirectors, bpYears] = await Promise.all([
         <span class="folder-label">Best Picture Nominees</span>
         <span class="folder-meta">{bpYears.length} years</span>
       </a>
+      <a href="/watchlist" class="folder-card">
+        <span class="folder-label">All list movies</span>
+        <span class="folder-meta">Every title across your lists</span>
+      </a>
     </div>
   </section>
 
@@ -50,19 +57,40 @@ const [customLists, pinnedDirectors, bpYears] = await Promise.all([
     </form>
 
     {
-      customLists.length === 0 ? (
+      yours.length === 0 ? (
         <div class="empty-state" style="margin-top: 1rem;">
           <p>No custom lists yet. Create one above.</p>
         </div>
       ) : (
         <ul class="simple-list">
-          {customLists.map((list) => (
+          {yours.map((list) => (
             <li>
               <a href={`/lists/custom/${list.id}`}>{list.name}</a>
+              {list.memberCount > 1 ? (
+                <span class="list-badge">{list.memberCount} people</span>
+              ) : null}
             </li>
           ))}
         </ul>
       )
     }
   </section>
+
+  {
+    shared.length > 0 ? (
+      <section class="list-section">
+        <div class="section-header">
+          <h2 class="section-title">Shared with you</h2>
+        </div>
+        <ul class="simple-list">
+          {shared.map((list) => (
+            <li>
+              <a href={`/lists/custom/${list.id}`}>{list.name}</a>
+              <span class="list-badge">{list.memberCount} people</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : null
+  }
 </Layout>

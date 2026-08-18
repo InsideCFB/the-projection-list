@@ -1,8 +1,14 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { getListMovieIds, getUserList } from '../../../lib/lists';
-import { getMovieStatusesForUser } from '../../../lib/movie-status';
-import { getMovie, posterUrl, yearFromDate } from '../../../lib/tmdb';
+import {
+  getAccessibleList,
+  getListMembers,
+  getListMovieEntries,
+} from '../../../lib/lists';
+import { getMovieStatusesForUsers } from '../../../lib/movie-status';
+import { getMoviesByIds } from '../../../lib/movie-cache';
+import { posterUrl, yearFromDate } from '../../../lib/tmdb';
+import type { MovieStatus } from '../../../lib/db/schema';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
@@ -10,23 +16,40 @@ if (!user) return Astro.redirect('/login');
 const listId = Astro.params.id;
 if (!listId) return Astro.redirect('/lists');
 
-const list = await getUserList(user.id, listId);
+const list = await getAccessibleList(user.id, listId);
 if (!list) return Astro.redirect('/lists');
 
-const movieIds = await getListMovieIds(listId);
-const statuses = await getMovieStatusesForUser(user.id, movieIds);
+const members = await getListMembers(listId);
+const entries = await getListMovieEntries(listId);
+const movieIds = entries.map((row) => row.movieId);
+const movies = await getMoviesByIds(movieIds);
+const movieById = new Map(movies.map((movie) => [movie.id, movie]));
 
-const movies = (
-  await Promise.all(
-    movieIds.map(async (id) => {
-      try {
-        return await getMovie(id);
-      } catch {
-        return null;
-      }
-    }),
-  )
-).filter((movie) => movie !== null);
+const statusesByUser = await getMovieStatusesForUsers(
+  members.map((member) => member.userId),
+  movieIds,
+);
+
+const isOwner = list.role === 'owner';
+const error = Astro.url.searchParams.get('error');
+const invited = Astro.url.searchParams.get('invited') === '1';
+
+const errorMessage =
+  error === 'notfound'
+    ? 'No account with that email. They need to register first.'
+    : error === 'already'
+      ? 'That person is already on this list.'
+      : error === 'self'
+        ? 'You’re already on this list.'
+        : error === 'forbidden'
+          ? 'You don’t have permission to do that.'
+          : null;
+
+function statusLabel(status: MovieStatus | undefined): string {
+  if (status === 'seen') return 'Seen';
+  if (status === 'want') return 'Want';
+  return 'Unseen';
+}
 ---
 
 <Layout title={list.name}>
@@ -34,7 +57,93 @@ const movies = (
     <h1>{list.name}</h1>
     <p>
       <a href="/lists">← All lists</a>
+      {
+        list.role === 'collaborator' ? (
+          <>
+            {' '}
+            · Shared with you
+          </>
+        ) : members.length > 1 ? (
+          <>
+            {' '}
+            · Shared list
+          </>
+        ) : null
+      }
     </p>
+  </section>
+
+  {
+    errorMessage ? <p class="auth-error">{errorMessage}</p> : null
+  }
+  {
+    invited ? <p class="flash-ok">Invite sent — they’re on the list.</p> : null
+  }
+
+  <section class="list-section">
+    <h2 class="section-title">People</h2>
+    <ul class="people-row">
+      {
+        members.map((member) => (
+          <li class:list={['person-chip', member.userId === user.id && 'person-chip--you']}>
+            <span>
+              {member.userId === user.id ? 'You' : member.displayName}
+              {member.role === 'owner' ? ' · Owner' : ''}
+            </span>
+            {isOwner && member.role !== 'owner' ? (
+              <form method="post" action={`/api/lists/${list.id}/members`} class="chip-form">
+                <input type="hidden" name="intent" value="remove" />
+                <input type="hidden" name="userId" value={member.userId} />
+                <button class="chip-remove" type="submit" aria-label={`Remove ${member.displayName}`}>
+                  ×
+                </button>
+              </form>
+            ) : null}
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      isOwner ? (
+        <form method="post" action={`/api/lists/${list.id}/members`} class="inline-form">
+          <input type="hidden" name="intent" value="invite" />
+          <input
+            class="search-input"
+            type="email"
+            name="email"
+            placeholder="Friend’s email…"
+            required
+            autocomplete="email"
+          />
+          <button class="button button-secondary" type="submit">
+            Invite
+          </button>
+        </form>
+      ) : (
+        <form method="post" action={`/api/lists/${list.id}/members`} class="inline-form">
+          <input type="hidden" name="intent" value="leave" />
+          <button class="button button-secondary" type="submit">
+            Leave list
+          </button>
+        </form>
+      )
+    }
+
+    {
+      isOwner ? (
+        <form
+          method="post"
+          action={`/api/lists/${list.id}/delete`}
+          class="inline-form"
+          onsubmit="return confirm('Delete this list for everyone?');"
+        >
+          <button class="button button-secondary" type="submit">
+            Delete list
+          </button>
+        </form>
+      ) : null
+    }
   </section>
 
   {
@@ -44,27 +153,53 @@ const movies = (
       </div>
     ) : (
       <ul class="filmography-list">
-        {movies.map((movie) => {
-          const status = statuses.get(movie.id);
+        {entries.map((entry) => {
+          const movie = movieById.get(entry.movieId);
+          if (!movie) return null;
+          const yourStatus = statusesByUser.get(user.id)?.get(movie.id);
           const poster = posterUrl(movie.poster_path, 'w342');
           const year = yearFromDate(movie.release_date);
           return (
-            <li class:list={['filmography-item', status === 'seen' && 'filmography-item--seen']}>
+            <li class:list={['filmography-item', yourStatus === 'seen' && 'filmography-item--seen']}>
               <a href={`/movie/${movie.id}`} class="filmography-link">
                 <div class="filmography-poster">
                   {poster ? <img src={poster} alt="" loading="lazy" /> : <div class="poster-placeholder">No poster</div>}
                 </div>
                 <div class="filmography-copy">
                   <h3>{movie.title}</h3>
-                  <p>{year ?? 'TBA'}</p>
+                  <p>
+                    {year ?? 'TBA'}
+                    {entry.addedByName ? ` · Added by ${entry.addedByUserId === user.id ? 'you' : entry.addedByName}` : ''}
+                  </p>
+                  {members.length > 1 ? (
+                    <p class="member-status">
+                      {members.map((member) => {
+                        const status = statusesByUser.get(member.userId)?.get(movie.id);
+                        const name = member.userId === user.id ? 'You' : member.displayName;
+                        return (
+                          <span class:list={['member-status-chip', status === 'seen' && 'is-seen']}>
+                            {name}: {statusLabel(status)}
+                          </span>
+                        );
+                      })}
+                    </p>
+                  ) : (
+                    <p class="member-status">
+                      <span class:list={['member-status-chip', yourStatus === 'seen' && 'is-seen']}>
+                        {statusLabel(yourStatus)}
+                      </span>
+                    </p>
+                  )}
                 </div>
               </a>
               <div class="filmography-status">
-                {status === 'seen' ? (
-                  <span class="status-badge status-badge--seen">Seen</span>
-                ) : (
-                  <span class="status-badge status-badge--unseen">Unseen</span>
-                )}
+                <form method="post" action={`/api/lists/${list.id}/movies`}>
+                  <input type="hidden" name="intent" value="remove" />
+                  <input type="hidden" name="movieId" value={movie.id} />
+                  <button class="button button-secondary button-small" type="submit">
+                    Remove
+                  </button>
+                </form>
               </div>
             </li>
           );

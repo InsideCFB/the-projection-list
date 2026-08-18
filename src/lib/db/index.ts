@@ -32,6 +32,28 @@ CREATE TABLE IF NOT EXISTS sessions (
   expires_at INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS movies (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  overview TEXT NOT NULL DEFAULT '',
+  poster_path TEXT,
+  backdrop_path TEXT,
+  release_date TEXT NOT NULL DEFAULT '',
+  vote_average REAL NOT NULL DEFAULT 0,
+  vote_count INTEGER NOT NULL DEFAULT 0,
+  popularity REAL NOT NULL DEFAULT 0,
+  runtime INTEGER,
+  genres_json TEXT NOT NULL DEFAULT '[]',
+  tagline TEXT,
+  tmdb_status TEXT NOT NULL DEFAULT '',
+  last_refreshed INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS app_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS user_movie_states (
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   movie_id INTEGER NOT NULL,
@@ -48,11 +70,20 @@ CREATE TABLE IF NOT EXISTS lists (
   created_at INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS list_members (
+  list_id TEXT NOT NULL REFERENCES lists(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  role TEXT NOT NULL CHECK (role IN ('owner', 'collaborator')),
+  joined_at INTEGER NOT NULL,
+  PRIMARY KEY (list_id, user_id)
+);
+
 CREATE TABLE IF NOT EXISTS list_movies (
   list_id TEXT NOT NULL REFERENCES lists(id) ON DELETE CASCADE,
   movie_id INTEGER NOT NULL,
   added_at INTEGER NOT NULL,
   sort_order INTEGER NOT NULL DEFAULT 0,
+  added_by_user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
   PRIMARY KEY (list_id, movie_id)
 );
 
@@ -73,6 +104,23 @@ CREATE TABLE IF NOT EXISTS best_picture_nominees (
 );
 `;
 
+function tableColumns(table: string): Set<string> {
+  const rows = sqlite.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
+  return new Set(rows.map((row) => row.name));
+}
+
+function applyAdditiveMigrations(): void {
+  const listMovieCols = tableColumns('list_movies');
+  if (listMovieCols.size > 0 && !listMovieCols.has('added_by_user_id')) {
+    sqlite.exec('ALTER TABLE list_movies ADD COLUMN added_by_user_id TEXT REFERENCES users(id) ON DELETE SET NULL');
+  }
+
+  sqlite.exec(`
+    INSERT OR IGNORE INTO list_members (list_id, user_id, role, joined_at)
+    SELECT id, user_id, 'owner', created_at FROM lists
+  `);
+}
+
 let ready = false;
 let readyPromise: Promise<void> | null = null;
 
@@ -81,6 +129,7 @@ export async function ensureDatabase(): Promise<void> {
   if (!readyPromise) {
     readyPromise = (async () => {
       sqlite.exec(MIGRATION_SQL);
+      applyAdditiveMigrations();
       await seedBestPictureNominees(db);
       ready = true;
     })();
