@@ -82,8 +82,34 @@ export async function searchMovies(query: string, page = '1'): Promise<Paginated
   return tmdbFetch<PaginatedMovies>('/search/movie', { query, page, include_adult: 'false' });
 }
 
-export async function getMovie(id: number): Promise<MovieDetails> {
+export async function fetchMovieDetails(id: number): Promise<MovieDetails> {
   return tmdbFetch<MovieDetails>(`/movie/${id}`);
+}
+
+type ChangesPage = {
+  results: { id: number }[];
+  page: number;
+  total_pages: number;
+};
+
+/** TMDB-wide IDs that changed between two YYYY-MM-DD dates (inclusive, max 14 days). */
+export async function getMovieChangeIds(startDate: string, endDate: string): Promise<number[]> {
+  const ids: number[] = [];
+  let page = 1;
+  let totalPages = 1;
+
+  while (page <= totalPages) {
+    const data = await tmdbFetch<ChangesPage>('/movie/changes', {
+      start_date: startDate,
+      end_date: endDate,
+      page: String(page),
+    });
+    ids.push(...data.results.map((row) => row.id));
+    totalPages = data.total_pages;
+    page += 1;
+  }
+
+  return ids;
 }
 
 export type PersonSummary = {

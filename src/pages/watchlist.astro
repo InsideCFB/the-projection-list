@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getWatchlistMovieIds } from '../lib/lists';
+import { getMovieStatusesForUser, getWantMovieIds } from '../lib/movie-status';
+import { getMoviesByIds } from '../lib/movie-cache';
+import { posterUrl, yearFromDate } from '../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const [listIds, wantIds] = await Promise.all([
+  getWatchlistMovieIds(user.id),
+  getWantMovieIds(user.id),
+]);
+const movieIds = [...new Set([...listIds, ...wantIds])];
+const movies = await getMoviesByIds(movieIds);
+const statuses = await getMovieStatusesForUser(user.id, movieIds);
+const seenCount = movieIds.filter((id) => statuses.get(id) === 'seen').length;
+const showUnseenOnly = Astro.url.searchParams.get('filter') === 'unseen';
+
+const visible = showUnseenOnly
+  ? movies.filter((movie) => statuses.get(movie.id) !== 'seen')
+  : movies;
+---
+
+<Layout title="Watchlist">
+  <section class="hero">
+    <h1>All list movies</h1>
+    <p>
+      {seenCount} of {movies.length} seen across every list you’re on, plus titles you’ve marked want
+      to watch.
+      <a href="/lists">← Lists</a>
+    </p>
+    <div class="movie-actions-row">
+      <a
+        class:list={['button button-secondary button-small', !showUnseenOnly && 'is-active']}
+        href="/watchlist"
+      >
+        All
+      </a>
+      <a
+        class:list={['button button-secondary button-small', showUnseenOnly && 'is-active']}
+        href="/watchlist?filter=unseen"
+      >
+        Unseen only
+      </a>
+    </div>
+  </section>
+
+  {
+    visible.length === 0 ? (
+      <div class="empty-state">
+        <p>
+          {movies.length === 0
+            ? 'Nothing here yet. Add movies to a list or mark Want to watch on a title.'
+            : 'You have seen everything here.'}
+        </p>
+      </div>
+    ) : (
+      <ul class="filmography-list">
+        {visible.map((movie) => {
+          const status = statuses.get(movie.id);
+          const poster = posterUrl(movie.poster_path, 'w342');
+          const year = yearFromDate(movie.release_date);
+          return (
+            <li class:list={['filmography-item', status === 'seen' && 'filmography-item--seen']}>
+              <a href={`/movie/${movie.id}`} class="filmography-link">
+                <div class="filmography-poster">
+                  {poster ? <img src={poster} alt="" loading="lazy" /> : <div class="poster-placeholder">No poster</div>}
+                </div>
+                <div class="filmography-copy">
+                  <h3>{movie.title}</h3>
+                  <p>{year ?? 'TBA'}</p>
+                </div>
+              </a>
+              <div class="filmography-status">
+                {status === 'seen' ? (
+                  <span class="status-badge status-badge--seen">Seen</span>
+                ) : status === 'want' ? (
+                  <span class="status-badge">Want</span>
+                ) : (
+                  <span class="status-badge status-badge--unseen">Unseen</span>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</Layout>

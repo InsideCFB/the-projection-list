@@ -3,7 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import MovieActions from '../../components/MovieActions.astro';
 import { getUserLists } from '../../lib/lists';
 import { getMovieStatus } from '../../lib/movie-status';
-import { formatRuntime, getMovie, posterUrl, yearFromDate } from '../../lib/tmdb';
+import { getMovie } from '../../lib/movie-cache';
+import { formatRuntime, posterUrl, yearFromDate } from '../../lib/tmdb';
 
 const id = Number(Astro.params.id);
 

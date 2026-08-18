@@ -4,6 +4,7 @@ import FilmographyList from '../../../components/FilmographyList.astro';
 import { getPinnedDirectors } from '../../../lib/lists';
 import { getMovieStatusesForUser } from '../../../lib/movie-status';
 import { getPerson, getPersonDirectedMovies } from '../../../lib/tmdb';
+import { cacheMovieSummaries } from '../../../lib/movie-cache';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
@@ -21,6 +22,7 @@ try {
   const person = await getPerson(personId);
   personName = person.name;
   movies = await getPersonDirectedMovies(personId);
+  await cacheMovieSummaries(movies);
 } catch {
   return Astro.redirect('/lists/directors');
 }

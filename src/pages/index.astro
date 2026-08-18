@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MovieGrid from '../components/MovieGrid.astro';
+import { cacheMovieSummaries } from '../lib/movie-cache';
 import { getNowPlayingMovies, getPopularMovies } from '../lib/tmdb';
 
 let popular = { results: [] as Awaited<ReturnType<typeof getPopularMovies>>['results'] };
@@ -9,6 +10,7 @@ let errorMessage: string | null = null;
 
 try {
   [popular, nowPlaying] = await Promise.all([getPopularMovies(), getNowPlayingMovies()]);
+  await cacheMovieSummaries([...popular.results, ...nowPlaying.results]);
 } catch (error) {
   errorMessage = error instanceof Error ? error.message : 'Could not load movies from TMDB.';
 }

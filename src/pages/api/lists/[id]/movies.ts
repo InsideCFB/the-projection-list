@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { addMovieToList, getUserList, removeMovieFromList } from '../../../../lib/lists';
+import { addMovieToList, getAccessibleList, removeMovieFromList } from '../../../../lib/lists';
 
 export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   if (!locals.user) return redirect('/login');
@@ -7,14 +7,20 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   const listId = params.id;
   if (!listId) return new Response('Bad request', { status: 400 });
 
-  const list = await getUserList(locals.user.id, listId);
+  const list = await getAccessibleList(locals.user.id, listId);
   if (!list) return new Response('Not found', { status: 404 });
 
   const form = await request.formData();
   const movieId = Number(form.get('movieId'));
   if (!Number.isFinite(movieId)) return new Response('Bad request', { status: 400 });
 
-  await addMovieToList(listId, movieId);
+  const intent = String(form.get('intent') ?? 'add');
+  if (intent === 'remove') {
+    await removeMovieFromList(listId, movieId);
+  } else {
+    await addMovieToList(listId, movieId, locals.user.id);
+  }
+
   const referer = request.headers.get('referer');
   return redirect(referer ?? `/lists/custom/${listId}`);
 };
@@ -27,7 +33,7 @@ export const DELETE: APIRoute = async ({ params, locals, request }) => {
   const listId = params.id;
   if (!listId) return new Response('Bad request', { status: 400 });
 
-  const list = await getUserList(locals.user.id, listId);
+  const list = await getAccessibleList(locals.user.id, listId);
   if (!list) return new Response('Not found', { status: 404 });
 
   const url = new URL(request.url);

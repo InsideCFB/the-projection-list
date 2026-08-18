@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MovieGrid from '../components/MovieGrid.astro';
+import { cacheMovieSummaries } from '../lib/movie-cache';
 import { searchMovies } from '../lib/tmdb';
 
 const query = Astro.url.searchParams.get('q')?.trim() ?? '';
@@ -11,6 +12,7 @@ if (query) {
   try {
     const data = await searchMovies(query);
     results = data.results;
+    await cacheMovieSummaries(results);
   } catch (error) {
     errorMessage = error instanceof Error ? error.message : 'Search failed.';
   }
