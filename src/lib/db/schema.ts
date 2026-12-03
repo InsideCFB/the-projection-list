@@ -9,6 +9,7 @@ export const users = sqliteTable('users', {
   lastName: text('last_name').notNull().default(''),
   displayName: text('display_name').notNull(),
   emailVerifiedAt: integer('email_verified_at', { mode: 'timestamp' }),
+  isAdmin: integer('is_admin', { mode: 'boolean' }).notNull().default(false),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
 });
 

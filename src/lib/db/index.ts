@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS users (
   last_name TEXT NOT NULL DEFAULT '',
   display_name TEXT NOT NULL,
   email_verified_at INTEGER,
+  is_admin INTEGER NOT NULL DEFAULT 0,
   created_at INTEGER NOT NULL
 );
 
@@ -224,6 +225,10 @@ export async function ensureDatabase(): Promise<void> {
         sqlite.exec('ALTER TABLE users ADD COLUMN email_verified_at INTEGER');
         sqlite.exec('UPDATE users SET email_verified_at = created_at WHERE email_verified_at IS NULL');
       }
+      if (!namedColumns.some((column) => column.name === 'is_admin')) {
+        sqlite.exec('ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0');
+      }
+      sqlite.prepare('UPDATE users SET is_admin = 1 WHERE username = ?').run('will_lancaster');
 
       const listColumns = sqlite.prepare('PRAGMA table_info(lists)').all() as { name: string }[];
       if (!listColumns.some((column) => column.name === 'visibility')) {

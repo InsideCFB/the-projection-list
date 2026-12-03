@@ -114,6 +114,7 @@ const [profileLists, followed, following, streamingIds] = await Promise.all([
             isYou ? (
               <div class="inline-form">
                 <a class="button" href={`/u/${user.username}?edit=1`}>Edit profile</a>
+                {user.isAdmin ? <a class="button button-secondary" href="/admin">Admin</a> : null}
               </div>
             ) : null
           }

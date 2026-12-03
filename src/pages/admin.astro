@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { listUsersForAdmin } from '../lib/admin';
+
+const user = Astro.locals.user;
+if (!user?.isAdmin) return new Response(null, { status: 404, statusText: 'Not found' });
+
+const people = await listUsersForAdmin();
+
+function formatJoined(date: Date): string {
+  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+---
+
+<Layout title="Admin">
+  <section class="hero">
+    <h1>Admin</h1>
+    <p>
+      {people.length === 1 ? '1 person has signed up.' : `${people.length} people have signed up.`}
+    </p>
+    <p><a href={`/u/${user.username}`}>← Your profile</a></p>
+  </section>
+
+  <ul class="member-list">
+    {
+      people.map((person) => (
+        <li class="member-row">
+          <span>
+            <span class="folder-label">
+              {person.displayName}
+              {person.isAdmin ? ' · Admin' : ''}
+            </span>
+            <span class="folder-meta">
+              @{person.username} · {person.email}
+            </span>
+          </span>
+          <span class="folder-meta">{formatJoined(person.createdAt)}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

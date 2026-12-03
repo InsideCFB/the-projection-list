@@ -62,6 +62,13 @@ const onProfile =
                 </a>
               ) : null
             }
+            {
+              user?.isAdmin ? (
+                <a href="/admin" class:list={['site-nav-link', Astro.url.pathname === '/admin' && 'is-active']}>
+                  Admin
+                </a>
+              ) : null
+            }
           </nav>
           <div class="header-account">
             {
