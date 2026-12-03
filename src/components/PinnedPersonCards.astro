@@ -15,7 +15,7 @@ const { people, counts, hrefBase } = Astro.props;
     people.map((person) => {
       const count = counts.get(person.personId);
       return (
-        <a class="folder-card person-hit" href={`${hrefBase}/${person.personId}`}>
+        <a class="folder-card person-hit" href={`${hrefBase}/${person.personId}?from=list`}>
           <PersonFace profilePath={person.profilePath} />
           <span class="folder-label">{person.personName}</span>
           <span class="folder-meta">

@@ -39,7 +39,10 @@ const statuses = await getMovieStatusesForUser(
   movies.map((movie) => movie.id),
 );
 const seenCount = movies.filter((movie) => statuses.get(movie.id) === 'seen').length;
-const showUnseenOnly = Astro.url.searchParams.get('filter') === 'unseen';
+const directorPinned = pinnedDirectors.some((row) => row.personId === personId);
+const openedFromList = Astro.url.searchParams.get('from') === 'list';
+const showSeenFilter = directorPinned && openedFromList;
+const showUnseenOnly = showSeenFilter && Astro.url.searchParams.get('filter') === 'unseen';
 ---
 
 <Layout title={personName}>
@@ -49,26 +52,30 @@ const showUnseenOnly = Astro.url.searchParams.get('filter') === 'unseen';
       {seenCount} of {movies.length} directed films marked seen.
       <a href="/lists/directors">← Directors</a>
     </p>
-    <div class="movie-actions-row">
-      <a
-        class:list={['button button-secondary button-small', !showUnseenOnly && 'is-active']}
-        href={`/lists/directors/${personId}`}
-      >
-        All
-      </a>
-      <a
-        class:list={['button button-secondary button-small', showUnseenOnly && 'is-active']}
-        href={`/lists/directors/${personId}?filter=unseen`}
-      >
-        Unseen only
-      </a>
-    </div>
+    {
+      showSeenFilter && (
+        <div class="person-actions">
+          <a
+            class:list={['button button-secondary button-small', !showUnseenOnly && 'is-active']}
+            href={`/lists/directors/${personId}?from=list`}
+          >
+            All
+          </a>
+          <a
+            class:list={['button button-secondary button-small', showUnseenOnly && 'is-active']}
+            href={`/lists/directors/${personId}?from=list&filter=unseen`}
+          >
+            Unseen only
+          </a>
+        </div>
+      )
+    }
     <PersonSaveButtons
       personId={personId}
       personName={personName}
       showDirector={true}
       showActor={hasActingFilms}
-      directorPinned={pinnedDirectors.some((row) => row.personId === personId)}
+      directorPinned={directorPinned}
       actorPinned={pinnedActors.some((row) => row.personId === personId)}
     />
   </section>
