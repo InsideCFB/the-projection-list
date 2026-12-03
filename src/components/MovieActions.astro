@@ -1,4 +1,5 @@
 ---
+import StatePill from './StatePill.astro';
 import type { User } from '../lib/db/schema';
 import type { MovieStatus } from '../lib/db/schema';
 
@@ -26,13 +27,7 @@ const { movieId, user, status, lists } = Astro.props;
     ) : (
       <>
         <div class="movie-actions-row">
-          <button
-            type="button"
-            class:list={['button', status === 'seen' ? 'button-secondary' : '']}
-            data-status-btn="seen"
-          >
-            {status === 'seen' ? '✓ Seen' : 'Mark seen'}
-          </button>
+          <StatePill on={status === 'seen'} reload />
           <button
             type="button"
             class:list={['button button-secondary', status === 'want' && 'is-active']}
@@ -79,9 +74,7 @@ const { movieId, user, status, lists } = Astro.props;
     root.querySelectorAll('[data-status-btn]').forEach((button) => {
       button.addEventListener('click', async () => {
         const target = button.getAttribute('data-status-btn');
-        const isActive =
-          (target === 'seen' && button.textContent?.includes('✓')) ||
-          (target === 'want' && button.classList.contains('is-active'));
+        const isActive = target === 'want' && button.classList.contains('is-active');
         const nextStatus = isActive ? null : target;
 
         const response = await fetch(`/api/movies/${movieId}/status`, {

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ListMovieSearch from '../../components/ListMovieSearch.astro';
+import StatePill from '../../components/StatePill.astro';
 import { getWatchlistMovieIds } from '../../lib/lists';
 import { getMovieStatusesForUser } from '../../lib/movie-status';
 import { getMovie, posterUrl, searchMovies, yearFromDate } from '../../lib/tmdb';
@@ -78,9 +79,7 @@ const resultSeenIds = resultIds.filter((id) => resultStatuses.get(id) === 'seen'
                 </div>
               </a>
               <div class="filmography-status">
-                <button type="button" class="button button-secondary button-small" data-mark-seen>
-                  Mark seen
-                </button>
+                <StatePill on={false} reload />
               </div>
             </li>
           );
@@ -89,23 +88,3 @@ const resultSeenIds = resultIds.filter((id) => resultStatuses.get(id) === 'seen'
     )
   }
 </Layout>
-
-<script>
-  document.querySelectorAll('[data-mark-seen]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const root = button.closest('[data-movie-status-root]');
-      const movieId = Number(root?.getAttribute('data-movie-id'));
-      if (!Number.isFinite(movieId)) return;
-      const response = await fetch(`/api/movies/${movieId}/status`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: 'seen' }),
-      });
-      if (!response.ok) {
-        window.location.href = '/login';
-        return;
-      }
-      window.location.reload();
-    });
-  });
-</script>

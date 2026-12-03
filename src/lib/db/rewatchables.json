@@ -1,0 +1,7417 @@
+[
+  {
+    "movieId": 17443,
+    "title": "...And Justice for All",
+    "year": 1979,
+    "posterPath": "/fGFkpJUsouxxBGWfYqeuJfH210T.jpg",
+    "episodes": [
+      {
+        "date": "2023-07-21",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4951,
+    "title": "10 Things I Hate About You",
+    "year": 1999,
+    "posterPath": "/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg",
+    "episodes": [
+      {
+        "date": "2018-01-09",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins",
+          "Andrew Gruttadaro"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10096,
+    "title": "13 Going on 30",
+    "year": 2004,
+    "posterPath": "/iNZdSIfhSCMtRILDNyhLn8UKeSG.jpg",
+    "episodes": [
+      {
+        "date": "2026-09-29",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 62,
+    "title": "2001: A Space Odyssey",
+    "year": 1968,
+    "posterPath": "/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg",
+    "episodes": [
+      {
+        "date": "2026-06-01",
+        "guests": [
+          "Bill Simmons",
+          "Steven Spielberg",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1429,
+    "title": "25th Hour",
+    "year": 2002,
+    "posterPath": "/uW7tTRElr2tRhmAVESzvHy4ByXg.jpg",
+    "episodes": [
+      {
+        "date": "2020-07-16",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 150,
+    "title": "48 Hrs.",
+    "year": 1982,
+    "posterPath": "/rvvjXHzEDBIvIVDBHNOwHS7hVPu.jpg",
+    "episodes": [
+      {
+        "date": "2017-12-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8224,
+    "title": "8MM",
+    "year": 1999,
+    "posterPath": "/mhr9xRpjOBqlBjgDwtiOx6FsLvV.jpg",
+    "episodes": [
+      {
+        "date": "2020-11-24",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1607,
+    "title": "A Bronx Tale",
+    "year": 1993,
+    "posterPath": "/7Obzc6svsHSR1za0LqzkpwFsEhw.jpg",
+    "episodes": [
+      {
+        "date": "2023-09-19",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 881,
+    "title": "A Few Good Men",
+    "year": 1992,
+    "posterPath": "/rLOk4z9zL1tTukIYV56P94aZXKk.jpg",
+    "episodes": [
+      {
+        "date": "2023-08-01",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      },
+      {
+        "date": "2017-08-10",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11287,
+    "title": "A League of Their Own",
+    "year": 1992,
+    "posterPath": "/f9BtX6wYOwJUyfUr4vyeT3COz6m.jpg",
+    "episodes": [
+      {
+        "date": "2022-04-26",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 377,
+    "title": "A Nightmare on Elm Street",
+    "year": 1984,
+    "posterPath": "/b9rMHAAKISRmIonaQd9Cccx0S4X.jpg",
+    "episodes": [
+      {
+        "date": "2026-10-27",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 332562,
+    "title": "A Star Is Born",
+    "year": 2018,
+    "posterPath": "/wrFpXMNBRj2PBiN4Z5kix51XaIZ.jpg",
+    "episodes": [
+      {
+        "date": "2019-02-11",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1645,
+    "title": "A Time to Kill",
+    "year": 1996,
+    "posterPath": "/w8UCke112E9jrhjKcwG32kyhTx5.jpg",
+    "episodes": [
+      {
+        "date": "2023-07-11",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 18169,
+    "title": "About Last Night...",
+    "year": 1986,
+    "posterPath": "/9KqG5OFi3NLJYBbsDSA8pZ3dln.jpg",
+    "episodes": [
+      {
+        "date": "2026-08-13",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 19092,
+    "title": "Above the Rim",
+    "year": 1994,
+    "posterPath": "/u23m3ILOMFRj0J7fKbmkioZPSqt.jpg",
+    "episodes": [
+      {
+        "date": "2022-07-19",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Wosny Lambre"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 3049,
+    "title": "Ace Ventura: Pet Detective",
+    "year": 1994,
+    "posterPath": "/pqiRuETmuSybfnVZ7qyeoXhQyN1.jpg",
+    "episodes": [
+      {
+        "date": "2026-02-10",
+        "guests": [
+          "Bill Simmons",
+          "Zach Lowe",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 16614,
+    "title": "Adventureland",
+    "year": 2009,
+    "posterPath": "/eeSJNAR1aWcgANq26KWIHm3cbyB.jpg",
+    "episodes": [
+      {
+        "date": "2023-03-21",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10843,
+    "title": "After Hours",
+    "year": 1985,
+    "posterPath": "/8upjM945SVY99tu2Z8OG27Jd4m6.jpg",
+    "episodes": [
+      {
+        "date": "2025-07-01",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9772,
+    "title": "Air Force One",
+    "year": 1997,
+    "posterPath": "/evO1iENjLpUnbwjnt5XK85jRYob.jpg",
+    "episodes": [
+      {
+        "date": "2026-11-10",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 813,
+    "title": "Airplane!",
+    "year": 1980,
+    "posterPath": "/7Q3efxd3AF1vQjlSxnlerSA7RzN.jpg",
+    "episodes": [
+      {
+        "date": "2025-09-23",
+        "guests": [
+          "Bill Simmons",
+          "Bill Hader"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8489,
+    "title": "Ali",
+    "year": 2001,
+    "posterPath": "/32l3FaCzs8cXWps6hkgNJAcOsP.jpg",
+    "episodes": [
+      {
+        "date": "2026-07-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 348,
+    "title": "Alien",
+    "year": 1979,
+    "posterPath": "/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
+    "episodes": [
+      {
+        "date": "2023-04-18",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 679,
+    "title": "Aliens",
+    "year": 1986,
+    "posterPath": "/r1x5JGpyqZU8PYhbs4UcrO1Xb6x.jpg",
+    "episodes": [
+      {
+        "date": "2026-08-31",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 7305,
+    "title": "Alive",
+    "year": 1993,
+    "posterPath": "/uQACcCZqd7WCTRin9xRIW5gr1bd.jpg",
+    "episodes": [
+      {
+        "date": "2023-01-17",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 891,
+    "title": "All the President's Men",
+    "year": 1976,
+    "posterPath": "/pCe6lfLxt1B58zPD4lgQrlnDS2j.jpg",
+    "episodes": [
+      {
+        "date": "2018-11-08",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 18172,
+    "title": "All the Right Moves",
+    "year": 1983,
+    "posterPath": "/y8OSutSNEi84ROcqyV7Tu7p8xYg.jpg",
+    "episodes": [
+      {
+        "date": "2026-11-03",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 5966,
+    "title": "Along Came Polly",
+    "year": 2004,
+    "posterPath": "/7Tp16THdpHkMrqgoiDresDz9CWL.jpg",
+    "episodes": [
+      {
+        "date": "2024-05-07",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4982,
+    "title": "American Gangster",
+    "year": 2007,
+    "posterPath": "/sX9idXDqRUxE5ffww3n3RV5gL55.jpg",
+    "episodes": [
+      {
+        "date": "2025-09-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2768,
+    "title": "American Gigolo",
+    "year": 1980,
+    "posterPath": "/igXGCwti23PHOjLKQX6eGIGzQiJ.jpg",
+    "episodes": [
+      {
+        "date": "2022-11-01",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2105,
+    "title": "American Pie",
+    "year": 1999,
+    "posterPath": "/5P68by2Thn8wHAziyWGEw2O7hco.jpg",
+    "episodes": [
+      {
+        "date": "2023-11-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2623,
+    "title": "An Officer and a Gentleman",
+    "year": 1982,
+    "posterPath": "/69adZbLeRk5TNQ3e0008dMnde9p.jpg",
+    "episodes": [
+      {
+        "date": "2023-11-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8469,
+    "title": "Animal House",
+    "year": 1978,
+    "posterPath": "/fWooBbipMRIKeSRhEzmeaDV0T8H.jpg",
+    "episodes": [
+      {
+        "date": "2026-05-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11595,
+    "title": "Another 48 Hrs.",
+    "year": 1990,
+    "posterPath": "/ixeygHHDsuzsg67H1IPTc3Qp8cR.jpg",
+    "episodes": [
+      {
+        "date": "2026-01-22",
+        "guests": [
+          "Bill Simmons Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9563,
+    "title": "Any Given Sunday",
+    "year": 1999,
+    "posterPath": "/bysZeUvSPZPJnku4qkHF34CdgMG.jpg",
+    "episodes": [
+      {
+        "date": "2017-08-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 568,
+    "title": "Apollo 13",
+    "year": 1995,
+    "posterPath": "/tVeKscCm2fY1xDXZk8PgnZ87h9S.jpg",
+    "episodes": [
+      {
+        "date": "2026-08-25",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins",
+          "Rob Mahoney"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 68734,
+    "title": "Argo",
+    "year": 2012,
+    "posterPath": "/m5gPWFZFIp4UJFABgWyLkbXv8GX.jpg",
+    "episodes": [
+      {
+        "date": "2021-08-16",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 95,
+    "title": "Armageddon",
+    "year": 1998,
+    "posterPath": "/eTM3qtGhDU8cvjpoa6KEt5E2auU.jpg",
+    "episodes": [
+      {
+        "date": "2020-05-21",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Shea Serrano",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 816,
+    "title": "Austin Powers: International Man of Mystery",
+    "year": 1997,
+    "posterPath": "/5uD4dxNX8JKFjWKYMHyOsqhi5pN.jpg",
+    "episodes": [
+      {
+        "date": "2022-05-03",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 817,
+    "title": "Austin Powers: The Spy Who Shagged Me",
+    "year": 1999,
+    "posterPath": "/jiF7UShERJFn5RtgfBK2lIJrOTc.jpg",
+    "episodes": [
+      {
+        "date": "2024-07-05",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 105,
+    "title": "Back to the Future",
+    "year": 1985,
+    "posterPath": "/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg",
+    "episodes": [
+      {
+        "date": "2020-05-19",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 165,
+    "title": "Back to the Future Part II",
+    "year": 1989,
+    "posterPath": "/hQq8xZe5uLjFzSBt4LanNP7SQjl.jpg",
+    "episodes": [
+      {
+        "date": "2024-05-21",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Cousin Sal"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9737,
+    "title": "Bad Boys",
+    "year": 1995,
+    "posterPath": "/x1ygBecKHfXX4M2kRhmFKWfWbJc.jpg",
+    "episodes": [
+      {
+        "date": "2023-03-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      },
+      {
+        "date": "2020-08-13",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Logan Murdock"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 402,
+    "title": "Basic Instinct",
+    "year": 1992,
+    "posterPath": "/76Ts0yoHk8kVQj9MMnoMixhRWoh.jpg",
+    "episodes": [
+      {
+        "date": "2026-04-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mallory Rubin",
+          "Van Lathan"
+        ]
+      },
+      {
+        "date": "2020-04-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 268,
+    "title": "Batman",
+    "year": 1989,
+    "posterPath": "/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg",
+    "episodes": [
+      {
+        "date": "2022-03-08",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 76,
+    "title": "Before Sunrise",
+    "year": 1995,
+    "posterPath": "/kf1Jb1c2JAOqjuzA3H4oDM263uB.jpg",
+    "episodes": [
+      {
+        "date": "2025-01-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 80,
+    "title": "Before Sunset",
+    "year": 2004,
+    "posterPath": "/gycdE1ARByGQcK4fYR2mgpU6OO.jpg",
+    "episodes": [
+      {
+        "date": "2025-02-04",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 13785,
+    "title": "Best in Show",
+    "year": 2000,
+    "posterPath": "/qkYBCMN26SxkQww4gLxUXQm5vr4.jpg",
+    "episodes": [
+      {
+        "date": "2025-03-11",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 90,
+    "title": "Beverly Hills Cop",
+    "year": 1984,
+    "posterPath": "/eBJEvKkhQ0tUt1dBAcTEYW6kCle.jpg",
+    "episodes": [
+      {
+        "date": "2019-09-17",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 96,
+    "title": "Beverly Hills Cop II",
+    "year": 1987,
+    "posterPath": "/egDakU8O5yUwpUJP9IMAUVtIDll.jpg",
+    "episodes": [
+      {
+        "date": "2022-05-10",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2280,
+    "title": "Big",
+    "year": 1988,
+    "posterPath": "/eWhCDJiwxvx3YXkAFRiHjimnF0j.jpg",
+    "episodes": [
+      {
+        "date": "2023-01-24",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9032,
+    "title": "Big Daddy",
+    "year": 1999,
+    "posterPath": "/lEYg1X8RjqNB5NWEtodcbK7vm1G.jpg",
+    "episodes": [
+      {
+        "date": "2024-06-28",
+        "guests": [
+          "Bill Simmons",
+          "Joe House",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 201088,
+    "title": "Blackhat",
+    "year": 2015,
+    "posterPath": "/6KGxFPcGcyYnN4ct96nmYoabLZ6.jpg",
+    "episodes": [
+      {
+        "date": "2023-09-12",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1372,
+    "title": "Blood Diamond",
+    "year": 2006,
+    "posterPath": "/tnLxPpajkbVdbQl5B9CuD7sSpz9.jpg",
+    "episodes": [
+      {
+        "date": "2023-06-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11690,
+    "title": "Bloodsport",
+    "year": 1988,
+    "posterPath": "/kndxR9TRK0kJ5hxzDprRSS80F2W.jpg",
+    "episodes": [
+      {
+        "date": "2019-08-09",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11644,
+    "title": "Blow Out",
+    "year": 1981,
+    "posterPath": "/eaX40QqDv5uKeM8ZI9EAPN3yU87.jpg",
+    "episodes": [
+      {
+        "date": "2022-11-15",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 19819,
+    "title": "Blue Chips",
+    "year": 1994,
+    "posterPath": "/tO71i4Ob64tchCRBB5MoqonPKAF.jpg",
+    "episodes": [
+      {
+        "date": "2025-03-25",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      },
+      {
+        "date": "2017-08-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mark Titus"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11507,
+    "title": "Body Double",
+    "year": 1984,
+    "posterPath": "/lRFm5P2AdOGpELwm3HHhmUz6k5I.jpg",
+    "episodes": [
+      {
+        "date": "2024-11-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14412,
+    "title": "Body Heat",
+    "year": 1981,
+    "posterPath": "/5LipPcaW1J9IjAP7TOTesw8OcMS.jpg",
+    "episodes": [
+      {
+        "date": "2022-11-22",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4995,
+    "title": "Boogie Nights",
+    "year": 1997,
+    "posterPath": "/wnE24UPCPQsQnbBOu4zVE2qaDNm.jpg",
+    "episodes": [
+      {
+        "date": "2022-09-27",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11066,
+    "title": "Boomerang",
+    "year": 1992,
+    "posterPath": "/apwkBVaJqLuK6mxe6sOABCeNjRw.jpg",
+    "episodes": [
+      {
+        "date": "2020-05-26",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 496,
+    "title": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
+    "year": 2006,
+    "posterPath": "/7g9kBHMN2KTr5KUf8aen187Mdn.jpg",
+    "episodes": [
+      {
+        "date": "2026-05-19",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 650,
+    "title": "Boyz n the Hood",
+    "year": 1991,
+    "posterPath": "/kaS8BkTZESnkoB5i1zRQ02FIRGk.jpg",
+    "episodes": [
+      {
+        "date": "2021-06-29",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Van Lathan",
+          "Logan Murdock"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 20283,
+    "title": "Breaking Away",
+    "year": 1979,
+    "posterPath": "/k7b5GsVJK1hfdwoYqcczN9pBba6.jpg",
+    "episodes": [
+      {
+        "date": "2024-06-11",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 55721,
+    "title": "Bridesmaids",
+    "year": 2011,
+    "posterPath": "/gJtA7hYsBMQ7EM3sPBMUdBfU7a0.jpg",
+    "episodes": [
+      {
+        "date": "2021-01-05",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin",
+          "Mina Kimes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 12626,
+    "title": "Broadcast News",
+    "year": 1987,
+    "posterPath": "/kQNR1Lc0qAF5xuBySpDn481KVjb.jpg",
+    "episodes": [
+      {
+        "date": "2019-03-12",
+        "guests": [
+          "Bill Simmons",
+          "Chuck Klosterman",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 142,
+    "title": "Brokeback Mountain",
+    "year": 2005,
+    "posterPath": "/aByfQOQBNa4CMFwIgq3QrqY2ZHh.jpg",
+    "episodes": [
+      {
+        "date": "2025-07-29",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 642,
+    "title": "Butch Cassidy and the Sundance Kid",
+    "year": 1969,
+    "posterPath": "/gFmmykF1Ym3OGzENo50nZQaD1dx.jpg",
+    "episodes": [
+      {
+        "date": "2019-09-02",
+        "guests": [
+          "Bill Simmons",
+          "Aaron Sorkin",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11977,
+    "title": "Caddyshack",
+    "year": 1980,
+    "posterPath": "/lXnNz7zOXCsftMDVoU3VSo0Eioi.jpg",
+    "episodes": [
+      {
+        "date": "2020-08-18",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 12919,
+    "title": "Can't Buy Me Love",
+    "year": 1987,
+    "posterPath": "/x78QqUKRCEGgbGeaj0bRjHC5glG.jpg",
+    "episodes": [
+      {
+        "date": "2022-08-05",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 15037,
+    "title": "Can't Hardly Wait",
+    "year": 1998,
+    "posterPath": "/r3a5gGWfS0SDS9nriNrJzSSrErf.jpg",
+    "episodes": [
+      {
+        "date": "2025-04-15",
+        "guests": [
+          "Bill Simmons",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1598,
+    "title": "Cape Fear",
+    "year": 1991,
+    "posterPath": "/meJZAAuVcjic2ipvbOPz5UlE4P9.jpg",
+    "episodes": [
+      {
+        "date": "2023-03-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 524,
+    "title": "Casino",
+    "year": 1995,
+    "posterPath": "/gziIkUSnYuj9ChCi8qOu2ZunpSC.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-25",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 36557,
+    "title": "Casino Royale",
+    "year": 2006,
+    "posterPath": "/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg",
+    "episodes": [
+      {
+        "date": "2023-06-02",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8358,
+    "title": "Cast Away",
+    "year": 2000,
+    "posterPath": "/7lLJgKnAicAcR5UEuo8xhSMj18w.jpg",
+    "episodes": [
+      {
+        "date": "2020-03-19",
+        "guests": [
+          "Bill Simmons"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 640,
+    "title": "Catch Me If You Can",
+    "year": 2002,
+    "posterPath": "/ctjEj2xM32OvBXCq8zAdK3ZrsAj.jpg",
+    "episodes": [
+      {
+        "date": "2023-02-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 212778,
+    "title": "Chef",
+    "year": 2014,
+    "posterPath": "/hyp8EXDmO4dSC8V6Q5jU7gD1kcg.jpg",
+    "episodes": [
+      {
+        "date": "2023-05-09",
+        "guests": [
+          "Bill Simmons",
+          "Dave Chang"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1406,
+    "title": "City Slickers",
+    "year": 1991,
+    "posterPath": "/9DVZpm9pQNB3M17cRo752zqUYhL.jpg",
+    "episodes": [
+      {
+        "date": "2021-06-15",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9350,
+    "title": "Cliffhanger",
+    "year": 1993,
+    "posterPath": "/b28DOM54OHb1c7Lsk6Nu7Kwuonj.jpg",
+    "episodes": [
+      {
+        "date": "2023-01-03",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 840,
+    "title": "Close Encounters of the Third Kind",
+    "year": 1977,
+    "posterPath": "/dTWvLWur0XM7YezSTSoZxZ7gDfM.jpg",
+    "episodes": [
+      {
+        "date": "2025-05-20",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9603,
+    "title": "Clueless",
+    "year": 1995,
+    "posterPath": "/8AwVTcgpTnmeOs4TdTWqcFDXEsA.jpg",
+    "episodes": [
+      {
+        "date": "2017-10-05",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins",
+          "K. Austin Collins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9874,
+    "title": "Cobra",
+    "year": 1986,
+    "posterPath": "/rCN9c1NfxjfgMkTPFATOzUkNEyg.jpg",
+    "episodes": [
+      {
+        "date": "2021-10-12",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 7520,
+    "title": "Cocktail",
+    "year": 1988,
+    "posterPath": "/jFRhEPhtsln9tDwzMdZN3OlhUob.jpg",
+    "episodes": [
+      {
+        "date": "2020-09-01",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1538,
+    "title": "Collateral",
+    "year": 2004,
+    "posterPath": "/nV5316WUsVij8sVXLCF1g7TFitg.jpg",
+    "episodes": [
+      {
+        "date": "2019-08-06",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9602,
+    "title": "Coming to America",
+    "year": 1988,
+    "posterPath": "/djRAvxyvvN2yqlJKDbT3uy4vOBw.jpg",
+    "episodes": [
+      {
+        "date": "2021-02-18",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10999,
+    "title": "Commando",
+    "year": 1985,
+    "posterPath": "/ollPAAAgZ7euU8VisfqU3cuXhZ6.jpg",
+    "episodes": [
+      {
+        "date": "2021-03-29",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1701,
+    "title": "Con Air",
+    "year": 1997,
+    "posterPath": "/kOKjgrEzGOP92rVQ6srA9jtp60l.jpg",
+    "episodes": [
+      {
+        "date": "2018-12-18",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 39538,
+    "title": "Contagion",
+    "year": 2011,
+    "posterPath": "/2xYil8iO3uaNncmTTMxKbwV3MP.jpg",
+    "episodes": [
+      {
+        "date": "2020-03-08",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2142,
+    "title": "Cop Land",
+    "year": 1997,
+    "posterPath": "/qzR7m6kUhsbdid3xRK2jTXjyNmG.jpg",
+    "episodes": [
+      {
+        "date": "2022-06-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 45272,
+    "title": "Country Strong",
+    "year": 2010,
+    "posterPath": "/6C95tD92E9xm5poyyzs37bYemM0.jpg",
+    "episodes": [
+      {
+        "date": "2020-12-15",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins",
+          "Liz Kelly"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1640,
+    "title": "Crash",
+    "year": 2005,
+    "posterPath": "/86BdPC6RDX88NC880pLidKn2LCj.jpg",
+    "episodes": [
+      {
+        "date": "2025-02-25",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 50646,
+    "title": "Crazy, Stupid, Love.",
+    "year": 2011,
+    "posterPath": "/p4RafgAPk558muOjnBMHhMArjS2.jpg",
+    "episodes": [
+      {
+        "date": "2026-02-24",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Mina Kimes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 312221,
+    "title": "Creed",
+    "year": 2015,
+    "posterPath": "/1BfTsk5VWuw8FCocAhCyqnRbEzq.jpg",
+    "episodes": [
+      {
+        "date": "2024-02-19",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      },
+      {
+        "date": "2022-01-04",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris",
+          "Sean Fennessey",
+          "K. Austin Collins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8963,
+    "title": "Crimson Tide",
+    "year": 1995,
+    "posterPath": "/21nqRJ6ofEgVvEl68J4O9V26Xzy.jpg",
+    "episodes": [
+      {
+        "date": "2020-05-12",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 796,
+    "title": "Cruel Intentions",
+    "year": 1999,
+    "posterPath": "/76cCsRtQ5MJBAqoigojXsLXLJwh.jpg",
+    "episodes": [
+      {
+        "date": "2023-08-22",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 27958,
+    "title": "Cruising",
+    "year": 1980,
+    "posterPath": "/bb9CND0WyfwdHOZY5XmP4Qn8taz.jpg",
+    "episodes": [
+      {
+        "date": "2022-11-08",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9909,
+    "title": "Dangerous Minds",
+    "year": 1995,
+    "posterPath": "/yWHWC8fJRp2kLgiFrEa8o3krOH9.jpg",
+    "episodes": [
+      {
+        "date": "2020-09-03",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11566,
+    "title": "Dave",
+    "year": 1993,
+    "posterPath": "/n7wQlcexeER5bW7DvV8sji2vRRH.jpg",
+    "episodes": [
+      {
+        "date": "2019-02-18",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2119,
+    "title": "Days of Thunder",
+    "year": 1990,
+    "posterPath": "/4kHzXHRJGcRxxRvkCvb5yTxZwml.jpg",
+    "episodes": [
+      {
+        "date": "2025-03-18",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9571,
+    "title": "Dazed and Confused",
+    "year": 1993,
+    "posterPath": "/msG9awbLhVZwv1Eh9Ge7SofMexW.jpg",
+    "episodes": [
+      {
+        "date": "2018-10-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 207,
+    "title": "Dead Poets Society",
+    "year": 1989,
+    "posterPath": "/erzbMlcNHOdx24AXOcn2ZKA7R1q.jpg",
+    "episodes": [
+      {
+        "date": "2019-06-12",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 13939,
+    "title": "Death Wish",
+    "year": 1974,
+    "posterPath": "/rNksI6UiuTgLtBy69WvKT1PrG0R.jpg",
+    "episodes": [
+      {
+        "date": "2025-05-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10669,
+    "title": "Deliverance",
+    "year": 1972,
+    "posterPath": "/2TrAzNJlHyNYYSkQf6asg3rs2Xr.jpg",
+    "episodes": [
+      {
+        "date": "2023-01-31",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Ryen Russillo"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 449443,
+    "title": "Den of Thieves",
+    "year": 2018,
+    "posterPath": "/AfybH6GbGFw1F9bcETe2yu25mIE.jpg",
+    "episodes": [
+      {
+        "date": "2025-01-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      },
+      {
+        "date": "2019-10-15",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 562,
+    "title": "Die Hard",
+    "year": 1988,
+    "posterPath": "/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg",
+    "episodes": [
+      {
+        "date": "2018-08-01",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Jason Concepcion",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1573,
+    "title": "Die Hard 2",
+    "year": 1990,
+    "posterPath": "/ybki0UWO3OPhaM6MSniuKC7sy1R.jpg",
+    "episodes": [
+      {
+        "date": "2022-04-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1572,
+    "title": "Die Hard: With a Vengeance",
+    "year": 1995,
+    "posterPath": "/buqmCdFQEWwEpL3agGgg2GVjN2d.jpg",
+    "episodes": [
+      {
+        "date": "2025-06-24",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14577,
+    "title": "Dirty Work",
+    "year": 1998,
+    "posterPath": "/r6OcS6TQCHal2wHooJhHWSlFzfd.jpg",
+    "episodes": [
+      {
+        "date": "2021-09-21",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8984,
+    "title": "Disclosure",
+    "year": 1994,
+    "posterPath": "/9e8cp3ho2aZrHMFgitysCoJxXwP.jpg",
+    "episodes": [
+      {
+        "date": "2024-12-10",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Wosny Lambre"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 925,
+    "title": "Do the Right Thing",
+    "year": 1989,
+    "posterPath": "/63rmSDPahrH7C1gEFYzRuIBAN9W.jpg",
+    "episodes": [
+      {
+        "date": "2019-08-27",
+        "guests": [
+          "Sean Fennessey",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 916060,
+    "title": "Dodgeball",
+    "year": 2001,
+    "posterPath": "/3VAO3BpBRRsQijvQ2rvqnaSoux0.jpg",
+    "episodes": [
+      {
+        "date": "2024-08-06",
+        "guests": [
+          "Craig Horlbeck",
+          "Danny Heifetz",
+          "Danny Kelly"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11456,
+    "title": "Domestic Disturbance",
+    "year": 2001,
+    "posterPath": "/d1ow5nXv659GOQWGONnASpLVERw.jpg",
+    "episodes": [
+      {
+        "date": "2026-06-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 200505,
+    "title": "Draft Day",
+    "year": 2014,
+    "posterPath": "/bnl2ocjS1io4UCPhjoFuPKmJ9bf.jpg",
+    "episodes": [
+      {
+        "date": "2020-05-14",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8467,
+    "title": "Dumb and Dumber",
+    "year": 1994,
+    "posterPath": "/4LdpBXiCyGKkR8FGHgjKlphrfUc.jpg",
+    "episodes": [
+      {
+        "date": "2023-06-09",
+        "guests": [
+          "Bill Simmons",
+          "Jennifer Lawrence"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 374720,
+    "title": "Dunkirk",
+    "year": 2017,
+    "posterPath": "/b4Oe15CGLL61Ped0RAS9JpqdmCt.jpg",
+    "episodes": [
+      {
+        "date": "2019-12-30",
+        "guests": [
+          "Sean Fennessey",
+          "Chris Ryan",
+          "Quentin Tarantino"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 601,
+    "title": "E.T. the Extra-Terrestrial",
+    "year": 1982,
+    "posterPath": "/an0nD6uq6byfxXCfk6lQBzdL2J1.jpg",
+    "episodes": [
+      {
+        "date": "2022-05-17",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 37735,
+    "title": "Easy A",
+    "year": 2010,
+    "posterPath": "/v5f1qO6NJnxWgONgkYg21TW39DT.jpg",
+    "episodes": [
+      {
+        "date": "2020-09-17",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 21721,
+    "title": "Eddie and the Cruisers",
+    "year": 1983,
+    "posterPath": "/hse8fpBYuIYcFPuc2VqjQv2fpm5.jpg",
+    "episodes": [
+      {
+        "date": "2026-04-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 137113,
+    "title": "Edge of Tomorrow",
+    "year": 2014,
+    "posterPath": "/nBM9MMa2WCwvMG4IJ3eiGUdbPe6.jpg",
+    "episodes": [
+      {
+        "date": "2020-03-23",
+        "guests": [
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9798,
+    "title": "Enemy of the State",
+    "year": 1998,
+    "posterPath": "/xWGLT3AHPcqCrj1G11pwEO5nyNv.jpg",
+    "episodes": [
+      {
+        "date": "2020-04-09",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1103,
+    "title": "Escape from New York",
+    "year": 1981,
+    "posterPath": "/vH9llaphjAssRGi0k7e75tD40Ce.jpg",
+    "episodes": [
+      {
+        "date": "2020-04-29",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 345,
+    "title": "Eyes Wide Shut",
+    "year": 1999,
+    "posterPath": "/knEIz1eNGl5MQDbrEAVWA7iRqF9.jpg",
+    "episodes": [
+      {
+        "date": "2023-08-15",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 911430,
+    "title": "F1",
+    "year": 2025,
+    "posterPath": "/9PXZIUsSDh4alB80jheWX4fhZmy.jpg",
+    "episodes": [
+      {
+        "date": "2025-12-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 754,
+    "title": "Face/Off",
+    "year": 1997,
+    "posterPath": "/69Xzn8UdPbVnmqSChKz2RTpoNfB.jpg",
+    "episodes": [
+      {
+        "date": "2017-10-26",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Chris Ryan",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 275,
+    "title": "Fargo",
+    "year": 1996,
+    "posterPath": "/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
+    "episodes": [
+      {
+        "date": "2026-03-10",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 51497,
+    "title": "Fast Five",
+    "year": 2011,
+    "posterPath": "/gEfQjjQwY7fh5bI4GlG0RrBu7Pz.jpg",
+    "episodes": [
+      {
+        "date": "2019-04-01",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 13342,
+    "title": "Fast Times at Ridgemont High",
+    "year": 1982,
+    "posterPath": "/e15rmfjf0m6EGLe4MnNhwD3Dd1W.jpg",
+    "episodes": [
+      {
+        "date": "2024-05-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10998,
+    "title": "Fatal Attraction",
+    "year": 1987,
+    "posterPath": "/vjB9XwJKnYqFKKjhWcE6WpAf5Ki.jpg",
+    "episodes": [
+      {
+        "date": "2019-08-20",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11846,
+    "title": "Father of the Bride",
+    "year": 1991,
+    "posterPath": "/bU7HzJbJpY5OiLdqWhKSqGPtYii.jpg",
+    "episodes": [
+      {
+        "date": "2021-12-22",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9377,
+    "title": "Ferris Bueller's Day Off",
+    "year": 1986,
+    "posterPath": "/9LTQNCvoLsKXP0LtaKAaYVtRaQL.jpg",
+    "episodes": [
+      {
+        "date": "2020-04-21",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2323,
+    "title": "Field of Dreams",
+    "year": 1989,
+    "posterPath": "/oeM7nAw6FVFICwUaXKCRkDsKjqO.jpg",
+    "episodes": [
+      {
+        "date": "2019-04-19",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 550,
+    "title": "Fight Club",
+    "year": 1999,
+    "posterPath": "/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
+    "episodes": [
+      {
+        "date": "2021-07-20",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1368,
+    "title": "First Blood",
+    "year": 1982,
+    "posterPath": "/a9sa6ERZCpplbPEO7OMWE763CLD.jpg",
+    "episodes": [
+      {
+        "date": "2021-01-19",
+        "guests": [
+          "Bill Simmons",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9749,
+    "title": "Fletch",
+    "year": 1985,
+    "posterPath": "/zYYWgIIY1YPuABQgGw6mOdQsQ4g.jpg",
+    "episodes": [
+      {
+        "date": "2020-06-16",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 87502,
+    "title": "Flight",
+    "year": 2012,
+    "posterPath": "/tFsHDNclXoCKy2xMxskzXXMaFJS.jpg",
+    "episodes": [
+      {
+        "date": "2024-01-09",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 256591,
+    "title": "Focus",
+    "year": 2015,
+    "posterPath": "/lOzGWjceYTd0kd5HyX7Ch46O9kh.jpg",
+    "episodes": [
+      {
+        "date": "2021-11-16",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10390,
+    "title": "For Love of the Game",
+    "year": 1999,
+    "posterPath": "/vkeKxoSXE1qMArcFNTNBBH8TjKZ.jpg",
+    "episodes": [
+      {
+        "date": "2024-07-12",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9870,
+    "title": "Forgetting Sarah Marshall",
+    "year": 2008,
+    "posterPath": "/d4elOzyhNWVlxpG7BwigrumkFTe.jpg",
+    "episodes": [
+      {
+        "date": "2019-03-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 13,
+    "title": "Forrest Gump",
+    "year": 1994,
+    "posterPath": "/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
+    "episodes": [
+      {
+        "date": "2024-02-13",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      },
+      {
+        "date": "2018-06-21",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10634,
+    "title": "Friday",
+    "year": 1995,
+    "posterPath": "/3Ya1RurP2NqaYoiok4DmfO41rCC.jpg",
+    "episodes": [
+      {
+        "date": "2017-11-30",
+        "guests": [
+          "Donnie Kwak",
+          "Hannah Giorgis",
+          "Justin Charity"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 13416,
+    "title": "Friday Night Lights",
+    "year": 2004,
+    "posterPath": "/8HIqpOgqShRc3TAleabnYispDl1.jpg",
+    "episodes": [
+      {
+        "date": "2024-12-31",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4488,
+    "title": "Friday the 13th",
+    "year": 1980,
+    "posterPath": "/uGGpnWHOmWTARVN9wbC1nPxNgps.jpg",
+    "episodes": [
+      {
+        "date": "2026-10-13",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 168259,
+    "title": "Furious 7",
+    "year": 2015,
+    "posterPath": "/wurKlC3VKUgcfsn0K51MJYEleS2.jpg",
+    "episodes": [
+      {
+        "date": "2020-03-30",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 419430,
+    "title": "Get Out",
+    "year": 2017,
+    "posterPath": "/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
+    "episodes": [
+      {
+        "date": "2018-02-27",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris",
+          "Sean Fennessey",
+          "K. Austin Collins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 251,
+    "title": "Ghost",
+    "year": 1990,
+    "posterPath": "/w9RaPHov8oM5cnzeE27isnFMsvS.jpg",
+    "episodes": [
+      {
+        "date": "2020-07-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 620,
+    "title": "Ghostbusters",
+    "year": 1984,
+    "posterPath": "/7E8nLijS9AwwUEPu2oFYOVKhdFA.jpg",
+    "episodes": [
+      {
+        "date": "2026-04-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 98,
+    "title": "Gladiator",
+    "year": 2000,
+    "posterPath": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
+    "episodes": [
+      {
+        "date": "2020-05-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Shea Serrano",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9504,
+    "title": "Glengarry Glen Ross",
+    "year": 1992,
+    "posterPath": "/zcaEDx8KlVfh4vKfMNLhiSi5Oz4.jpg",
+    "episodes": [
+      {
+        "date": "2022-10-11",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 710,
+    "title": "GoldenEye",
+    "year": 1995,
+    "posterPath": "/z0ljRnNxIO7CRBhLEO0DvLgAFPR.jpg",
+    "episodes": [
+      {
+        "date": "2026-02-17",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 210577,
+    "title": "Gone Girl",
+    "year": 2014,
+    "posterPath": "/ts996lKsxvjkO2yiYG0ht4qAicO.jpg",
+    "episodes": [
+      {
+        "date": "2019-08-13",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Mallory Rubin",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 489,
+    "title": "Good Will Hunting",
+    "year": 1997,
+    "posterPath": "/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
+    "episodes": [
+      {
+        "date": "2025-04-01",
+        "guests": [
+          "Bill Simmons",
+          "Ryen Russillo",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      },
+      {
+        "date": "2018-01-25",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 769,
+    "title": "GoodFellas",
+    "year": 1990,
+    "posterPath": "/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-04",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 621,
+    "title": "Grease",
+    "year": 1978,
+    "posterPath": "/2rM7fQKpb7cs1Iq7IBqub9LFDzJ.jpg",
+    "episodes": [
+      {
+        "date": "2022-08-15",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 137,
+    "title": "Groundhog Day",
+    "year": 1993,
+    "posterPath": "/gCgt1WARPZaXnq523ySQEUKinCs.jpg",
+    "episodes": [
+      {
+        "date": "2020-05-07",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Issa Rae"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 948,
+    "title": "Halloween",
+    "year": 1978,
+    "posterPath": "/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+    "episodes": [
+      {
+        "date": "2021-10-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11357,
+    "title": "Halloween 4: The Return of Michael Myers",
+    "year": 1988,
+    "posterPath": "/eFSOkXF9n9hsfGv45MDsPixiOyx.jpg",
+    "episodes": [
+      {
+        "date": "2024-10-29",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11281,
+    "title": "Halloween II",
+    "year": 1981,
+    "posterPath": "/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg",
+    "episodes": [
+      {
+        "date": "2025-10-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9614,
+    "title": "Happy Gilmore",
+    "year": 1996,
+    "posterPath": "/4RnCeRzvI1xk5tuNWjpDKzSnJDk.jpg",
+    "episodes": [
+      {
+        "date": "2019-12-10",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "The Safdie Brothers"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9569,
+    "title": "Hard to Kill",
+    "year": 1990,
+    "posterPath": "/nmtMNxslljllSTVtt7VIOXdxSZp.jpg",
+    "episodes": [
+      {
+        "date": "2022-06-16",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 20857,
+    "title": "Hardball",
+    "year": 2001,
+    "posterPath": "/9RMcwwnK8a9WCt8dVlwmtNsFCg3.jpg",
+    "episodes": [
+      {
+        "date": "2021-08-31",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 42172,
+    "title": "Hardcore",
+    "year": 1979,
+    "posterPath": "/g6m9xBTAzxXVhdJ624s9BLK9o6.jpg",
+    "episodes": [
+      {
+        "date": "2024-04-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9469,
+    "title": "He Got Game",
+    "year": 1998,
+    "posterPath": "/kd8hRaysUQOz7AvSorZDJHuihcJ.jpg",
+    "episodes": [
+      {
+        "date": "2023-04-04",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Logan Murdock"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 949,
+    "title": "Heat",
+    "year": 1995,
+    "posterPath": "/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
+    "episodes": [
+      {
+        "date": "2021-11-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Michael Mann"
+        ]
+      },
+      {
+        "date": "2020-01-24",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      },
+      {
+        "date": "2017-08-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 12185,
+    "title": "Heaven Can Wait",
+    "year": 1978,
+    "posterPath": "/h1yOiO9cow6gwmGxSAWvPdY4lhJ.jpg",
+    "episodes": [
+      {
+        "date": "2025-05-27",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 493922,
+    "title": "Hereditary",
+    "year": 2018,
+    "posterPath": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
+    "episodes": [
+      {
+        "date": "2024-10-22",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 243,
+    "title": "High Fidelity",
+    "year": 2000,
+    "posterPath": "/e2LZGB62GMhv3Fo8tDZjY87I81a.jpg",
+    "episodes": [
+      {
+        "date": "2025-12-16",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Joanna Robinson",
+          "Rob Mahoney"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 16295,
+    "title": "Higher Learning",
+    "year": 1995,
+    "posterPath": "/tuud1Blsdwo1KQRdz5UVwjlLAWQ.jpg",
+    "episodes": [
+      {
+        "date": "2020-02-19",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8488,
+    "title": "Hitch",
+    "year": 2005,
+    "posterPath": "/x3W9H3nhGQbWSlyI8Amp2F6Z6cz.jpg",
+    "episodes": [
+      {
+        "date": "2026-07-21",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Mina Kimes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 771,
+    "title": "Home Alone",
+    "year": 1990,
+    "posterPath": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
+    "episodes": [
+      {
+        "date": "2020-11-17",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Mina Kimes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 772,
+    "title": "Home Alone 2: Lost in New York",
+    "year": 1992,
+    "posterPath": "/uuitWHpJwxD1wruFl2nZHIb4UGN.jpg",
+    "episodes": [
+      {
+        "date": "2024-12-24",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 5693,
+    "title": "Hoosiers",
+    "year": 1986,
+    "posterPath": "/dHpjZQXEdoi1xNLubM1rPmTHJYz.jpg",
+    "episodes": [
+      {
+        "date": "2021-11-26",
+        "guests": [
+          "Bill Simmons",
+          "Ryen Russillo"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 6479,
+    "title": "I Am Legend",
+    "year": 2007,
+    "posterPath": "/fhbiz5BsGUVEZmzPP72SoPlbMz0.jpg",
+    "episodes": [
+      {
+        "date": "2022-12-20",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9386,
+    "title": "In the Line of Fire",
+    "year": 1993,
+    "posterPath": "/3NvOFpmyECI3DNExYMtFIRcGMsu.jpg",
+    "episodes": [
+      {
+        "date": "2023-10-24",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 27205,
+    "title": "Inception",
+    "year": 2010,
+    "posterPath": "/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+    "episodes": [
+      {
+        "date": "2018-03-22",
+        "guests": [
+          "Jason Concepcion",
+          "Mallory Rubin",
+          "Sean Fennessey",
+          "Andrew Gruttadaro"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4478,
+    "title": "Indecent Proposal",
+    "year": 1993,
+    "posterPath": "/a39WoiTJEG5kNLIrr3kOMwg3LFg.jpg",
+    "episodes": [
+      {
+        "date": "2023-04-11",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 602,
+    "title": "Independence Day",
+    "year": 1996,
+    "posterPath": "/p0BPQGSPoSa8Ml0DAf2mB2kCU0R.jpg",
+    "episodes": [
+      {
+        "date": "2021-07-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 89,
+    "title": "Indiana Jones and the Last Crusade",
+    "year": 1989,
+    "posterPath": "/sizg1AU8f8JDZX4QIgE4pjUMBvx.jpg",
+    "episodes": [
+      {
+        "date": "2023-06-20",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 16869,
+    "title": "Inglourious Basterds",
+    "year": 2009,
+    "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
+    "episodes": [
+      {
+        "date": "2019-07-16",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 388,
+    "title": "Inside Man",
+    "year": 2006,
+    "posterPath": "/ffMUgkDZICNiyaws1Jkv8qG8uFW.jpg",
+    "episodes": [
+      {
+        "date": "2021-03-15",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 49018,
+    "title": "Insidious",
+    "year": 2011,
+    "posterPath": "/tmlDFIUpGRKiuWm9Ixc6CYDk4y0.jpg",
+    "episodes": [
+      {
+        "date": "2021-03-23",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11060,
+    "title": "Internal Affairs",
+    "year": 1990,
+    "posterPath": "/A4pH8DiNFEf2AgXkM4zk3ZpblV.jpg",
+    "episodes": [
+      {
+        "date": "2024-03-19",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1726,
+    "title": "Iron Man",
+    "year": 2008,
+    "posterPath": "/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+    "episodes": [
+      {
+        "date": "2023-05-02",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 270303,
+    "title": "It Follows",
+    "year": 2015,
+    "posterPath": "/iwnQ1JH1wdWrGYkgWySptJ5284A.jpg",
+    "episodes": [
+      {
+        "date": "2026-10-20",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 22897,
+    "title": "It's Complicated",
+    "year": 2009,
+    "posterPath": "/bmjPrJgrGENFRrERP7lCJ9FGIVB.jpg",
+    "episodes": [
+      {
+        "date": "2025-07-15",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins",
+          "Mina Kimes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 578,
+    "title": "Jaws",
+    "year": 1975,
+    "posterPath": "/lxM6kqilAdpdhqUl2biYp5frUxE.jpg",
+    "episodes": [
+      {
+        "date": "2018-07-04",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 579,
+    "title": "Jaws 2",
+    "year": 1978,
+    "posterPath": "/cN3ijEwsn4kBaRuHfcJpAQJbeWe.jpg",
+    "episodes": [
+      {
+        "date": "2025-07-08",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11943,
+    "title": "Jeremiah Johnson",
+    "year": 1972,
+    "posterPath": "/fANj1S3UmBB51wnKxYRKtw8LMBn.jpg",
+    "episodes": [
+      {
+        "date": "2025-10-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Bill\u2019s Dad"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9390,
+    "title": "Jerry Maguire",
+    "year": 1996,
+    "posterPath": "/lABvGN7fDk5ifnwZoxij6G96t2w.jpg",
+    "episodes": [
+      {
+        "date": "2024-05-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      },
+      {
+        "date": "2017-08-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Juliet Litman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 820,
+    "title": "JFK",
+    "year": 1991,
+    "posterPath": "/r0VWVTYlqdRCK5ZoOdNnHdqM2gt.jpg",
+    "episodes": [
+      {
+        "date": "2021-12-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 245891,
+    "title": "John Wick",
+    "year": 2014,
+    "posterPath": "/wXqWR7dHncNRbxoEGybEy7QTe9h.jpg",
+    "episodes": [
+      {
+        "date": "2024-09-17",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 324552,
+    "title": "John Wick: Chapter 2",
+    "year": 2017,
+    "posterPath": "/hXWBc0ioZP3cN4zCu6SN3YHXZVO.jpg",
+    "episodes": [
+      {
+        "date": "2019-05-14",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 16136,
+    "title": "Juice",
+    "year": 1992,
+    "posterPath": "/hfXFPMhNjLnCugBHMN0nrtKW7Ra.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-11",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Wosny Lambre"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 329,
+    "title": "Jurassic Park",
+    "year": 1993,
+    "posterPath": "/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg",
+    "episodes": [
+      {
+        "date": "2018-06-14",
+        "guests": [
+          "Sean Fennessey",
+          "David Shoemaker",
+          "Bryan Curtis"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 24548,
+    "title": "Just One of the Guys",
+    "year": 1985,
+    "posterPath": "/7ffvsRv8ueYYK0H3zocmNRPd8yN.jpg",
+    "episodes": [
+      {
+        "date": "2026-01-20",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 28387,
+    "title": "Kicking and Screaming",
+    "year": 1995,
+    "posterPath": "/ynAtSpTou7snNOq32djzILw9VCA.jpg",
+    "episodes": [
+      {
+        "date": "2020-10-06",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Andy Greenwald"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 951,
+    "title": "Kindergarten Cop",
+    "year": 1990,
+    "posterPath": "/nKnHWwkXyvhzCYWm3FyRAv3qBrl.jpg",
+    "episodes": [
+      {
+        "date": "2026-04-21",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9558,
+    "title": "King of New York",
+    "year": 1990,
+    "posterPath": "/1MyH4MJAJZJbb6wDVeOc2bTECtK.jpg",
+    "episodes": [
+      {
+        "date": "2020-01-16",
+        "guests": [
+          "Quentin Tarantino",
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4964,
+    "title": "Knocked Up",
+    "year": 2007,
+    "posterPath": "/b4OaXw2MW97VvIiZE0Sbn1NfxSh.jpg",
+    "episodes": [
+      {
+        "date": "2022-06-07",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 12102,
+    "title": "Kramer vs. Kramer",
+    "year": 1979,
+    "posterPath": "/3CUP5V5SWfHSK4qvkZF7lMNyugY.jpg",
+    "episodes": [
+      {
+        "date": "2022-02-21",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2118,
+    "title": "L.A. Confidential",
+    "year": 1997,
+    "posterPath": "/7jqrauDn3HabyvKfeKTBjzKNeom.jpg",
+    "episodes": [
+      {
+        "date": "2026-03-31",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Andy Greenwald"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 22803,
+    "title": "Law Abiding Citizen",
+    "year": 2009,
+    "posterPath": "/fcEXcip7v0O1ndV4VUdFqJSqbOg.jpg",
+    "episodes": [
+      {
+        "date": "2026-09-22",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8835,
+    "title": "Legally Blonde",
+    "year": 2001,
+    "posterPath": "/9ohlMrJHQqKhfUKh7Zr3JQqHNLZ.jpg",
+    "episodes": [
+      {
+        "date": "2021-07-13",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 941,
+    "title": "Lethal Weapon",
+    "year": 1987,
+    "posterPath": "/6gt44oqb4nE8vflPElffeGwsHVl.jpg",
+    "episodes": [
+      {
+        "date": "2021-04-06",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 942,
+    "title": "Lethal Weapon 2",
+    "year": 1989,
+    "posterPath": "/1EEIUw0tkX7AJZ1ikZrtKZZKlC6.jpg",
+    "episodes": [
+      {
+        "date": "2021-05-11",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 51876,
+    "title": "Limitless",
+    "year": 2011,
+    "posterPath": "/r8anWUCVK7MZEolcfPrM9eFkRO4.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-04",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 153,
+    "title": "Lost in Translation",
+    "year": 2003,
+    "posterPath": "/3jCLmYDIIiSMPujbwygNpqdpM8N.jpg",
+    "episodes": [
+      {
+        "date": "2023-09-05",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14736,
+    "title": "Love & Basketball",
+    "year": 2000,
+    "posterPath": "/zNZWNX19FZ5QyedprVM0ldsXFiP.jpg",
+    "episodes": [
+      {
+        "date": "2020-04-16",
+        "guests": [
+          "Bill Simmons",
+          "Jemele Hill"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 76341,
+    "title": "Mad Max: Fury Road",
+    "year": 2015,
+    "posterPath": "/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+    "episodes": [
+      {
+        "date": "2018-08-23",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Micah Peters",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 334,
+    "title": "Magnolia",
+    "year": 1999,
+    "posterPath": "/tpfC325Jk6S38VTe5dDWjWtoyxr.jpg",
+    "episodes": [
+      {
+        "date": "2024-04-16",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9942,
+    "title": "Major League",
+    "year": 1989,
+    "posterPath": "/ypUedY9zX4nGGf1lQv1UGc8PhPA.jpg",
+    "episodes": [
+      {
+        "date": "2019-04-10",
+        "guests": [
+          "Bill Simmons",
+          "Rembert Browne"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9509,
+    "title": "Man on Fire",
+    "year": 2004,
+    "posterPath": "/grCGLCcTHv9TChibzOwzUpykcjB.jpg",
+    "episodes": [
+      {
+        "date": "2022-12-06",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 334541,
+    "title": "Manchester by the Sea",
+    "year": 2016,
+    "posterPath": "/o9VXYOuaJxCEKOxbA86xqtwmqYn.jpg",
+    "episodes": [
+      {
+        "date": "2024-03-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 100279,
+    "title": "Manhunter",
+    "year": 1974,
+    "posterPath": "/jkVpV6Crjc6i7sf5EjezAqam5oY.jpg",
+    "episodes": [
+      {
+        "date": "2021-04-13",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10518,
+    "title": "Marathon Man",
+    "year": 1976,
+    "posterPath": "/uPNgubSiri2yvBQRPtP77ViYjN.jpg",
+    "episodes": [
+      {
+        "date": "2025-06-18",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 50839,
+    "title": "Margin Call",
+    "year": 2011,
+    "posterPath": "/xNXYXJ3XNC9o5wxDF2ImZ9b2es.jpg",
+    "episodes": [
+      {
+        "date": "2022-09-20",
+        "guests": [
+          "Bill Simmons",
+          "Ryen Russillo",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10625,
+    "title": "Mean Girls",
+    "year": 2004,
+    "posterPath": "/2ZkuQXvVhh45uSvkBej4S7Ix1NJ.jpg",
+    "episodes": [
+      {
+        "date": "2019-04-30",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1597,
+    "title": "Meet the Parents",
+    "year": 2000,
+    "posterPath": "/5tXJ9ctuyEOMUFLaeqRisbXowWs.jpg",
+    "episodes": [
+      {
+        "date": "2024-11-12",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 77,
+    "title": "Memento",
+    "year": 2000,
+    "posterPath": "/nzlv62aC0octS5AklAiWpXLX9Z0.jpg",
+    "episodes": [
+      {
+        "date": "2021-06-01",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 82,
+    "title": "Miami Vice",
+    "year": 2006,
+    "posterPath": "/1KGD2g0wOc7WBfHc5G19reLHQxk.jpg",
+    "episodes": [
+      {
+        "date": "2018-02-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4566,
+    "title": "Michael Clayton",
+    "year": 2007,
+    "posterPath": "/hhkW4yVIGo8Bee3UITKvqOvhNMG.jpg",
+    "episodes": [
+      {
+        "date": "2018-03-29",
+        "guests": [
+          "Chris Ryan",
+          "Justin Charity",
+          "Lindsay Zoladz"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9013,
+    "title": "Midnight Run",
+    "year": 1988,
+    "posterPath": "/yx0touyDQ9enWDsFgS4MbBwCSNd.jpg",
+    "episodes": [
+      {
+        "date": "2018-07-20",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 180,
+    "title": "Minority Report",
+    "year": 2002,
+    "posterPath": "/qtgFcnwh9dAFLocsDk2ySDVS8UF.jpg",
+    "episodes": [
+      {
+        "date": "2025-04-22",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14292,
+    "title": "Miracle",
+    "year": 2004,
+    "posterPath": "/mxtej2th8t8x0ufVBTyhsO6Htxj.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-18",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1700,
+    "title": "Misery",
+    "year": 1990,
+    "posterPath": "/klPO5oh1LOxiPpdDXZo1ADgpKcw.jpg",
+    "episodes": [
+      {
+        "date": "2022-07-05",
+        "guests": [
+          "Bill Simmons",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 954,
+    "title": "Mission: Impossible",
+    "year": 1996,
+    "posterPath": "/l5uxY5m5OInWpcExIpKG6AR3rgL.jpg",
+    "episodes": [
+      {
+        "date": "2018-07-26",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 353081,
+    "title": "Mission: Impossible - Fallout",
+    "year": 2018,
+    "posterPath": "/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg",
+    "episodes": [
+      {
+        "date": "2022-12-27",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 60308,
+    "title": "Moneyball",
+    "year": 2011,
+    "posterPath": "/4yIQq1e6iOcaZ5rLDG3lZBP3j7a.jpg",
+    "episodes": [
+      {
+        "date": "2017-08-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 787,
+    "title": "Mr. & Mrs. Smith",
+    "year": 2005,
+    "posterPath": "/kjD700RtyhveN3ZbOnSvUSne0Qj.jpg",
+    "episodes": [
+      {
+        "date": "2023-11-21",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2054,
+    "title": "Mr. Holland's Opus",
+    "year": 1995,
+    "posterPath": "/kBmwWeSN3ajnYHZ3dSybEobxEPI.jpg",
+    "episodes": [
+      {
+        "date": "2020-12-29",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 13105,
+    "title": "Mr. Mom",
+    "year": 1983,
+    "posterPath": "/x5X1X20BsyQgMHymQtLkfCfqMSU.jpg",
+    "episodes": [
+      {
+        "date": "2019-10-11",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 788,
+    "title": "Mrs. Doubtfire",
+    "year": 1993,
+    "posterPath": "/ualFkVe5zYDphGuJv37byW2Suim.jpg",
+    "episodes": [
+      {
+        "date": "2021-04-20",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8874,
+    "title": "My Best Friend's Wedding",
+    "year": 1997,
+    "posterPath": "/b5g4bp8gS5ovMyR5439AII6zQ3n.jpg",
+    "episodes": [
+      {
+        "date": "2018-08-09",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10377,
+    "title": "My Cousin Vinny",
+    "year": 1992,
+    "posterPath": "/iwSURa8nS2ujwrU3s1lfxxX7voH.jpg",
+    "episodes": [
+      {
+        "date": "2023-07-18",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 5825,
+    "title": "National Lampoon's Christmas Vacation",
+    "year": 1989,
+    "posterPath": "/oat42hUw8XzKYUmfy0YLAxYd484.jpg",
+    "episodes": [
+      {
+        "date": "2023-12-19",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11153,
+    "title": "National Lampoon's Vacation",
+    "year": 1983,
+    "posterPath": "/q3DvoqY06yZnRp9faH6uge7n7VP.jpg",
+    "episodes": [
+      {
+        "date": "2023-08-08",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 195589,
+    "title": "Neighbors",
+    "year": 2014,
+    "posterPath": "/sN1RU08CMi8xkRIibremh3AOdgw.jpg",
+    "episodes": [
+      {
+        "date": "2021-02-23",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10952,
+    "title": "New Jack City",
+    "year": 1991,
+    "posterPath": "/k9VjzXyGElRAxXyXgPvtRRSznyL.jpg",
+    "episodes": [
+      {
+        "date": "2021-03-09",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Logan Murdock"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14742,
+    "title": "Night Shift",
+    "year": 1982,
+    "posterPath": "/iS78MFtMDwWDP748juZQBK57C9o.jpg",
+    "episodes": [
+      {
+        "date": "2024-09-03",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 19494,
+    "title": "Nine to Five",
+    "year": 1980,
+    "posterPath": "/wndwKY8WnSfhCUn7iSXI37dE7yo.jpg",
+    "episodes": [
+      {
+        "date": "2026-11-17",
+        "guests": [
+          "Bill Simmons",
+          "Amy Poehler"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 6977,
+    "title": "No Country for Old Men",
+    "year": 2007,
+    "posterPath": "/6d5XOczc226jECq0LIX0siKtgHR.jpg",
+    "episodes": [
+      {
+        "date": "2019-07-03",
+        "guests": [
+          "Bill Simmons",
+          "Bill Hader",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10083,
+    "title": "No Way Out",
+    "year": 1987,
+    "posterPath": "/93CzsBvRhg035yvQosRtSsTL19v.jpg",
+    "episodes": [
+      {
+        "date": "2024-07-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 509,
+    "title": "Notting Hill",
+    "year": 1999,
+    "posterPath": "/hHRIf2XHeQMbyRb3HUx19SF5Ujw.jpg",
+    "episodes": [
+      {
+        "date": "2024-07-19",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1339713,
+    "title": "Obsession",
+    "year": 2026,
+    "posterPath": "/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
+    "episodes": [
+      {
+        "date": "2026-07-28",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 161,
+    "title": "Ocean's Eleven",
+    "year": 2001,
+    "posterPath": "/hQQCdZrsHtZyR6NbKH2YyCqd2fR.jpg",
+    "episodes": [
+      {
+        "date": "2018-06-07",
+        "guests": [
+          "Chris Ryan",
+          "Juliet Litman",
+          "Sean Fennessey",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 163,
+    "title": "Ocean's Twelve",
+    "year": 2004,
+    "posterPath": "/pE5anFf7nf6ah7V3VRezQ1KSovi.jpg",
+    "episodes": [
+      {
+        "date": "2020-03-05",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11635,
+    "title": "Old School",
+    "year": 2003,
+    "posterPath": "/nYtuwNHpEoIbTgS3aFPSEwZNN6l.jpg",
+    "episodes": [
+      {
+        "date": "2019-01-15",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 466272,
+    "title": "Once Upon a Time in... Hollywood",
+    "year": 2019,
+    "posterPath": "/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
+    "episodes": [
+      {
+        "date": "2020-02-06",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 16619,
+    "title": "Ordinary People",
+    "year": 1980,
+    "posterPath": "/5gQLGRmBV8XoqWgkxuRFwe3jZV7.jpg",
+    "episodes": [
+      {
+        "date": "2022-02-01",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14362,
+    "title": "Out for Justice",
+    "year": 1991,
+    "posterPath": "/nmfM1diysOyrX4JbvwS7uOomyes.jpg",
+    "episodes": [
+      {
+        "date": "2025-06-03",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1389,
+    "title": "Out of Sight",
+    "year": 1998,
+    "posterPath": "/v49q7AMR3pB4M762woWB1NYMCLF.jpg",
+    "episodes": [
+      {
+        "date": "2021-02-02",
+        "guests": [
+          "Bill Simmons",
+          "Ryen Russillo",
+          "Bill Lawrence"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1825,
+    "title": "Over the Top",
+    "year": 1987,
+    "posterPath": "/a926UPf4EYbHfjdzf012M5YHiQ5.jpg",
+    "episodes": [
+      {
+        "date": "2024-09-24",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2990,
+    "title": "Pacific Heights",
+    "year": 1990,
+    "posterPath": "/9iHD6xIrGSuuMEFWhwSVGXSddY2.jpg",
+    "episodes": [
+      {
+        "date": "2026-06-30",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4547,
+    "title": "Panic Room",
+    "year": 2002,
+    "posterPath": "/hANYbvfwxmkC9E4yY6YyJxYxlSJ.jpg",
+    "episodes": [
+      {
+        "date": "2022-03-29",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1552,
+    "title": "Parenthood",
+    "year": 1989,
+    "posterPath": "/29Y6yg0gSurkFYTh54yxDzLBmrT.jpg",
+    "episodes": [
+      {
+        "date": "2022-02-15",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9800,
+    "title": "Philadelphia",
+    "year": 1993,
+    "posterPath": "/tFe5Yoo5zT495okA49bq1vPPkiV.jpg",
+    "episodes": [
+      {
+        "date": "2024-01-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10189,
+    "title": "Pineapple Express",
+    "year": 2008,
+    "posterPath": "/6E50WjeOYjDZg9HXgPjYdGtY2jG.jpg",
+    "episodes": [
+      {
+        "date": "2022-10-18",
+        "guests": [
+          "Craig Horlbeck",
+          "Danny Kelly",
+          "Danny Heifetz"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 114150,
+    "title": "Pitch Perfect",
+    "year": 2012,
+    "posterPath": "/gsFoJk9g8W3zgaipRrrURk7LbiF.jpg",
+    "episodes": [
+      {
+        "date": "2022-10-04",
+        "guests": [
+          "Juliet Litman",
+          "Jodi Walker",
+          "Kate Halliwell"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2609,
+    "title": "Planes, Trains and Automobiles",
+    "year": 1987,
+    "posterPath": "/fwi2cET87xArJCb8MdbWq2BZO3n.jpg",
+    "episodes": [
+      {
+        "date": "2022-11-29",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1089,
+    "title": "Point Break",
+    "year": 1991,
+    "posterPath": "/tlbERIghrQ4oofqlbF7H0K0EYnx.jpg",
+    "episodes": [
+      {
+        "date": "2017-08-24",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Jason Concepcion",
+          "Mark Titus"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 609,
+    "title": "Poltergeist",
+    "year": 1982,
+    "posterPath": "/4eMN3GANH5GG4kXdHkrTZEUuQ9M.jpg",
+    "episodes": [
+      {
+        "date": "2024-10-08",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 106,
+    "title": "Predator",
+    "year": 1987,
+    "posterPath": "/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg",
+    "episodes": [
+      {
+        "date": "2021-04-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Shea Serrano",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 114,
+    "title": "Pretty Woman",
+    "year": 1990,
+    "posterPath": "/oVKX1Pt1q7jXTkTk51mu2S0sAB0.jpg",
+    "episodes": [
+      {
+        "date": "2019-03-26",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1592,
+    "title": "Primal Fear",
+    "year": 1996,
+    "posterPath": "/qJf2TzE8nRTFbFMPJNW6c8mI0KU.jpg",
+    "episodes": [
+      {
+        "date": "2023-07-04",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 57214,
+    "title": "Project X",
+    "year": 2012,
+    "posterPath": "/lUPDGT3lyRrq8SvWuNWG2DP64bR.jpg",
+    "episodes": [
+      {
+        "date": "2022-06-28",
+        "guests": [
+          "Bill Simmons",
+          "David Jacoby",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11983,
+    "title": "Proof of Life",
+    "year": 2000,
+    "posterPath": "/yw8x2i3vaHZZzpvqvF75E8q2N6M.jpg",
+    "episodes": [
+      {
+        "date": "2019-01-29",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 680,
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "posterPath": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+    "episodes": [
+      {
+        "date": "2024-07-29",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8428,
+    "title": "Pump Up the Volume",
+    "year": 1990,
+    "posterPath": "/s1SyKrARJG2R7FyS4zkNdaekLAW.jpg",
+    "episodes": [
+      {
+        "date": "2020-08-20",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Andy Greenwald"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 13763,
+    "title": "Purple Rain",
+    "year": 1984,
+    "posterPath": "/vkQmzaSuDj8QyXmwNhCceCAmwUe.jpg",
+    "episodes": [
+      {
+        "date": "2024-08-27",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11450,
+    "title": "Quiz Show",
+    "year": 1994,
+    "posterPath": "/yoGJo1h3Hl2exXPVcG9UXWDENtX.jpg",
+    "episodes": [
+      {
+        "date": "2025-10-21",
+        "guests": [
+          "Bill Simmons",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14976,
+    "title": "Rachel Getting Married",
+    "year": 2008,
+    "posterPath": "/bumaq3lqe4YSsq6LlYoge7e9ABk.jpg",
+    "episodes": [
+      {
+        "date": "2022-02-08",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 85,
+    "title": "Raiders of the Lost Ark",
+    "year": 1981,
+    "posterPath": "/ceG9VzoRAVGwivFU403Wc3AHRys.jpg",
+    "episodes": [
+      {
+        "date": "2021-06-08",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 380,
+    "title": "Rain Man",
+    "year": 1988,
+    "posterPath": "/iTNHwO896WKkaoPtpMMS74d8VNi.jpg",
+    "episodes": [
+      {
+        "date": "2021-08-24",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1369,
+    "title": "Rambo: First Blood Part II",
+    "year": 1985,
+    "posterPath": "/fVwRtWqEPdsCH21BVDGqgkAQcff.jpg",
+    "episodes": [
+      {
+        "date": "2026-09-15",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 3595,
+    "title": "Ransom",
+    "year": 1996,
+    "posterPath": "/4nmOA5ZOY2VlHzwSlKY03sF2JUz.jpg",
+    "episodes": [
+      {
+        "date": "2021-11-09",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2788,
+    "title": "Reality Bites",
+    "year": 1994,
+    "posterPath": "/qGDhodtpkpxkrFqokenGNJlzt6w.jpg",
+    "episodes": [
+      {
+        "date": "2019-02-27",
+        "guests": [
+          "Bill Simmons",
+          "Chuck Klosterman",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10637,
+    "title": "Remember the Titans",
+    "year": 2000,
+    "posterPath": "/825ohvC4wZ3gCuncCaqkWeQnK8h.jpg",
+    "episodes": [
+      {
+        "date": "2019-10-08",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Rembert Browne"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 500,
+    "title": "Reservoir Dogs",
+    "year": 1992,
+    "posterPath": "/xi8Iu6qyTfyZVDVy60raIOYJJmk.jpg",
+    "episodes": [
+      {
+        "date": "2019-07-26",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9346,
+    "title": "Risky Business",
+    "year": 1983,
+    "posterPath": "/82KOHShH9raGhkcAN3TztVjqjj3.jpg",
+    "episodes": [
+      {
+        "date": "2024-03-12",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10135,
+    "title": "Road House",
+    "year": 1989,
+    "posterPath": "/n7Ra0BRYQVn47kiqOMyS8vdY0QS.jpg",
+    "episodes": [
+      {
+        "date": "2024-03-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8367,
+    "title": "Robin Hood: Prince of Thieves",
+    "year": 1991,
+    "posterPath": "/hbRnWUNJkKKVN5mkcuC5ooqjE4e.jpg",
+    "episodes": [
+      {
+        "date": "2023-11-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 5548,
+    "title": "RoboCop",
+    "year": 1987,
+    "posterPath": "/hHtOgGb3NihlyRATHlKPaFApbrd.jpg",
+    "episodes": [
+      {
+        "date": "2025-08-05",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1366,
+    "title": "Rocky",
+    "year": 1976,
+    "posterPath": "/raayaQ9WTUGolsYHPWc2bGonu58.jpg",
+    "episodes": [
+      {
+        "date": "2025-03-04",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1367,
+    "title": "Rocky II",
+    "year": 1979,
+    "posterPath": "/nMaiiu0CzT77U4JZkUYV7KqdAjK.jpg",
+    "episodes": [
+      {
+        "date": "2025-12-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1371,
+    "title": "Rocky III",
+    "year": 1982,
+    "posterPath": "/uqw16i2kmwVqkJHzjzbDU4xZ0Pl.jpg",
+    "episodes": [
+      {
+        "date": "2022-05-25",
+        "guests": [
+          "Bill Simmons",
+          "Cousin Sal",
+          "Gus Ramsey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1374,
+    "title": "Rocky IV",
+    "year": 1985,
+    "posterPath": "/2MHUit4H6OK5adcOjnCN6suCKOl.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-04",
+        "guests": [
+          "Bill Simmons",
+          "Cousin Sal",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11484,
+    "title": "Rollerball",
+    "year": 1975,
+    "posterPath": "/cmcipEfexlhVLYQXqeSWp1YcsPY.jpg",
+    "episodes": [
+      {
+        "date": "2025-08-12",
+        "guests": [
+          "Bill Simmons",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8195,
+    "title": "Ronin",
+    "year": 1998,
+    "posterPath": "/AirrhRJjHwytOV0pdLu7YZ4DEyr.jpg",
+    "episodes": [
+      {
+        "date": "2020-04-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10220,
+    "title": "Rounders",
+    "year": 1998,
+    "posterPath": "/mqbMwYGwIChnaCO55h7v8DG8Wwy.jpg",
+    "episodes": [
+      {
+        "date": "2024-02-27",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      },
+      {
+        "date": "2018-09-11",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14534,
+    "title": "Rudy",
+    "year": 1993,
+    "posterPath": "/fAbfTCRpjHe2rprXBly55KL1dL9.jpg",
+    "episodes": [
+      {
+        "date": "2024-08-22",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 15698,
+    "title": "Running Scared",
+    "year": 1986,
+    "posterPath": "/btSCLq1vijy0fYO3dcIlUGb1uuI.jpg",
+    "episodes": [
+      {
+        "date": "2024-11-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11009,
+    "title": "Saturday Night Fever",
+    "year": 1977,
+    "posterPath": "/ylA7E5Md21aqgzxbwa2dFxX8LKV.jpg",
+    "episodes": [
+      {
+        "date": "2021-12-07",
+        "guests": [
+          "Bill Simmons",
+          "Jimmy Kimmel"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 857,
+    "title": "Saving Private Ryan",
+    "year": 1998,
+    "posterPath": "/uqx37cS8cpHg8U35f9U5IBlrCV3.jpg",
+    "episodes": [
+      {
+        "date": "2022-09-06",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2028,
+    "title": "Say Anything...",
+    "year": 1989,
+    "posterPath": "/nkucKciFGSRalw6dJtsglWqOXMC.jpg",
+    "episodes": [
+      {
+        "date": "2020-06-10",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Judd Apatow"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9475,
+    "title": "Scent of a Woman",
+    "year": 1992,
+    "posterPath": "/4adI7IaveWb7EidYXfLb3MK3CgO.jpg",
+    "episodes": [
+      {
+        "date": "2022-08-22",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14684,
+    "title": "School Ties",
+    "year": 1992,
+    "posterPath": "/h9u6VSyEPlF5L69QSzOh1eo4F5q.jpg",
+    "episodes": [
+      {
+        "date": "2022-08-08",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4232,
+    "title": "Scream",
+    "year": 1996,
+    "posterPath": "/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg",
+    "episodes": [
+      {
+        "date": "2017-10-12",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Shea Serrano",
+          "K. Austin Collins",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 807,
+    "title": "Se7en",
+    "year": 1995,
+    "posterPath": "/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
+    "episodes": [
+      {
+        "date": "2020-09-22",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 12150,
+    "title": "Sea of Love",
+    "year": 1989,
+    "posterPath": "/vJ88WmJ12eAK9CRb3cggn9CJthH.jpg",
+    "episodes": [
+      {
+        "date": "2023-12-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Wosny Lambre"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14291,
+    "title": "Searching for Bobby Fischer",
+    "year": 1993,
+    "posterPath": "/oAJpHkMpfXiFY9F3HocIz9fhHLc.jpg",
+    "episodes": [
+      {
+        "date": "2024-01-02",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Charles Holmes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 31121,
+    "title": "Shampoo",
+    "year": 1975,
+    "posterPath": "/6jmFvXPV6OhtX3AkAVnH7rwdeUJ.jpg",
+    "episodes": [
+      {
+        "date": "2025-12-09",
+        "guests": [
+          "Bill Simmons",
+          "Cameron Crowe",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11363,
+    "title": "She's the One",
+    "year": 1996,
+    "posterPath": "/wNd6qM8Qa8tLFOiUOiEivh0qBkH.jpg",
+    "episodes": [
+      {
+        "date": "2026-07-14",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 7485,
+    "title": "Shooter",
+    "year": 2007,
+    "posterPath": "/2aWGxo1E5polpBjPvtBRkWp7qaS.jpg",
+    "episodes": [
+      {
+        "date": "2022-03-22",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 339692,
+    "title": "Shot Caller",
+    "year": 2017,
+    "posterPath": "/qLmLz2wtyYvmW8Ult3l2ngOnW8v.jpg",
+    "episodes": [
+      {
+        "date": "2024-04-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 273481,
+    "title": "Sicario",
+    "year": 2015,
+    "posterPath": "/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
+    "episodes": [
+      {
+        "date": "2026-03-03",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9675,
+    "title": "Sideways",
+    "year": 2004,
+    "posterPath": "/zOsaxYLgvZVU7cJBpPn8CuE0MrP.jpg",
+    "episodes": [
+      {
+        "date": "2023-01-10",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 82693,
+    "title": "Silver Linings Playbook",
+    "year": 2012,
+    "posterPath": "/fhHB1uvfFKKFbj6bTKE8xdtsjKi.jpg",
+    "episodes": [
+      {
+        "date": "2024-01-16",
+        "guests": [
+          "Chris Ryan",
+          "Andy Greenwald",
+          "Zach Baron"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9605,
+    "title": "Single White Female",
+    "year": 1992,
+    "posterPath": "/yPGK58CcAM8NAX8ycR1jdjo2wiE.jpg",
+    "episodes": [
+      {
+        "date": "2026-06-08",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11068,
+    "title": "Singles",
+    "year": 1992,
+    "posterPath": "/4T7OKBdkNBorRKWw7VSeuA225z1.jpg",
+    "episodes": [
+      {
+        "date": "2022-09-13",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1233413,
+    "title": "Sinners",
+    "year": 2025,
+    "posterPath": "/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg",
+    "episodes": [
+      {
+        "date": "2025-08-18",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 37724,
+    "title": "Skyfall",
+    "year": 2012,
+    "posterPath": "/d0IVecFQvsGdSbnMAHqiYsNYaJT.jpg",
+    "episodes": [
+      {
+        "date": "2019-11-21",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11590,
+    "title": "Slap Shot",
+    "year": 1977,
+    "posterPath": "/k5dvEA7ajd90mf3KrF6m6LnYXOv.jpg",
+    "episodes": [
+      {
+        "date": "2024-06-04",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 7442,
+    "title": "Sleeping with the Enemy",
+    "year": 1991,
+    "posterPath": "/zaUkndJP8IClB1gMsbw13PoVeLS.jpg",
+    "episodes": [
+      {
+        "date": "2021-02-16",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 858,
+    "title": "Sleepless in Seattle",
+    "year": 1993,
+    "posterPath": "/jAXfku1u1uaLGh4cUmK0ESf1pPu.jpg",
+    "episodes": [
+      {
+        "date": "2023-02-14",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8688,
+    "title": "Snake Eyes",
+    "year": 1998,
+    "posterPath": "/brZWaM3lXPz3zXxNigsAybthftk.jpg",
+    "episodes": [
+      {
+        "date": "2025-11-11",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2322,
+    "title": "Sneakers",
+    "year": 1992,
+    "posterPath": "/l2pIGwCvpZEpBuMb55YBl6A04Jv.jpg",
+    "episodes": [
+      {
+        "date": "2025-10-14",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10442,
+    "title": "So I Married an Axe Murderer",
+    "year": 1993,
+    "posterPath": "/zQlpQDKDADKlgqfMs1E191ofDJU.jpg",
+    "episodes": [
+      {
+        "date": "2023-10-17",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 31650,
+    "title": "Someone to Watch Over Me",
+    "year": 1987,
+    "posterPath": "/tal154ck3msMspyDWiWOArmnkKK.jpg",
+    "episodes": [
+      {
+        "date": "2025-04-29",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9348,
+    "title": "Species",
+    "year": 1995,
+    "posterPath": "/cT5wdyo8kT7dycqjrolJ2sHWkFx.jpg",
+    "episodes": [
+      {
+        "date": "2025-07-22",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1637,
+    "title": "Speed",
+    "year": 1994,
+    "posterPath": "/82PkCE4R95KhHICUDF7G4Ly2z3l.jpg",
+    "episodes": [
+      {
+        "date": "2026-08-18",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      },
+      {
+        "date": "2017-09-21",
+        "guests": [
+          "Bill Simmons",
+          "Jason Concepcion",
+          "Shea Serrano",
+          "Donnie Kwak"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 557,
+    "title": "Spider-Man",
+    "year": 2002,
+    "posterPath": "/or6XJBVpcEbIkma0V9zshnbEtx4.jpg",
+    "episodes": [
+      {
+        "date": "2022-04-19",
+        "guests": [
+          "Van Lathan",
+          "Charles Holmes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 314365,
+    "title": "Spotlight",
+    "year": 2015,
+    "posterPath": "/8DPGG400FgaFWaqcv11n8mRd2NG.jpg",
+    "episodes": [
+      {
+        "date": "2020-10-20",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Ryen Russillo"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11557,
+    "title": "St. Elmo's Fire",
+    "year": 1985,
+    "posterPath": "/g2SL3XHJas7hebZ2hhTrYLpKToD.jpg",
+    "episodes": [
+      {
+        "date": "2020-07-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 235,
+    "title": "Stand by Me",
+    "year": 1986,
+    "posterPath": "/vz0w9BSehcqjDcJOjRaCk7fgJe7.jpg",
+    "episodes": [
+      {
+        "date": "2020-07-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11,
+    "title": "Star Wars",
+    "year": 1977,
+    "posterPath": "/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
+    "episodes": [
+      {
+        "date": "2025-05-06",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 12133,
+    "title": "Step Brothers",
+    "year": 2008,
+    "posterPath": "/nvggBbEraUTAVR6ffP3AaBUWSHs.jpg",
+    "episodes": [
+      {
+        "date": "2018-07-13",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10890,
+    "title": "Stripes",
+    "year": 1981,
+    "posterPath": "/toyyN62VLUXoUudFbHPdrrmRFSZ.jpg",
+    "episodes": [
+      {
+        "date": "2021-06-22",
+        "guests": [
+          "Bill Simmons",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9091,
+    "title": "Sudden Death",
+    "year": 1995,
+    "posterPath": "/hVIBC3ZrVCDV1VE9KyExW3heqZc.jpg",
+    "episodes": [
+      {
+        "date": "2023-04-25",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8363,
+    "title": "Superbad",
+    "year": 2007,
+    "posterPath": "/ek8e8txUyUwd2BNqj6lFEerJfbq.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-04",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10218,
+    "title": "Swingers",
+    "year": 1996,
+    "posterPath": "/rRjWk68kU3a2so4lgr3TKB7Y5vA.jpg",
+    "episodes": [
+      {
+        "date": "2020-07-09",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8681,
+    "title": "Taken",
+    "year": 2008,
+    "posterPath": "/ognkaUSNgJe1a2pjB4UNdzEo5jT.jpg",
+    "episodes": [
+      {
+        "date": "2018-09-03",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9718,
+    "title": "Talladega Nights: The Ballad of Ricky Bobby",
+    "year": 2006,
+    "posterPath": "/3iCiTqsmJz1mO85AHzTiHNkRmb6.jpg",
+    "episodes": [
+      {
+        "date": "2026-09-08",
+        "guests": [
+          "Craig Horlbeck",
+          "Danny Heifetz",
+          "Danny Kelly"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9618,
+    "title": "Tango & Cash",
+    "year": 1989,
+    "posterPath": "/jxxxjTu87OSmQYkMFF7MgOEDXRn.jpg",
+    "episodes": [
+      {
+        "date": "2022-08-30",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 103,
+    "title": "Taxi Driver",
+    "year": 1976,
+    "posterPath": "/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
+    "episodes": [
+      {
+        "date": "2021-02-09",
+        "guests": [
+          "Bill Simmons",
+          "Bill Hader",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11824,
+    "title": "Teen Wolf",
+    "year": 1985,
+    "posterPath": "/bv9rY9eoue2Hat6tcvrKVQ0ow8v.jpg",
+    "episodes": [
+      {
+        "date": "2020-08-06",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 280,
+    "title": "Terminator 2: Judgment Day",
+    "year": 1991,
+    "posterPath": "/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg",
+    "episodes": [
+      {
+        "date": "2021-01-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 6957,
+    "title": "The 40 Year-Old Virgin",
+    "year": 2005,
+    "posterPath": "/mVeoqL37gzhMXQVpONi9DGOQ3tZ.jpg",
+    "episodes": [
+      {
+        "date": "2020-08-25",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9087,
+    "title": "The American President",
+    "year": 1995,
+    "posterPath": "/hudVVQa0jCspRPYGLJwUVsteKsk.jpg",
+    "episodes": [
+      {
+        "date": "2020-11-03",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 23479,
+    "title": "The Bad News Bears",
+    "year": 1976,
+    "posterPath": "/kJNXMni0ObOXLth6v9xpUhWbtrp.jpg",
+    "episodes": [
+      {
+        "date": "2024-06-25",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 12560,
+    "title": "The Big Chill",
+    "year": 1983,
+    "posterPath": "/rU8kjMEL5Mn0EWm3gOShPHBEZ4l.jpg",
+    "episodes": [
+      {
+        "date": "2023-09-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 115,
+    "title": "The Big Lebowski",
+    "year": 1998,
+    "posterPath": "/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg",
+    "episodes": [
+      {
+        "date": "2018-03-09",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Jason Concepcion",
+          "David Shoemaker"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2667,
+    "title": "The Blair Witch Project",
+    "year": 1999,
+    "posterPath": "/9050VGrYjYrEjpOvDZVAngLbg1f.jpg",
+    "episodes": [
+      {
+        "date": "2024-10-01",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 525,
+    "title": "The Blues Brothers",
+    "year": 1980,
+    "posterPath": "/b0hq1d2d7FIvRGNLewKLm79JNTK.jpg",
+    "episodes": [
+      {
+        "date": "2025-02-11",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 619,
+    "title": "The Bodyguard",
+    "year": 1992,
+    "posterPath": "/ihWF0uY1xnKqw9YK7ZHNLUZOhcO.jpg",
+    "episodes": [
+      {
+        "date": "2021-07-27",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2501,
+    "title": "The Bourne Identity",
+    "year": 2002,
+    "posterPath": "/aP8swke3gmowbkfZ6lmNidu0y9p.jpg",
+    "episodes": [
+      {
+        "date": "2020-12-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2108,
+    "title": "The Breakfast Club",
+    "year": 1985,
+    "posterPath": "/gp4zlj7wgbiofLMNsTPndMuO3PN.jpg",
+    "episodes": [
+      {
+        "date": "2020-02-13",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11873,
+    "title": "The Color of Money",
+    "year": 1986,
+    "posterPath": "/dVdnHmdQu3JtLAAksjTmTEF76gD.jpg",
+    "episodes": [
+      {
+        "date": "2021-10-19",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 138843,
+    "title": "The Conjuring",
+    "year": 2013,
+    "posterPath": "/wVYREutTvI2tmxr6ujrHT704wGF.jpg",
+    "episodes": [
+      {
+        "date": "2020-07-21",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 155,
+    "title": "The Dark Knight",
+    "year": 2008,
+    "posterPath": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "episodes": [
+      {
+        "date": "2017-11-16",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1422,
+    "title": "The Departed",
+    "year": 2006,
+    "posterPath": "/nT97ifVT2J1yMQmeq20Qblg61T.jpg",
+    "episodes": [
+      {
+        "date": "2021-10-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      },
+      {
+        "date": "2017-08-17",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 350,
+    "title": "The Devil Wears Prada",
+    "year": 2006,
+    "posterPath": "/8912AsVuS7Sj915apArUFbv6F9L.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-04",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1813,
+    "title": "The Devil's Advocate",
+    "year": 1997,
+    "posterPath": "/5ZzBGpxy55OQzHxKVY11IpY6a0o.jpg",
+    "episodes": [
+      {
+        "date": "2023-07-25",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10537,
+    "title": "The Doors",
+    "year": 1991,
+    "posterPath": "/x1LM3dzGuG6xOz0aT2e71o11vhu.jpg",
+    "episodes": [
+      {
+        "date": "2021-03-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Chuck Klosterman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9433,
+    "title": "The Edge",
+    "year": 1997,
+    "posterPath": "/zplJqfuUyqzW0D4jX3W1afl0d7b.jpg",
+    "episodes": [
+      {
+        "date": "2022-10-25",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 156022,
+    "title": "The Equalizer",
+    "year": 2014,
+    "posterPath": "/9u4yW7yPA0BQ2pv9XwiNzItwvp8.jpg",
+    "episodes": [
+      {
+        "date": "2023-08-29",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Bill's Dad"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9552,
+    "title": "The Exorcist",
+    "year": 1973,
+    "posterPath": "/5x0CeVHJI8tcDx8tUUwYHQSNILq.jpg",
+    "episodes": [
+      {
+        "date": "2020-10-29",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9799,
+    "title": "The Fast and the Furious",
+    "year": 2001,
+    "posterPath": "/gqY0ITBgT7A82poL9jv851qdnIb.jpg",
+    "episodes": [
+      {
+        "date": "2019-01-22",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 37233,
+    "title": "The Firm",
+    "year": 1993,
+    "posterPath": "/kFexXCzidkm4LwlgZqxsJsDQB5v.jpg",
+    "episodes": [
+      {
+        "date": "2018-12-11",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 5503,
+    "title": "The Fugitive",
+    "year": 1993,
+    "posterPath": "/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg",
+    "episodes": [
+      {
+        "date": "2024-02-06",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mallory Rubin"
+        ]
+      },
+      {
+        "date": "2022-01-04",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Andy Greenwald"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 284536,
+    "title": "The Gambler",
+    "year": 2014,
+    "posterPath": "/hIgU3cxn7Y87joQGM3srofnXOm5.jpg",
+    "episodes": [
+      {
+        "date": "2024-12-17",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2649,
+    "title": "The Game",
+    "year": 1997,
+    "posterPath": "/4UOa079915QjiTA2u5hT2yKVgUu.jpg",
+    "episodes": [
+      {
+        "date": "2020-09-29",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 238,
+    "title": "The Godfather",
+    "year": 1972,
+    "posterPath": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    "episodes": [
+      {
+        "date": "2019-01-08",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 240,
+    "title": "The Godfather Part II",
+    "year": 1974,
+    "posterPath": "/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg",
+    "episodes": [
+      {
+        "date": "2022-01-04",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 242,
+    "title": "The Godfather Part III",
+    "year": 1990,
+    "posterPath": "/lm3pQ2QoQ16pextRsmnUbG2onES.jpg",
+    "episodes": [
+      {
+        "date": "2020-03-17",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9272,
+    "title": "The Good Son",
+    "year": 1993,
+    "posterPath": "/6jZ1eef6SCVSMb4o1pSHHq84Nyf.jpg",
+    "episodes": [
+      {
+        "date": "2026-06-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 120467,
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "posterPath": "/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+    "episodes": [
+      {
+        "date": "2024-08-13",
+        "guests": [
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Andy Greenwald"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11087,
+    "title": "The Hand That Rocks the Cradle",
+    "year": 1992,
+    "posterPath": "/1fBnyO3SbNBplck45js6O4pQaLw.jpg",
+    "episodes": [
+      {
+        "date": "2026-06-15",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 18785,
+    "title": "The Hangover",
+    "year": 2009,
+    "posterPath": "/A0uS9rHR56FeBtpjVki16M5xxSW.jpg",
+    "episodes": [
+      {
+        "date": "2019-05-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1581,
+    "title": "The Holiday",
+    "year": 2006,
+    "posterPath": "/h1ITOpvJN3Tw4Sy60w2QTfYMvdd.jpg",
+    "episodes": [
+      {
+        "date": "2019-11-14",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins",
+          "Kari Simmons"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 68924,
+    "title": "The Ice Storm",
+    "year": 1997,
+    "posterPath": "/3a6uLta7K8Dzojps4RoJAPHD0km.jpg",
+    "episodes": [
+      {
+        "date": "2022-03-01",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9008,
+    "title": "The Insider",
+    "year": 1999,
+    "posterPath": "/3BYhikNhkWALAbpAdoL0rcBrl5A.jpg",
+    "episodes": [
+      {
+        "date": "2024-01-30",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9654,
+    "title": "The Italian Job",
+    "year": 2003,
+    "posterPath": "/eSkjK4kctyrWpFhxl35GPvSs6tI.jpg",
+    "episodes": [
+      {
+        "date": "2026-08-11",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1885,
+    "title": "The Karate Kid",
+    "year": 1984,
+    "posterPath": "/1mp4ViklKvA0WXXsNvNx0RBuiit.jpg",
+    "episodes": [
+      {
+        "date": "2020-03-26",
+        "guests": [
+          "Bill Simmons",
+          "Ryen Russillo"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8856,
+    "title": "The Karate Kid Part II",
+    "year": 1986,
+    "posterPath": "/k0OwgRR6PNu7h3SiqpCbRdZWNaG.jpg",
+    "episodes": [
+      {
+        "date": "2026-08-03",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10495,
+    "title": "The Karate Kid Part III",
+    "year": 1989,
+    "posterPath": "/lVZ3r0iDwGejlCvFEvXGzhQB9ds.jpg",
+    "episodes": [
+      {
+        "date": "2026-11-23",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9319,
+    "title": "The Last Boy Scout",
+    "year": 1991,
+    "posterPath": "/glPswihcZYoAQ4YM2uJF4UACy8T.jpg",
+    "episodes": [
+      {
+        "date": "2021-12-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 16980,
+    "title": "The Last Days of Disco",
+    "year": 1998,
+    "posterPath": "/lReaAZCsA0GXvJrxzSMsFxwgh6F.jpg",
+    "episodes": [
+      {
+        "date": "2023-05-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9361,
+    "title": "The Last of the Mohicans",
+    "year": 1992,
+    "posterPath": "/qzJMPWRtZveBkxXOv3ucWhoJuyj.jpg",
+    "episodes": [
+      {
+        "date": "2020-08-11",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 15982,
+    "title": "The Legend of Billie Jean",
+    "year": 1985,
+    "posterPath": "/x2u2YtbJ9XySs3MdaIly8Gfp66.jpg",
+    "episodes": [
+      {
+        "date": "2025-09-09",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 4985,
+    "title": "The Longest Yard",
+    "year": 1974,
+    "posterPath": "/2qtpPGRpMEnwhRRoq3iqyQm238V.jpg",
+    "episodes": [
+      {
+        "date": "2024-06-19",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 286217,
+    "title": "The Martian",
+    "year": 2015,
+    "posterPath": "/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg",
+    "episodes": [
+      {
+        "date": "2020-10-13",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1035259,
+    "title": "The Naked Gun",
+    "year": 2025,
+    "posterPath": "/rwla9vqzrKVVKVKiOuROTIXGsxj.jpg",
+    "episodes": [
+      {
+        "date": "2024-07-02",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11393,
+    "title": "The Natural",
+    "year": 1984,
+    "posterPath": "/fwn1gYeOkS1XHKVFdNorKSIpix8.jpg",
+    "episodes": [
+      {
+        "date": "2019-03-19",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 290250,
+    "title": "The Nice Guys",
+    "year": 2016,
+    "posterPath": "/clq4So9spa9cXk3MZy2iMdqkxP2.jpg",
+    "episodes": [
+      {
+        "date": "2026-03-24",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Rob Mahoney"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11036,
+    "title": "The Notebook",
+    "year": 2004,
+    "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",
+    "episodes": [
+      {
+        "date": "2019-06-25",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins",
+          "Andrew Gruttadaro"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 794,
+    "title": "The Omen",
+    "year": 1976,
+    "posterPath": "/kMBBlvqdfxnXkfEGugmMwvlBHnU.jpg",
+    "episodes": [
+      {
+        "date": "2023-10-31",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9944,
+    "title": "The Pelican Brief",
+    "year": 1993,
+    "posterPath": "/7B1HS0SqfJR1jbeHS6V0ZWdzLXP.jpg",
+    "episodes": [
+      {
+        "date": "2023-12-12",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2133,
+    "title": "The Perfect Storm",
+    "year": 2000,
+    "posterPath": "/vJPoxqgpfFNbGi0HyoNsjFeLCio.jpg",
+    "episodes": [
+      {
+        "date": "2020-07-02",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10403,
+    "title": "The Player",
+    "year": 1992,
+    "posterPath": "/tZ3kDut2dhFVGkWNEn9xoCHCNAx.jpg",
+    "episodes": [
+      {
+        "date": "2022-04-12",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2493,
+    "title": "The Princess Bride",
+    "year": 1987,
+    "posterPath": "/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg",
+    "episodes": [
+      {
+        "date": "2018-04-12",
+        "guests": [
+          "Juliet Litman",
+          "David Shoemaker"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 271736,
+    "title": "The Program",
+    "year": 2015,
+    "posterPath": "/7qb8L1SydRGGc3cuN0EUvOqLnCB.jpg",
+    "episodes": [
+      {
+        "date": "2020-12-08",
+        "guests": [
+          "Bill Simmons",
+          "Ryen Russillo",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 158015,
+    "title": "The Purge",
+    "year": 2013,
+    "posterPath": "/x6hwbnR2nGacSzljqYaXY25w1Me.jpg",
+    "episodes": [
+      {
+        "date": "2023-03-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10393,
+    "title": "The Replacements",
+    "year": 2000,
+    "posterPath": "/6qerI41HqkdRlio1sG0d5HLZcFN.jpg",
+    "episodes": [
+      {
+        "date": "2024-11-19",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9802,
+    "title": "The Rock",
+    "year": 1996,
+    "posterPath": "/eBcoxveWzzXQrCrwWMGAROcqgpP.jpg",
+    "episodes": [
+      {
+        "date": "2021-05-25",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mina Kimes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9428,
+    "title": "The Royal Tenenbaums",
+    "year": 2001,
+    "posterPath": "/nG7hZJn7wQTSDCQT39Gy3s3tbrp.jpg",
+    "episodes": [
+      {
+        "date": "2021-01-12",
+        "guests": [
+          "Chris Ryan",
+          "Andy Greenwald"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 865,
+    "title": "The Running Man",
+    "year": 1987,
+    "posterPath": "/GTAUOhO4BN0peJVvxGEQydJvUO.jpg",
+    "episodes": [
+      {
+        "date": "2024-04-30",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10003,
+    "title": "The Saint",
+    "year": 1997,
+    "posterPath": "/z83Pxy1dSf8pJ0XiYCdTqs7jZUY.jpg",
+    "episodes": [
+      {
+        "date": "2025-04-05",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11528,
+    "title": "The Sandlot",
+    "year": 1993,
+    "posterPath": "/7PYqz0viEuW8qTvuGinUMjDWMnj.jpg",
+    "episodes": [
+      {
+        "date": "2020-08-04",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin",
+          "Mina Kimes"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 278,
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "posterPath": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+    "episodes": [
+      {
+        "date": "2019-09-25",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Bill\u2019s Dad"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 694,
+    "title": "The Shining",
+    "year": 1980,
+    "posterPath": "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+    "episodes": [
+      {
+        "date": "2019-10-31",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 274,
+    "title": "The Silence of the Lambs",
+    "year": 1991,
+    "posterPath": "/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
+    "episodes": [
+      {
+        "date": "2024-10-15",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Mallory Rubin"
+        ]
+      },
+      {
+        "date": "2017-09-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 745,
+    "title": "The Sixth Sense",
+    "year": 1999,
+    "posterPath": "/vOyfUXNFSnaTk7Vk5AjpsKTUWsu.jpg",
+    "episodes": [
+      {
+        "date": "2024-09-10",
+        "guests": [
+          "Sean Fennessey",
+          "Chris Ryan",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 37799,
+    "title": "The Social Network",
+    "year": 2010,
+    "posterPath": "/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
+    "episodes": [
+      {
+        "date": "2018-05-24",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9277,
+    "title": "The Sting",
+    "year": 1973,
+    "posterPath": "/ckmYng37zey8INYf6d10cVgIG93.jpg",
+    "episodes": [
+      {
+        "date": "2025-09-30",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8992,
+    "title": "The Sure Thing",
+    "year": 1985,
+    "posterPath": "/a9cuohQn5kczi4htWZAZjEZvXkZ.jpg",
+    "episodes": [
+      {
+        "date": "2025-12-18",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1213,
+    "title": "The Talented Mr. Ripley",
+    "year": 1999,
+    "posterPath": "/6ojHgqtIR41O2qLKa7LFUVj0cZa.jpg",
+    "episodes": [
+      {
+        "date": "2019-12-24",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 218,
+    "title": "The Terminator",
+    "year": 1984,
+    "posterPath": "/qvktm0BHcnmDpul4Hz01GIazWPr.jpg",
+    "episodes": [
+      {
+        "date": "2021-01-21",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 30497,
+    "title": "The Texas Chain Saw Massacre",
+    "year": 1974,
+    "posterPath": "/mpgkRPH1GNkMCgdPk2OMyHzAks7.jpg",
+    "episodes": [
+      {
+        "date": "2026-10-06",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 23168,
+    "title": "The Town",
+    "year": 2010,
+    "posterPath": "/3NIzyXkfylsjflRKSz8Fts3lXzm.jpg",
+    "episodes": [
+      {
+        "date": "2019-08-02",
+        "guests": [
+          "Bill Simmons",
+          "Ryen Russillo",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 37165,
+    "title": "The Truman Show",
+    "year": 1998,
+    "posterPath": "/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
+    "episodes": [
+      {
+        "date": "2025-11-04",
+        "guests": [
+          "Bill Simmons",
+          "Glen Powell",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 117,
+    "title": "The Untouchables",
+    "year": 1987,
+    "posterPath": "/tPq0R4jTO4Ey8ZspFaWK9wGA4Ls.jpg",
+    "episodes": [
+      {
+        "date": "2022-06-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 629,
+    "title": "The Usual Suspects",
+    "year": 1995,
+    "posterPath": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg",
+    "episodes": [
+      {
+        "date": "2020-09-08",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8740,
+    "title": "The Vanishing",
+    "year": 1988,
+    "posterPath": "/cyOC0KO1aMikFHPBnZ0OG63TLzO.jpg",
+    "episodes": [
+      {
+        "date": "2023-02-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 24226,
+    "title": "The Verdict",
+    "year": 1982,
+    "posterPath": "/iYEuFP1bpj5yOenKliiRFcNO3VE.jpg",
+    "episodes": [
+      {
+        "date": "2022-12-13",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 249,
+    "title": "The War of the Roses",
+    "year": 1989,
+    "posterPath": "/9VWwYsuXhRImUtrJGvN6bYJB2He.jpg",
+    "episodes": [
+      {
+        "date": "2024-04-09",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11474,
+    "title": "The Warriors",
+    "year": 1979,
+    "posterPath": "/d6YZpBq4BhQr1K985J3CuL1cA8J.jpg",
+    "episodes": [
+      {
+        "date": "2019-02-05",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 106646,
+    "title": "The Wolf of Wall Street",
+    "year": 2013,
+    "posterPath": "/kW9LmvYHAaS9iA0tHmZVq8hQYoq.jpg",
+    "episodes": [
+      {
+        "date": "2019-12-03",
+        "guests": [
+          "Sean Fennessey",
+          "Chris Ryan",
+          "Ryen Russillo"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 7345,
+    "title": "There Will Be Blood",
+    "year": 2007,
+    "posterPath": "/fa0RDkAlCec0STeMNAhPaF89q6U.jpg",
+    "episodes": [
+      {
+        "date": "2022-07-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 544,
+    "title": "There's Something About Mary",
+    "year": 1998,
+    "posterPath": "/slJD1Dvnsf15LoeqhERsyzisAdn.jpg",
+    "episodes": [
+      {
+        "date": "2026-05-05",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8337,
+    "title": "They Live",
+    "year": 1988,
+    "posterPath": "/ngnybFTuopfbfmmEeX9jjBQQmF6.jpg",
+    "episodes": [
+      {
+        "date": "2023-10-10",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11524,
+    "title": "Thief",
+    "year": 1981,
+    "posterPath": "/bpjRGwfYJ71bU0hNhLIz7g3t6Oy.jpg",
+    "episodes": [
+      {
+        "date": "2021-04-01",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 109414,
+    "title": "This Is the End",
+    "year": 2013,
+    "posterPath": "/tNIW0NhX1hKvUsy6PQ80DOKUhkD.jpg",
+    "episodes": [
+      {
+        "date": "2023-06-27",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10478,
+    "title": "Tin Cup",
+    "year": 1996,
+    "posterPath": "/rB7OvMmjcBFoogleORaUqrRgp8g.jpg",
+    "episodes": [
+      {
+        "date": "2025-09-16",
+        "guests": [
+          "Bill Simmons",
+          "Joe House",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 597,
+    "title": "Titanic",
+    "year": 1997,
+    "posterPath": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    "episodes": [
+      {
+        "date": "2022-03-15",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan"
+        ]
+      },
+      {
+        "date": "2017-09-28",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins",
+          "K. Austin Collins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9846,
+    "title": "To Live and Die in L.A.",
+    "year": 1985,
+    "posterPath": "/2iW3pSihBIhXjnBQmUJ0mAiZbB5.jpg",
+    "episodes": [
+      {
+        "date": "2026-03-17",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11969,
+    "title": "Tombstone",
+    "year": 1993,
+    "posterPath": "/wGFCvylul8iEQhJOKfwZGGvXMzA.jpg",
+    "episodes": [
+      {
+        "date": "2018-12-24",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11381,
+    "title": "Tommy Boy",
+    "year": 1995,
+    "posterPath": "/jeEM8v1OA9u6F5NC2lzXD04Ls1U.jpg",
+    "episodes": [
+      {
+        "date": "2020-04-03",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Cousin Sal"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 744,
+    "title": "Top Gun",
+    "year": 1986,
+    "posterPath": "/xUuHj3CgmZQ9P2cMaqQs4J0d4Zc.jpg",
+    "episodes": [
+      {
+        "date": "2019-07-23",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mallory Rubin",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 361743,
+    "title": "Top Gun: Maverick",
+    "year": 2022,
+    "posterPath": "/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg",
+    "episodes": [
+      {
+        "date": "2022-07-12",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 861,
+    "title": "Total Recall",
+    "year": 1990,
+    "posterPath": "/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg",
+    "episodes": [
+      {
+        "date": "2020-04-07",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Jason Concepcion"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10750,
+    "title": "Toy Soldiers",
+    "year": 1991,
+    "posterPath": "/nL3ccvqU1Wq1j31feHWAydzpbr2.jpg",
+    "episodes": [
+      {
+        "date": "2023-10-03",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 862,
+    "title": "Toy Story",
+    "year": 1995,
+    "posterPath": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
+    "episodes": [
+      {
+        "date": "2020-11-10",
+        "guests": [
+          "Sean Fennessey",
+          "Mallory Rubin",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1621,
+    "title": "Trading Places",
+    "year": 1983,
+    "posterPath": "/8mBuLCOcpWnmYtZc4aqtvDXslv6.jpg",
+    "episodes": [
+      {
+        "date": "2023-05-16",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2034,
+    "title": "Training Day",
+    "year": 2001,
+    "posterPath": "/bUeiwBQdupBLQthMCHKV7zv56uv.jpg",
+    "episodes": [
+      {
+        "date": "2018-05-31",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey",
+          "Shea Serrano"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 627,
+    "title": "Trainspotting",
+    "year": 1996,
+    "posterPath": "/1jUC02qsqS2NxBMFarbIhcQtazV.jpg",
+    "episodes": [
+      {
+        "date": "2021-09-28",
+        "guests": [
+          "Chris Ryan",
+          "Andy Greenwald"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 7446,
+    "title": "Tropic Thunder",
+    "year": 2008,
+    "posterPath": "/zAurB9mNxfYRoVrVjAJJwGV3sPg.jpg",
+    "episodes": [
+      {
+        "date": "2026-05-12",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan",
+          "Joel Anderson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 36955,
+    "title": "True Lies",
+    "year": 1994,
+    "posterPath": "/pqdvCBDThAOjlA0XBzbNm7GvwpU.jpg",
+    "episodes": [
+      {
+        "date": "2024-07-16",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 319,
+    "title": "True Romance",
+    "year": 1993,
+    "posterPath": "/AqlPzcILRi0IW0JodKp7pMMNEFt.jpg",
+    "episodes": [
+      {
+        "date": "2018-09-20",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 664,
+    "title": "Twister",
+    "year": 1996,
+    "posterPath": "/d4ie3f6QTvNw40V770Uzo87SDZn.jpg",
+    "episodes": [
+      {
+        "date": "2024-07-09",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9910,
+    "title": "Two for the Money",
+    "year": 2005,
+    "posterPath": "/5SedPYdGLrp6LX9C2cWXLx38w1D.jpg",
+    "episodes": [
+      {
+        "date": "2025-11-25",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Cousin Sal"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8845,
+    "title": "Under Siege",
+    "year": 1992,
+    "posterPath": "/myHxm9p8fhEsXyaLO6DawYJKolg.jpg",
+    "episodes": [
+      {
+        "date": "2023-12-25",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2251,
+    "title": "Unfaithful",
+    "year": 2002,
+    "posterPath": "/k8qn3o8AomSJd91HPpxQrw1KYN3.jpg",
+    "episodes": [
+      {
+        "date": "2020-09-15",
+        "guests": [
+          "Bill Simmons",
+          "Wesley Morris"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 33,
+    "title": "Unforgiven",
+    "year": 1992,
+    "posterPath": "/54roTwbX9fltg85zjsmrooXAs12.jpg",
+    "episodes": [
+      {
+        "date": "2022-08-01",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 44048,
+    "title": "Unstoppable",
+    "year": 2010,
+    "posterPath": "/zKvHwL0GqLOear8rTnUPSTRYY0r.jpg",
+    "episodes": [
+      {
+        "date": "2020-01-09",
+        "guests": [
+          "Quentin Tarantino",
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 14709,
+    "title": "Varsity Blues",
+    "year": 1999,
+    "posterPath": "/g2jX2Xmx7drbc6J9MLJEBghR7Mg.jpg",
+    "episodes": [
+      {
+        "date": "2018-02-03",
+        "guests": [
+          "Bill Simmons",
+          "Shea Serrano",
+          "Jason Concepcion",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 45926,
+    "title": "Victory",
+    "year": 1996,
+    "posterPath": "/nWognOmUoqljccLmVoAvLe1XUo4.jpg",
+    "episodes": [
+      {
+        "date": "2021-08-03",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 30069,
+    "title": "Vision Quest",
+    "year": 1985,
+    "posterPath": "/l3g4e6ocqGA8aNL1hIrIVWLkljL.jpg",
+    "episodes": [
+      {
+        "date": "2020-02-27",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Ryen Russillo"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10673,
+    "title": "Wall Street",
+    "year": 1987,
+    "posterPath": "/2tQYq9ntzn2dEwDIGLBSipYPenv.jpg",
+    "episodes": [
+      {
+        "date": "2020-12-01",
+        "guests": [
+          "Bill Simmons",
+          "Brian Koppelman"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 59440,
+    "title": "Warrior",
+    "year": 2011,
+    "posterPath": "/zeGvf99lr63RcvFXa6Woyq3iPs1.jpg",
+    "episodes": [
+      {
+        "date": "2021-09-14",
+        "guests": [
+          "Bill Simmons",
+          "Ryen Russillo"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 8872,
+    "title": "Wayne's World",
+    "year": 1992,
+    "posterPath": "/fHwZnFNWR7PaS9t5EBwTvGPeoYQ.jpg",
+    "episodes": [
+      {
+        "date": "2025-02-18",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9522,
+    "title": "Wedding Crashers",
+    "year": 2005,
+    "posterPath": "/lFM3lk2zVzC1YFnKm0r6LbFPyRu.jpg",
+    "episodes": [
+      {
+        "date": "2018-08-16",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 11814,
+    "title": "Weird Science",
+    "year": 1985,
+    "posterPath": "/jaEauZd2joSAKn42D83gm3S0y3F.jpg",
+    "episodes": [
+      {
+        "date": "2025-11-18",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10276,
+    "title": "What About Bob?",
+    "year": 1991,
+    "posterPath": "/pFCrGGGhV5xeAdvEysv6aSv8T13.jpg",
+    "episodes": [
+      {
+        "date": "2021-05-04",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey",
+          "Van Lathan"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2655,
+    "title": "What Lies Beneath",
+    "year": 2000,
+    "posterPath": "/1KqWWhMa4At7hY8uSd0aPbuI7jr.jpg",
+    "episodes": [
+      {
+        "date": "2026-01-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 639,
+    "title": "When Harry Met Sally...",
+    "year": 1989,
+    "posterPath": "/rFOiFUhTMtDetqCGClC9PIgnC1P.jpg",
+    "episodes": [
+      {
+        "date": "2019-07-09",
+        "guests": [
+          "Bill Simmons",
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 2064,
+    "title": "While You Were Sleeping",
+    "year": 1995,
+    "posterPath": "/qNGO3ETcNwlWqK2kNRpbJSJRlos.jpg",
+    "episodes": [
+      {
+        "date": "2020-05-01",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 244786,
+    "title": "Whiplash",
+    "year": 2014,
+    "posterPath": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+    "episodes": [
+      {
+        "date": "2023-02-21",
+        "guests": [
+          "Bill Simmons",
+          "Sean Fennessey"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 10158,
+    "title": "White Men Can't Jump",
+    "year": 1992,
+    "posterPath": "/jnI05Z2Cm9ACEJo8FGen7tdHKLl.jpg",
+    "episodes": [
+      {
+        "date": "2017-08-07",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Rembert Browne"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 617,
+    "title": "Wild Things",
+    "year": 1998,
+    "posterPath": "/wrcTDD9T7Ga5c9MW7kaOo2qwIvW.jpg",
+    "episodes": [
+      {
+        "date": "2026-02-03",
+        "guests": [
+          "Bill Simmons",
+          "Van Lathan",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9281,
+    "title": "Witness",
+    "year": 1985,
+    "posterPath": "/kOymD1rChAMykmDVEzJpIh4OYS7.jpg",
+    "episodes": [
+      {
+        "date": "2025-08-26",
+        "guests": [
+          "Bill Simmons",
+          "Mallory Rubin"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 3525,
+    "title": "Working Girl",
+    "year": 1988,
+    "posterPath": "/q2jfFzZvAzjTaArQR0tjilIZ5aJ.jpg",
+    "episodes": [
+      {
+        "date": "2025-06-10",
+        "guests": [
+          "Bill Simmons",
+          "Amanda Dobbins",
+          "Joanna Robinson"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 9489,
+    "title": "You've Got Mail",
+    "year": 1998,
+    "posterPath": "/rJLUSpmdxSMqqEsyzeCni3vy1ca.jpg",
+    "episodes": [
+      {
+        "date": "2017-08-31",
+        "guests": [
+          "Juliet Litman",
+          "Amanda Dobbins"
+        ]
+      }
+    ]
+  },
+  {
+    "movieId": 1949,
+    "title": "Zodiac",
+    "year": 2007,
+    "posterPath": "/6YmeO4pB7XTh8P8F960O1uA14JO.jpg",
+    "episodes": [
+      {
+        "date": "2026-01-26",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Sean Fennessey"
+        ]
+      },
+      {
+        "date": "2017-12-14",
+        "guests": [
+          "Sean Fennessey",
+          "Chris Ryan",
+          "Andy Greenwald"
+        ]
+      }
+    ]
+  }
+]

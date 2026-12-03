@@ -70,12 +70,37 @@ export function formatRuntime(minutes: number | null): string | null {
   return `${hours}h ${mins}m`;
 }
 
-export async function getPopularMovies(page = '1'): Promise<PaginatedMovies> {
-  return tmdbFetch<PaginatedMovies>('/movie/popular', { page });
-}
-
 export async function getNowPlayingMovies(page = '1'): Promise<PaginatedMovies> {
   return tmdbFetch<PaginatedMovies>('/movie/now_playing', { page });
+}
+
+function isoDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/** Notable wide US theatrical openings over the next few months, soonest first. */
+export async function getUpcomingTheatricalMovies(limit = 8): Promise<MovieSummary[]> {
+  const start = new Date();
+  const end = new Date(start);
+  end.setDate(end.getDate() + 120);
+  const today = isoDate(start);
+  const data = await tmdbFetch<PaginatedMovies>('/discover/movie', {
+    region: 'US',
+    sort_by: 'popularity.desc',
+    include_adult: 'false',
+    'release_date.gte': today,
+    'release_date.lte': isoDate(end),
+    with_release_type: '3',
+    page: '1',
+  });
+
+  return data.results
+    .filter((movie) => movie.release_date >= today && (movie.vote_count >= 20 || movie.popularity >= 25))
+    .sort((a, b) => a.release_date.localeCompare(b.release_date))
+    .slice(0, limit);
 }
 
 export async function searchMovies(query: string, page = '1'): Promise<PaginatedMovies> {

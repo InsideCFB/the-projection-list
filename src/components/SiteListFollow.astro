@@ -1,0 +1,16 @@
+---
+interface Props {
+  slug: string;
+  following: boolean;
+}
+
+const { slug, following } = Astro.props;
+---
+
+<form method="post" action="/api/site-lists">
+  <input type="hidden" name="slug" value={slug} />
+  <input type="hidden" name="action" value={following ? 'unfollow' : 'follow'} />
+  <button class="button button-secondary button-small" type="submit">
+    {following ? 'Unfollow' : 'Follow'}
+  </button>
+</form>

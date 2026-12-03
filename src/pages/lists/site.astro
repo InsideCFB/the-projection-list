@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteListFollow from '../../components/SiteListFollow.astro';
+import { getFollowedSiteListSlugs, SITE_LISTS } from '../../lib/site-lists';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const followed = await getFollowedSiteListSlugs(user.id);
+---
+
+<Layout title="Site lists">
+  <section class="hero">
+    <h1>Site lists</h1>
+    <p>
+      These are made by Film Stax, not by you. Follow one and it shows up on your lists page. Your
+      watchlist, your own lists, and the directors and actors you pin stay separate.
+    </p>
+    <p><a href="/lists">← Your lists</a></p>
+  </section>
+
+  <div class="folder-grid">
+    {
+      SITE_LISTS.map((list) => (
+        <div class="folder-card folder-card--static">
+          <a class="folder-label" href={list.href}>
+            {list.name}
+          </a>
+          <span class="folder-meta">{list.description}</span>
+          <SiteListFollow slug={list.slug} following={followed.has(list.slug)} />
+        </div>
+      ))
+    }
+  </div>
+</Layout>

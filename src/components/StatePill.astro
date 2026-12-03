@@ -1,0 +1,103 @@
+---
+interface Props {
+  on: boolean;
+  kind?: 'seen' | 'heard';
+  episodeDate?: string;
+  reload?: boolean;
+  removeWhenOn?: boolean;
+}
+
+const { on, kind = 'seen', episodeDate, reload = false, removeWhenOn = false } = Astro.props;
+const label = kind === 'heard' ? (on ? 'Heard' : 'Not heard') : on ? 'Seen' : 'Unseen';
+---
+
+<button
+  type="button"
+  class:list={['state-pill', on && 'is-on']}
+  data-state-pill={kind}
+  data-on={on ? 'true' : 'false'}
+  aria-pressed={on ? 'true' : 'false'}
+  data-episode-date={episodeDate}
+  data-reload={reload ? 'true' : undefined}
+  data-remove-when-on={removeWhenOn ? 'true' : undefined}
+>
+  {label}
+</button>
+
+<script>
+  function pillLabel(kind: string | null, on: boolean): string {
+    if (kind === 'heard') return on ? 'Heard' : 'Not heard';
+    return on ? 'Seen' : 'Unseen';
+  }
+
+  function paintPill(button: HTMLButtonElement, on: boolean) {
+    button.classList.toggle('is-on', on);
+    button.setAttribute('data-on', on ? 'true' : 'false');
+    button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    button.textContent = pillLabel(button.getAttribute('data-state-pill'), on);
+  }
+
+  document.querySelectorAll('[data-state-pill]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      if (!(button instanceof HTMLButtonElement) || button.dataset.pending === 'true') return;
+      const kind = button.getAttribute('data-state-pill');
+      const root = button.closest('[data-movie-id]');
+      const movieId = Number(root?.getAttribute('data-movie-id'));
+      const on = button.getAttribute('data-on') === 'true';
+      const next = !on;
+      if (!Number.isFinite(movieId)) return;
+
+      const url = kind === 'heard' ? '/api/rewatchables/listened' : `/api/movies/${movieId}/status`;
+      const body =
+        kind === 'heard'
+          ? { movieId, date: button.getAttribute('data-episode-date'), listened: next }
+          : { status: next ? 'seen' : null };
+
+      button.dataset.pending = 'true';
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      button.dataset.pending = 'false';
+
+      if (response.status === 401) {
+        window.location.href = '/login';
+        return;
+      }
+      if (!response.ok) return;
+
+      if (button.getAttribute('data-reload') === 'true') {
+        window.location.reload();
+        return;
+      }
+
+      if (next && button.getAttribute('data-remove-when-on') === 'true') {
+        if (kind === 'heard') button.closest('.filmography-item, .rewatch-card')?.remove();
+        else {
+          document.querySelectorAll('.filmography-item, .rewatch-card').forEach((row) => {
+            if (row.getAttribute('data-movie-id') === String(movieId)) row.remove();
+          });
+        }
+        return;
+      }
+
+      if (kind === 'heard') {
+        paintPill(button, next);
+        return;
+      }
+
+      document.querySelectorAll('[data-state-pill="seen"]').forEach((pill) => {
+        if (!(pill instanceof HTMLButtonElement)) return;
+        const pillRoot = pill.closest('[data-movie-id]');
+        if (pillRoot?.getAttribute('data-movie-id') !== String(movieId)) return;
+        paintPill(pill, next);
+        pill.closest('.filmography-item, .rewatch-card')?.classList.toggle('filmography-item--seen', next);
+        const badge = pillRoot?.querySelector('[data-you-badge]');
+        if (!badge) return;
+        badge.className = next ? 'status-badge status-badge--seen' : 'status-badge status-badge--unseen';
+        badge.textContent = next ? 'Seen' : badge.closest('.seen-by') ? 'Not seen' : 'Unseen';
+      });
+    });
+  });
+</script>

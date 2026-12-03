@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import ListMovieSearch from '../../../components/ListMovieSearch.astro';
+import StatePill from '../../../components/StatePill.astro';
 import { searchUsers } from '../../../lib/follows';
 import { canEditList, getAccessibleList, getListMovieIds, getListParticipants } from '../../../lib/lists';
 import { getMovieStatusesForUser, getSeenUserIdsByMovie } from '../../../lib/movie-status';
@@ -32,14 +33,14 @@ const activePeople = [
   ...participants.filter((person) => person.status === 'active' && person.userId === user.id),
   ...participants.filter((person) => person.status === 'active' && person.userId !== user.id),
 ];
-const showSeenBy = activePeople.length > 1 || !canEdit;
+const showOthers = activePeople.some((person) => person.userId !== user.id);
 const others = participants.filter((person) => person.userId !== user.id);
 const membership = new Map(participants.map((person) => [person.userId, person.status]));
 
 const emptySeen = new Map();
 const [statuses, seenByMovie, movies] = await Promise.all([
   getMovieStatusesForUser(user.id, movieIds),
-  showSeenBy
+  showOthers
     ? getSeenUserIdsByMovie(
         activePeople.map((person) => person.userId),
         movieIds,
@@ -72,12 +73,13 @@ const movieRows = visibleMovies.map((movie) => {
     poster: posterUrl(movie.poster_path, 'w342'),
     year: yearFromDate(movie.release_date),
     status: statuses.get(movie.id) ?? null,
-    people: activePeople.map((person) => ({
-      id: person.userId,
-      label: person.userId === user.id ? 'You' : person.displayName,
-      hasSeen: seenBy.has(person.userId),
-      isYou: person.userId === user.id,
-    })),
+    people: activePeople
+      .filter((person) => person.userId !== user.id)
+      .map((person) => ({
+        id: person.userId,
+        label: person.displayName,
+        hasSeen: seenBy.has(person.userId),
+      })),
   };
 });
 ---
@@ -270,7 +272,7 @@ const movieRows = visibleMovies.map((movie) => {
       <ul class="filmography-list">
         {movieRows.map((movie) => (
           <li
-            class:list={['filmography-item', movie.status === 'seen' && canEdit && 'filmography-item--seen', showSeenBy && 'filmography-item--shared']}
+            class:list={['filmography-item', movie.status === 'seen' && canEdit && 'filmography-item--seen']}
             data-movie-status-root
             data-movie-id={movie.id}
           >
@@ -284,41 +286,27 @@ const movieRows = visibleMovies.map((movie) => {
               </div>
             </a>
             {
-              canEdit && (
+              canEdit || movie.people.length > 0 ? (
                 <div class="filmography-status">
+                  {canEdit && <StatePill on={movie.status === 'seen'} />}
                   {
-                    !showSeenBy && (
-                      <span class:list={['status-badge', movie.status === 'seen' ? 'status-badge--seen' : 'status-badge--unseen']} data-you-badge>
-                        {movie.status === 'seen' ? 'Seen' : 'Unseen'}
-                      </span>
+                    movie.people.length > 0 && (
+                      <details class="seen-menu">
+                        <summary class="button button-secondary button-small">Seen by</summary>
+                        <div class="seen-panel">
+                          {movie.people.map((person) => (
+                            <div class="seen-panel-row">
+                              <span>{person.label}</span>
+                              <span class:list={['status-badge', person.hasSeen ? 'status-badge--seen' : 'status-badge--unseen']}>
+                                {person.hasSeen ? 'Seen' : 'Not seen'}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
                     )
                   }
-                  <button type="button" class="button button-secondary button-small" data-toggle-seen>
-                    {movie.status === 'seen' ? 'Mark unseen' : 'Mark seen'}
-                  </button>
                 </div>
-              )
-            }
-            {
-              showSeenBy ? (
-                <ul class="seen-by">
-                  {movie.people.map((person) => (
-                    <li>
-                      <span>{person.label}</span>
-                      {
-                        person.isYou ? (
-                          <span class:list={['status-badge', person.hasSeen ? 'status-badge--seen' : 'status-badge--unseen']} data-you-badge>
-                            {person.hasSeen ? 'Seen' : 'Not seen'}
-                          </span>
-                        ) : (
-                          <span class:list={['status-badge', person.hasSeen ? 'status-badge--seen' : 'status-badge--unseen']}>
-                            {person.hasSeen ? 'Seen' : 'Not seen'}
-                          </span>
-                        )
-                      }
-                    </li>
-                  ))}
-                </ul>
               ) : null
             }
           </li>
@@ -329,37 +317,3 @@ const movieRows = visibleMovies.map((movie) => {
     )
   }
 </Layout>
-
-<script>
-  document.querySelectorAll('[data-toggle-seen]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const root = button.closest('[data-movie-status-root]');
-      const movieId = Number(root?.getAttribute('data-movie-id'));
-      if (!root || !Number.isFinite(movieId) || !(button instanceof HTMLButtonElement)) return;
-
-      const badge = root.querySelector('[data-you-badge]');
-      const isSeen = badge?.classList.contains('status-badge--seen');
-      const nextStatus = isSeen ? null : 'seen';
-      const response = await fetch(`/api/movies/${movieId}/status`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: nextStatus }),
-      });
-
-      if (!response.ok) {
-        window.location.href = '/login';
-        return;
-      }
-
-      const item = button.closest('.filmography-item');
-      if (badge) {
-        const onSharedRow = Boolean(badge.closest('.seen-by'));
-        badge.className = nextStatus === 'seen' ? 'status-badge status-badge--seen' : 'status-badge status-badge--unseen';
-        if (nextStatus === 'seen') badge.textContent = 'Seen';
-        else badge.textContent = onSharedRow ? 'Not seen' : 'Unseen';
-      }
-      item?.classList.toggle('filmography-item--seen', nextStatus === 'seen');
-      button.textContent = nextStatus === 'seen' ? 'Mark unseen' : 'Mark seen';
-    });
-  });
-</script>

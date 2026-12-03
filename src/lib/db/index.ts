@@ -110,6 +110,21 @@ CREATE TABLE IF NOT EXISTS movie_watch_offers (
   PRIMARY KEY (movie_id, region)
 );
 
+CREATE TABLE IF NOT EXISTS user_site_list_follows (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  slug TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, slug)
+);
+
+CREATE TABLE IF NOT EXISTS user_rewatchable_listens (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  movie_id INTEGER NOT NULL,
+  episode_date TEXT NOT NULL,
+  listened_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, movie_id, episode_date)
+);
+
 CREATE TABLE IF NOT EXISTS best_picture_nominees (
   year INTEGER NOT NULL,
   movie_id INTEGER NOT NULL,
@@ -127,7 +142,18 @@ export async function ensureDatabase(): Promise<void> {
   if (ready) return;
   if (!readyPromise) {
     readyPromise = (async () => {
+      const hadSiteListFollows = Boolean(
+        sqlite.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'user_site_list_follows'").get(),
+      );
       sqlite.exec(MIGRATION_SQL);
+      if (!hadSiteListFollows) {
+        const now = Math.floor(Date.now() / 1000);
+        const existingUsers = sqlite.prepare('SELECT id FROM users').all() as { id: string }[];
+        const followBestPicture = sqlite.prepare(
+          'INSERT INTO user_site_list_follows (user_id, slug, created_at) VALUES (?, ?, ?)',
+        );
+        for (const person of existingUsers) followBestPicture.run(person.id, 'best-picture', now);
+      }
       const nomineeColumns = sqlite.prepare('PRAGMA table_info(best_picture_nominees)').all() as {
         name: string;
       }[];

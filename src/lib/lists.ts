@@ -112,15 +112,17 @@ export async function getCustomListSummaries(userId: string) {
 
 export async function getProfileLists(profileUserId: string, viewerId: string, profileName: string) {
   await ensureDatabase();
-  const owned = await getUserLists(profileUserId);
-  if (profileUserId === viewerId) return summarizeListCards(viewerId, owned);
+  const editable = await getEditableLists(profileUserId);
+  if (profileUserId === viewerId) return summarizeListCards(viewerId, editable);
 
   const memberships = await db
     .select({ listId: listMembers.listId })
     .from(listMembers)
-    .where(eq(listMembers.userId, viewerId));
+    .where(and(eq(listMembers.userId, viewerId), eq(listMembers.status, 'active')));
   const included = new Set(memberships.map((membership) => membership.listId));
-  const visible = owned.filter((list) => list.visibility === 'public' || included.has(list.id));
+  const visible = editable.filter(
+    (list) => list.visibility === 'public' || list.userId === viewerId || included.has(list.id),
+  );
   return summarizeListCards(viewerId, visible, [profileName]);
 }
 

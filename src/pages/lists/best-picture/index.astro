@@ -1,18 +1,26 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import SiteListFollow from '../../../components/SiteListFollow.astro';
 import { getBestPictureYearSummaries } from '../../../lib/lists';
+import { isFollowingSiteList } from '../../../lib/site-lists';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
 
-const years = await getBestPictureYearSummaries(user.id);
+const [years, following] = await Promise.all([
+  getBestPictureYearSummaries(user.id),
+  isFollowingSiteList(user.id, 'best-picture'),
+]);
 ---
 
 <Layout title="Best Picture Nominees">
   <section class="hero">
     <h1>Best Picture Nominees</h1>
-    <p>Curated Oscar nominee slates by year. Seen status syncs everywhere on the site.</p>
-    <p><a href="/lists">← All lists</a></p>
+    <p>A Film Stax list of every Best Picture nominee, by ceremony year. Follow it to keep it on your lists page.</p>
+    <p><a href="/lists/site">← Site lists</a></p>
+    <div class="person-actions">
+      <SiteListFollow slug="best-picture" following={following} />
+    </div>
   </section>
 
   <ul class="year-list">

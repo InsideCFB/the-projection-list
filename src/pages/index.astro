@@ -1,14 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MovieGrid from '../components/MovieGrid.astro';
-import { getNowPlayingMovies, getPopularMovies } from '../lib/tmdb';
+import { getNowPlayingMovies, getUpcomingTheatricalMovies } from '../lib/tmdb';
 
-let popular = { results: [] as Awaited<ReturnType<typeof getPopularMovies>>['results'] };
 let nowPlaying = { results: [] as Awaited<ReturnType<typeof getNowPlayingMovies>>['results'] };
+let upcoming: Awaited<ReturnType<typeof getUpcomingTheatricalMovies>> = [];
 let errorMessage: string | null = null;
 
 try {
-  [popular, nowPlaying] = await Promise.all([getPopularMovies(), getNowPlayingMovies()]);
+  [nowPlaying, upcoming] = await Promise.all([getNowPlayingMovies(), getUpcomingTheatricalMovies()]);
+  const playingIds = new Set(nowPlaying.results.map((movie) => movie.id));
+  upcoming = upcoming.filter((movie) => !playingIds.has(movie.id));
 } catch (error) {
   errorMessage = error instanceof Error ? error.message : 'Could not load movies from TMDB.';
 }
@@ -39,12 +41,17 @@ try {
           <MovieGrid movies={nowPlaying.results.slice(0, 12)} />
         </section>
 
-        <section class="section">
-          <div class="section-header">
-            <h2 class="section-title">Popular</h2>
-          </div>
-          <MovieGrid movies={popular.results.slice(0, 12)} />
-        </section>
+        {
+          upcoming.length > 0 && (
+            <section class="section">
+              <div class="section-header">
+                <h2 class="section-title">Upcoming</h2>
+                <a class="section-link" href="/calendar">Calendar</a>
+              </div>
+              <MovieGrid movies={upcoming} />
+            </section>
+          )
+        }
       </>
     )
   }

@@ -138,6 +138,33 @@ export const movieWatchOffers = sqliteTable(
   (table) => [primaryKey({ columns: [table.movieId, table.region] })],
 );
 
+/** One Rewatchables episode this user has heard. Separate from whether they have seen the movie. */
+export const userRewatchableListens = sqliteTable(
+  'user_rewatchable_listens',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    movieId: integer('movie_id').notNull(),
+    episodeDate: text('episode_date').notNull(),
+    listenedAt: integer('listened_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.movieId, table.episodeDate] })],
+);
+
+/** A Film Stax list the user chose to keep on their lists page. */
+export const userSiteListFollows = sqliteTable(
+  'user_site_list_follows',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    slug: text('slug').notNull(),
+    createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.slug] })],
+);
+
 /** Curated system data — Best Picture nominees by year. */
 export const bestPictureNominees = sqliteTable(
   'best_picture_nominees',

@@ -1,0 +1,265 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteListFollow from '../../components/SiteListFollow.astro';
+import StatePill from '../../components/StatePill.astro';
+import { getMovieStatusesForUser } from '../../lib/movie-status';
+import { getRewatchableListens, hasHeardEpisode } from '../../lib/rewatchable-listens';
+import { isFollowingSiteList, REWATCHABLES } from '../../lib/site-lists';
+import type { RewatchableEpisode, RewatchableMovie } from '../../lib/site-lists';
+import { posterUrl } from '../../lib/tmdb';
+import type { MovieStatus } from '../../lib/db/schema';
+
+type SortKey = 'newest' | 'oldest' | 'title' | 'year';
+type ViewKey = 'movie' | 'episode';
+type FilterKey = 'all' | 'unseen' | 'unheard';
+
+type EpisodeLine = {
+  date: string;
+  dateLabel: string;
+  guests: string;
+  listened: boolean;
+};
+
+type ListRow = {
+  key: string;
+  movieId: number;
+  title: string;
+  year: number;
+  posterPath: string | null;
+  sortDate: string;
+  episodes: EpisodeLine[];
+};
+
+function formatEpisodeDate(iso: string): string {
+  const [year, month, day] = iso.split('-').map(Number);
+  if (!year || !month || !day) return iso;
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date(year, month - 1, day));
+}
+
+function sortedEpisodes(movie: RewatchableMovie, newestFirst: boolean): RewatchableEpisode[] {
+  return [...movie.episodes].sort((a, b) => (newestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
+}
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const sortParam = Astro.url.searchParams.get('sort');
+const viewParam = Astro.url.searchParams.get('view');
+const filterParam = Astro.url.searchParams.get('filter');
+const sortKey: SortKey =
+  sortParam === 'oldest' || sortParam === 'title' || sortParam === 'year' ? sortParam : 'newest';
+const viewKey: ViewKey = viewParam === 'episode' ? 'episode' : 'movie';
+const filterKey: FilterKey = filterParam === 'unseen' || filterParam === 'unheard' ? filterParam : 'all';
+
+const [following, statuses, listens] = await Promise.all([
+  isFollowingSiteList(user.id, 'rewatchables'),
+  getMovieStatusesForUser(
+    user.id,
+    REWATCHABLES.map((movie) => movie.movieId),
+  ),
+  getRewatchableListens(user.id),
+]);
+
+const episodeCount = REWATCHABLES.reduce((total, movie) => total + movie.episodes.length, 0);
+const seenCount = REWATCHABLES.filter((movie) => statuses.get(movie.movieId) === 'seen').length;
+const heardCount = REWATCHABLES.reduce(
+  (total, movie) =>
+    total + movie.episodes.filter((episode) => hasHeardEpisode(listens, movie.movieId, episode.date)).length,
+  0,
+);
+
+function listHref(next: { filter?: FilterKey; sort?: SortKey; view?: ViewKey }): string {
+  const params = new URLSearchParams();
+  const filter = next.filter ?? filterKey;
+  const sort = next.sort ?? sortKey;
+  const view = next.view ?? viewKey;
+  if (filter !== 'all') params.set('filter', filter);
+  if (sort !== 'newest') params.set('sort', sort);
+  if (view === 'episode') params.set('view', 'episode');
+  const query = params.toString();
+  return query ? `/lists/rewatchables?${query}` : '/lists/rewatchables';
+}
+
+function episodesFor(movie: RewatchableMovie): RewatchableEpisode[] {
+  const episodes = sortedEpisodes(movie, sortKey !== 'oldest');
+  if (filterKey !== 'unheard') return episodes;
+  return episodes.filter((episode) => !hasHeardEpisode(listens, movie.movieId, episode.date));
+}
+
+function includeMovie(movie: RewatchableMovie): boolean {
+  if (filterKey === 'unseen' && statuses.get(movie.movieId) === 'seen') return false;
+  return episodesFor(movie).length > 0;
+}
+
+const rows: ListRow[] = [];
+for (const movie of REWATCHABLES) {
+  if (!includeMovie(movie)) continue;
+  const episodes = episodesFor(movie).map((episode) => ({
+    date: episode.date,
+    dateLabel: formatEpisodeDate(episode.date),
+    guests: episode.guests.join(', '),
+    listened: hasHeardEpisode(listens, movie.movieId, episode.date),
+  }));
+  if (viewKey === 'episode') {
+    for (const episode of episodes) {
+      rows.push({
+        key: `${movie.movieId}-${episode.date}`,
+        movieId: movie.movieId,
+        title: movie.title,
+        year: movie.year,
+        posterPath: movie.posterPath,
+        sortDate: episode.date,
+        episodes: [episode],
+      });
+    }
+    continue;
+  }
+  const dates = episodes.map((episode) => episode.date).sort();
+  rows.push({
+    key: String(movie.movieId),
+    movieId: movie.movieId,
+    title: movie.title,
+    year: movie.year,
+    posterPath: movie.posterPath,
+    sortDate: sortKey === 'oldest' ? dates[0] ?? '' : dates[dates.length - 1] ?? '',
+    episodes,
+  });
+}
+
+rows.sort((a, b) => {
+  if (sortKey === 'title') return a.title.localeCompare(b.title) || b.sortDate.localeCompare(a.sortDate);
+  if (sortKey === 'year') return b.year - a.year || a.title.localeCompare(b.title) || b.sortDate.localeCompare(a.sortDate);
+  if (sortKey === 'oldest') return a.sortDate.localeCompare(b.sortDate) || a.title.localeCompare(b.title);
+  return b.sortDate.localeCompare(a.sortDate) || a.title.localeCompare(b.title);
+});
+
+const sorts: { key: SortKey; label: string }[] = [
+  { key: 'newest', label: 'Newest' },
+  { key: 'oldest', label: 'Oldest' },
+  { key: 'title', label: 'Title' },
+  { key: 'year', label: 'Year' },
+];
+const views: { key: ViewKey; label: string }[] = [
+  { key: 'movie', label: 'By movie' },
+  { key: 'episode', label: 'By episode' },
+];
+const filters: { key: FilterKey; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'unseen', label: 'Unseen movies' },
+  { key: 'unheard', label: 'Not heard yet' },
+];
+const emptyMessage =
+  filterKey === 'unseen'
+    ? 'You have seen every movie on this list.'
+    : filterKey === 'unheard'
+      ? 'You have heard every episode on this list.'
+      : 'No movies on this list yet.';
+---
+
+<Layout title="The Rewatchables">
+  <section class="hero">
+    <h1>The Rewatchables</h1>
+    <p>
+      {seenCount} of {REWATCHABLES.length} movies seen. {heardCount} of {episodeCount} episodes heard. These are the
+      films discussed on The Ringer’s Rewatchables podcast. Episodes about a TV series are left out.
+    </p>
+    <p><a href="/lists/site">← Site lists</a></p>
+    <details class="options-menu">
+      <summary class="button button-secondary button-small">Options</summary>
+      <div class="options-panel">
+        <div class="options-line">
+          <SiteListFollow slug="rewatchables" following={following} />
+        </div>
+        <div class="options-line">
+          {
+            filters.map((option) => (
+              <a
+                class:list={['button button-secondary button-small', filterKey === option.key && 'is-active']}
+                href={listHref({ filter: option.key })}
+              >
+                {option.label}
+              </a>
+            ))
+          }
+        </div>
+        <div class="options-line">
+          {
+            sorts.map((option) => (
+              <a
+                class:list={['button button-secondary button-small', sortKey === option.key && 'is-active']}
+                href={listHref({ sort: option.key })}
+              >
+                {option.label}
+              </a>
+            ))
+          }
+        </div>
+        <div class="options-line">
+          {
+            views.map((option) => (
+              <a
+                class:list={['button button-secondary button-small', viewKey === option.key && 'is-active']}
+                href={listHref({ view: option.key })}
+              >
+                {option.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </details>
+  </section>
+
+  {
+    rows.length === 0 ? (
+      <div class="empty-state">
+        <p>{emptyMessage}</p>
+      </div>
+    ) : (
+      <ul class="rewatch-list">
+        {rows.map((row) => {
+          const status: MovieStatus | undefined = statuses.get(row.movieId);
+          const poster = posterUrl(row.posterPath, 'w342');
+          return (
+            <li
+              class:list={['rewatch-card', status === 'seen' && 'filmography-item--seen']}
+              data-movie-status-root
+              data-movie-id={row.movieId}
+            >
+              <a class="rewatch-poster" href={`/movie/${row.movieId}`}>
+                {poster ? <img src={poster} alt={row.title} loading="lazy" /> : <div class="poster-placeholder">No poster</div>}
+              </a>
+              <div class="rewatch-body">
+                <div class="rewatch-title-row">
+                  <a href={`/movie/${row.movieId}`}><h3>{row.title}</h3></a>
+                  <StatePill on={status === 'seen'} removeWhenOn={filterKey === 'unseen'} />
+                </div>
+                <p class="rewatch-year">{row.year || 'Year unknown'}</p>
+                {row.episodes.map((episode) => (
+                  <div class="rewatch-airing">
+                    <div class="rewatch-date-row">
+                      <p>{episode.dateLabel}</p>
+                      {viewKey === 'episode' && (
+                        <StatePill
+                          kind="heard"
+                          on={episode.listened}
+                          episodeDate={episode.date}
+                          removeWhenOn={filterKey === 'unheard'}
+                        />
+                      )}
+                    </div>
+                    {episode.guests && <p class="rewatch-guests">{episode.guests}</p>}
+                  </div>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</Layout>

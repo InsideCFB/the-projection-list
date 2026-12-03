@@ -1,27 +1,27 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import {
-  getBestPictureYears,
   getCustomListSummaries,
   getPendingInvites,
   getPinnedActors,
   getPinnedDirectors,
   getWatchlistMovieIds,
 } from '../../lib/lists';
+import { getFollowedSiteListCards } from '../../lib/site-lists';
 
 const user = Astro.locals.user;
 if (!user) {
   return Astro.redirect('/login');
 }
 
-const [customLists, pinnedDirectors, pinnedActors, bpYears, watchlistIds, invites] =
+const [customLists, pinnedDirectors, pinnedActors, watchlistIds, invites, siteLists] =
   await Promise.all([
     getCustomListSummaries(user.id),
     getPinnedDirectors(user.id),
     getPinnedActors(user.id),
-    getBestPictureYears(),
     getWatchlistMovieIds(user.id),
     getPendingInvites(user.id),
+    getFollowedSiteListCards(user.id),
   ]);
 ---
 
@@ -29,8 +29,8 @@ const [customLists, pinnedDirectors, pinnedActors, bpYears, watchlistIds, invite
   <section class="hero">
     <h1>Lists</h1>
     <p>
-      Seen status is global — mark a movie once and it updates everywhere: custom lists, directors,
-      actors, and Best Picture nominees.
+      Your watchlist, your own lists, and the directors and actors you pin are yours. Site lists are
+      made by Film Stax. Follow one and it shows up here. Seen status stays global either way.
     </p>
   </section>
 
@@ -48,7 +48,7 @@ const [customLists, pinnedDirectors, pinnedActors, bpYears, watchlistIds, invite
 
   <section class="list-section">
     <div class="section-header">
-      <h2 class="section-title">Curated</h2>
+      <h2 class="section-title">Directors and actors</h2>
     </div>
     <div class="folder-grid">
       <a href="/lists/directors" class="folder-card">
@@ -59,11 +59,30 @@ const [customLists, pinnedDirectors, pinnedActors, bpYears, watchlistIds, invite
         <span class="folder-label">Actors</span>
         <span class="folder-meta">{pinnedActors.length} pinned</span>
       </a>
-      <a href="/lists/best-picture" class="folder-card">
-        <span class="folder-label">Best Picture Nominees</span>
-        <span class="folder-meta">{bpYears.length} years</span>
-      </a>
     </div>
+  </section>
+
+  <section class="list-section">
+    <div class="section-header">
+      <h2 class="section-title">Site lists</h2>
+      <a class="section-link" href="/lists/site">Find lists</a>
+    </div>
+    {
+      siteLists.length === 0 ? (
+        <div class="empty-state">
+          <p>You are not following any site lists yet.</p>
+        </div>
+      ) : (
+        <div class="folder-grid">
+          {siteLists.map((list) => (
+            <a href={list.href} class="folder-card">
+              <span class="folder-label">{list.name}</span>
+              <span class="folder-meta">{list.meta}</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
   </section>
 
   {

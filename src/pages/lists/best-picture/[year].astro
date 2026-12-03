@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import StatePill from '../../../components/StatePill.astro';
 import { getBestPictureNomineesForYear } from '../../../lib/lists';
 import { getMovieStatusesForUser } from '../../../lib/movie-status';
 import { getMovie, posterUrl } from '../../../lib/tmdb';
@@ -101,14 +102,7 @@ await Promise.all(
                 </div>
               </a>
               <div class="filmography-status">
-                {status === 'seen' ? (
-                  <span class="status-badge status-badge--seen">Seen</span>
-                ) : (
-                  <span class="status-badge status-badge--unseen">Unseen</span>
-                )}
-                <button type="button" class="button button-secondary button-small" data-toggle-seen>
-                  {status === 'seen' ? 'Mark unseen' : 'Mark seen'}
-                </button>
+                <StatePill on={status === 'seen'} removeWhenOn={showUnseenOnly} />
               </div>
             </li>
           );
@@ -117,34 +111,3 @@ await Promise.all(
     )
   }
 </Layout>
-
-<script>
-  async function toggleSeen(movieId: number, button: HTMLButtonElement) {
-    const root = button.closest('[data-movie-status-root]');
-    const badge = root?.querySelector('.status-badge');
-    const isSeen = badge?.classList.contains('status-badge--seen');
-    const nextStatus = isSeen ? null : 'seen';
-
-    const response = await fetch(`/api/movies/${movieId}/status`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: nextStatus }),
-    });
-
-    if (!response.ok) {
-      window.location.href = '/login';
-      return;
-    }
-
-    window.location.reload();
-  }
-
-  document.querySelectorAll('[data-toggle-seen]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const root = button.closest('[data-movie-status-root]');
-      const movieId = Number(root?.getAttribute('data-movie-id'));
-      if (!Number.isFinite(movieId)) return;
-      toggleSeen(movieId, button as HTMLButtonElement);
-    });
-  });
-</script>

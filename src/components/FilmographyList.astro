@@ -1,4 +1,5 @@
 ---
+import StatePill from './StatePill.astro';
 import type { MovieStatus } from '../lib/db/schema';
 import type { CreditMovie } from '../lib/tmdb';
 import { posterUrl, yearFromDate } from '../lib/tmdb';
@@ -28,7 +29,7 @@ const visible = showUnseenOnly
         const poster = posterUrl(movie.poster_path, 'w342');
         const year = yearFromDate(movie.release_date);
         return (
-          <li class:list={['filmography-item', status === 'seen' && 'filmography-item--seen']}>
+          <li class:list={['filmography-item', status === 'seen' && 'filmography-item--seen']} data-movie-id={movie.id}>
             <a href={`/movie/${movie.id}`} class="filmography-link">
               <div class="filmography-poster">
                 {poster ? (
@@ -42,15 +43,8 @@ const visible = showUnseenOnly
                 <p>{year ?? 'TBA'}</p>
               </div>
             </a>
-            <div class="filmography-status" data-movie-status-root data-movie-id={movie.id}>
-              {status === 'seen' ? (
-                <span class="status-badge status-badge--seen">Seen</span>
-              ) : (
-                <span class="status-badge status-badge--unseen">Unseen</span>
-              )}
-              <button type="button" class="button button-secondary button-small" data-toggle-seen>
-                {status === 'seen' ? 'Mark unseen' : 'Mark seen'}
-              </button>
+            <div class="filmography-status">
+              <StatePill on={status === 'seen'} removeWhenOn={showUnseenOnly} />
             </div>
           </li>
         );
@@ -58,47 +52,3 @@ const visible = showUnseenOnly
     </ul>
   )
 }
-
-<script>
-  async function toggleSeen(movieId: number, button: HTMLButtonElement) {
-    const root = button.closest('[data-movie-status-root]');
-    const badge = root?.querySelector('.status-badge');
-    const isSeen = badge?.classList.contains('status-badge--seen');
-    const nextStatus = isSeen ? null : 'seen';
-
-    const response = await fetch(`/api/movies/${movieId}/status`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: nextStatus }),
-    });
-
-    if (!response.ok) {
-      window.location.href = '/login';
-      return;
-    }
-
-    const item = button.closest('.filmography-item');
-    if (!badge || !item) return;
-
-    if (nextStatus === 'seen') {
-      badge.className = 'status-badge status-badge--seen';
-      badge.textContent = 'Seen';
-      item.classList.add('filmography-item--seen');
-      button.textContent = 'Mark unseen';
-    } else {
-      badge.className = 'status-badge status-badge--unseen';
-      badge.textContent = 'Unseen';
-      item.classList.remove('filmography-item--seen');
-      button.textContent = 'Mark seen';
-    }
-  }
-
-  document.querySelectorAll('[data-toggle-seen]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const root = button.closest('[data-movie-status-root]');
-      const movieId = Number(root?.getAttribute('data-movie-id'));
-      if (!Number.isFinite(movieId)) return;
-      toggleSeen(movieId, button as HTMLButtonElement);
-    });
-  });
-</script>
