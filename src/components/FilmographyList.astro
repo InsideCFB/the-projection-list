@@ -1,10 +1,10 @@
 ---
 import type { MovieStatus } from '../lib/db/schema';
-import type { DirectedMovie } from '../lib/tmdb';
+import type { CreditMovie } from '../lib/tmdb';
 import { posterUrl, yearFromDate } from '../lib/tmdb';
 
 interface Props {
-  movies: DirectedMovie[];
+  movies: CreditMovie[];
   statuses: Map<number, MovieStatus>;
   showUnseenOnly?: boolean;
 }

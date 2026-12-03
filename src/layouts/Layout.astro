@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import BrandLogo from '../components/BrandLogo.astro';
 
 interface Props {
   title?: string;
@@ -8,18 +7,21 @@ interface Props {
 }
 
 const {
-  title = 'The Projection List',
+  title = 'Film Stax',
   description = 'The entire cinematic release schedule — theatrical, home, and trailer dates.',
 } = Astro.props;
 
-const pageTitle = title === 'The Projection List' ? title : `${title} · The Projection List`;
+const pageTitle = title === 'Film Stax' ? title : `${title} · Film Stax`;
+const user = Astro.locals.user;
+const profilePath = user ? `/u/${user.username}` : '';
+const onProfile = Boolean(profilePath) && Astro.url.pathname === profilePath;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,52 +36,59 @@ const pageTitle = title === 'The Projection List' ? title : `${title} · The Pro
     <div class="site-shell">
       <header class="site-header">
         <div class="container header-inner">
-          <div class="header-leading">
-            <a href="/" class="brand">
-              <BrandLogo />
-              <span class="brand-copy">
-                <span class="brand-mark">The Projection List</span>
-                <span class="brand-tagline">Cinematic release schedule</span>
-              </span>
+          <a href="/" class="brand">
+            <span class="brand-initials">FS</span>
+            <span class="brand-mark">Film Stax</span>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a href="/" class:list={['site-nav-link', Astro.url.pathname === '/' && 'is-active']}>Home</a>
+            <a href="/calendar" class:list={['site-nav-link', Astro.url.pathname === '/calendar' && 'is-active']}>
+              Calendar
             </a>
-            <nav class="site-nav" aria-label="Primary">
-              <a href="/" class:list={['site-nav-link', Astro.url.pathname === '/' && 'is-active']}>Home</a>
-              <a href="/calendar" class:list={['site-nav-link', Astro.url.pathname === '/calendar' && 'is-active']}>
-                Calendar
-              </a>
-              <a
-                href="/lists"
-                class:list={['site-nav-link', Astro.url.pathname.startsWith('/lists') && 'is-active']}
-              >
-                Lists
-              </a>
-            </nav>
-          </div>
-          <div class="header-trailing">
+            <a
+              href="/lists"
+              class:list={['site-nav-link', Astro.url.pathname.startsWith('/lists') && 'is-active']}
+            >
+              Lists
+            </a>
             {
-              Astro.locals.user ? (
-                <div class="user-menu">
-                  <span class="user-name">{Astro.locals.user.displayName}</span>
-                  <form method="post" action="/api/auth/logout">
-                    <button class="button button-secondary button-small" type="submit">Sign out</button>
-                  </form>
-                </div>
+              profilePath ? (
+                <a href={profilePath} class:list={['site-nav-link', onProfile && 'is-active']}>
+                  Profile
+                </a>
+              ) : null
+            }
+          </nav>
+          <div class="header-account">
+            {
+              user ? (
+                <form method="post" action="/api/auth/logout">
+                  <button class="button button-secondary button-small" type="submit">Sign out</button>
+                </form>
               ) : (
                 <a class="button button-secondary button-small" href="/login">Sign in</a>
               )
             }
-            <form class="search-form" action="/search" method="get" role="search">
-            <input
-              class="search-input"
-              type="search"
-              name="q"
-              placeholder="Search movies…"
-              aria-label="Search movies"
-              value={Astro.url.pathname === '/search' ? Astro.url.searchParams.get('q') ?? '' : ''}
-            />
-              <button class="search-button" type="submit">Search</button>
-            </form>
           </div>
+          <details class="nav-menu">
+            <summary class="nav-menu-button" aria-label="Menu">
+              <span></span>
+              <span></span>
+              <span></span>
+            </summary>
+            <nav class="nav-menu-panel" aria-label="Primary">
+              <a href="/" class:list={[Astro.url.pathname === '/' && 'is-active']}>Home</a>
+              <a href="/calendar" class:list={[Astro.url.pathname === '/calendar' && 'is-active']}>Calendar</a>
+              <a href="/lists" class:list={[Astro.url.pathname.startsWith('/lists') && 'is-active']}>Lists</a>
+              {
+                profilePath ? (
+                  <a href={profilePath} class:list={[onProfile && 'is-active']}>Profile</a>
+                ) : (
+                  <a href="/login" class:list={[Astro.url.pathname === '/login' && 'is-active']}>Sign in</a>
+                )
+              }
+            </nav>
+          </details>
         </div>
       </header>
 
@@ -92,9 +101,6 @@ const pageTitle = title === 'The Projection List' ? title : `${title} · The Pro
           <p>
             This product uses the TMDB API but is not endorsed or certified by TMDB.
             <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">The Movie Database</a>
-          </p>
-          <p>
-            <a href="https://x.com/ProjectionList" target="_blank" rel="noreferrer">@ProjectionList</a>
           </p>
         </div>
       </footer>

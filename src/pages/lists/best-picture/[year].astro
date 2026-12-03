@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { getBestPictureNomineesForYear } from '../../../lib/lists';
 import { getMovieStatusesForUser } from '../../../lib/movie-status';
-import { posterUrl, yearFromDate } from '../../../lib/tmdb';
+import { getMovie, posterUrl } from '../../../lib/tmdb';
 import type { MovieStatus } from '../../../lib/db/schema';
 
 const user = Astro.locals.user;
@@ -22,6 +22,18 @@ const showUnseenOnly = Astro.url.searchParams.get('filter') === 'unseen';
 const visible = showUnseenOnly
   ? nominees.filter((row) => statuses.get(row.movieId) !== 'seen')
   : nominees;
+
+const posters = new Map<number, string | null>();
+await Promise.all(
+  visible.map(async (nominee) => {
+    try {
+      const movie = await getMovie(nominee.movieId);
+      posters.set(nominee.movieId, posterUrl(movie.poster_path, 'w342'));
+    } catch {
+      posters.set(nominee.movieId, null);
+    }
+  }),
+);
 ---
 
 <Layout title={`Best Picture ${year}`}>
@@ -31,6 +43,14 @@ const visible = showUnseenOnly
       {seenCount} of {nominees.length} nominees seen.
       <a href="/lists/best-picture">← All years</a>
     </p>
+    {
+      year === 1930 && (
+        <p>
+          Two ceremonies were held in 1930. The Broadway Melody won in April, and All Quiet on the
+          Western Front won in November.
+        </p>
+      )
+    }
     <div class="movie-actions-row">
       <a
         class:list={['button button-secondary button-small', !showUnseenOnly && 'is-active']}
@@ -56,16 +76,28 @@ const visible = showUnseenOnly
       <ul class="filmography-list">
         {visible.map((nominee) => {
           const status: MovieStatus | undefined = statuses.get(nominee.movieId);
+          const poster = posters.get(nominee.movieId);
           return (
             <li
-              class:list={['filmography-item', status === 'seen' && 'filmography-item--seen']}
+              class:list={[
+                'filmography-item',
+                nominee.won && 'filmography-item--winner',
+                status === 'seen' && 'filmography-item--seen',
+              ]}
               data-movie-status-root
               data-movie-id={nominee.movieId}
             >
               <a href={`/movie/${nominee.movieId}`} class="filmography-link">
+                <div class="filmography-poster">
+                  {poster ? (
+                    <img src={poster} alt="" loading="lazy" width="342" height="513" />
+                  ) : (
+                    <div class="poster-placeholder">No poster</div>
+                  )}
+                </div>
                 <div class="filmography-copy">
                   <h3>{nominee.title}</h3>
-                  <p>{year}</p>
+                  {nominee.won ? <p class="winner-mark">Won Best Picture</p> : <p>{year}</p>}
                 </div>
               </a>
               <div class="filmography-status">

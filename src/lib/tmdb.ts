@@ -86,50 +86,366 @@ export async function getMovie(id: number): Promise<MovieDetails> {
   return tmdbFetch<MovieDetails>(`/movie/${id}`);
 }
 
+export type MoviePage = MovieDetails & {
+  directors: { id: number; name: string }[];
+  cast: { id: number; name: string; character: string }[];
+  studios: string[];
+  countries: string[];
+};
+
+type MoviePageResponse = MovieDetails & {
+  production_companies?: { name: string }[];
+  production_countries?: { name: string }[];
+  credits?: {
+    cast: { id: number; name: string; character?: string; order?: number }[];
+    crew: { id: number; name: string; job: string }[];
+  };
+};
+
+export async function getMoviePage(id: number): Promise<MoviePage> {
+  const movie = await tmdbFetch<MoviePageResponse>(`/movie/${id}`, { append_to_response: 'credits' });
+  const directors = new Map<number, string>();
+  for (const member of movie.credits?.crew ?? []) {
+    if (member.job === 'Director' && !directors.has(member.id)) directors.set(member.id, member.name);
+  }
+
+  const cast = (movie.credits?.cast ?? [])
+    .filter((member) => member.name && !/^(self|himself|herself)\b/i.test(member.character ?? ''))
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .slice(0, 8)
+    .map((member) => ({
+      id: member.id,
+      name: member.name,
+      character: member.character?.trim() ?? '',
+    }));
+
+  return {
+    ...movie,
+    directors: [...directors].map(([id, name]) => ({ id, name })),
+    cast,
+    studios: (movie.production_companies ?? []).map((company) => company.name).filter(Boolean),
+    countries: (movie.production_countries ?? []).map((country) => country.name).filter(Boolean),
+  };
+}
+
+export type WatchOffer = {
+  providerId: number;
+  name: string;
+  logoUrl: string | null;
+};
+
+export type WatchOffers = {
+  region: string;
+  link: string | null;
+  /** Upcoming or current US theatrical run. Null once that window has passed. */
+  theaters: string | null;
+  stream: WatchOffer[];
+  rent: WatchOffer[];
+  buy: WatchOffer[];
+};
+
+type WatchProvider = {
+  logo_path: string | null;
+  provider_id: number;
+  provider_name: string;
+  display_priority?: number;
+};
+
+type WatchProviderResponse = {
+  results: Record<
+    string,
+    {
+      link?: string;
+      flatrate?: WatchProvider[];
+      rent?: WatchProvider[];
+      buy?: WatchProvider[];
+    }
+  >;
+};
+
+type ReleaseDatesResponse = {
+  results: {
+    iso_3166_1: string;
+    release_dates: { type: number; release_date: string }[];
+  }[];
+};
+
+const WIDE_THEATRICAL = 3;
+const LIMITED_THEATRICAL = 2;
+const THEATRICAL_DAYS = 42;
+
+function todayInUS(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Chicago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
+function addDays(isoDate: string, days: number): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function formatTheaterDate(isoDate: string, today: string): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const label = new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+  return isoDate.slice(0, 4) === today.slice(0, 4) ? label : `${label}, ${year}`;
+}
+
+function theatricalLabel(
+  releases: ReleaseDatesResponse['results'][number]['release_dates'],
+  today: string,
+): string | null {
+  const pick = (type: number): 'upcoming' | 'current' | null => {
+    const dates = releases
+      .filter((release) => release.type === type && release.release_date)
+      .map((release) => release.release_date.slice(0, 10))
+      .sort();
+    if (dates.some((date) => date <= today && today <= addDays(date, THEATRICAL_DAYS))) return 'current';
+    if (dates.some((date) => date > today)) return 'upcoming';
+    return null;
+  };
+
+  const wide = pick(WIDE_THEATRICAL);
+  const limited = pick(LIMITED_THEATRICAL);
+  const phase = wide ?? limited;
+  if (!phase) return null;
+
+  const type = wide ? WIDE_THEATRICAL : LIMITED_THEATRICAL;
+  const dates = releases
+    .filter((release) => release.type === type && release.release_date)
+    .map((release) => release.release_date.slice(0, 10))
+    .sort();
+  const date =
+    phase === 'current'
+      ? [...dates].reverse().find((item) => item <= today && today <= addDays(item, THEATRICAL_DAYS))
+      : dates.find((item) => item > today);
+  if (!date) return null;
+
+  if (phase === 'current') return wide ? 'In theaters' : 'In theaters · Limited';
+  const when = formatTheaterDate(date, today);
+  return wide ? `Opens ${when}` : `Limited release ${when}`;
+}
+
+function mapWatchOffers(providers: WatchProvider[] | undefined): WatchOffer[] {
+  const seen = new Set<number>();
+  return [...(providers ?? [])]
+    .sort((a, b) => (a.display_priority ?? 0) - (b.display_priority ?? 0))
+    .filter((provider) => {
+      if (seen.has(provider.provider_id)) return false;
+      seen.add(provider.provider_id);
+      return Boolean(provider.provider_name);
+    })
+    .map((provider) => ({
+      providerId: provider.provider_id,
+      name: provider.provider_name,
+      logoUrl: provider.logo_path ? `${IMAGE_BASE}/w92${provider.logo_path}` : null,
+    }));
+}
+
+export async function getMovieWatchProviders(movieId: number, region: string): Promise<WatchOffers> {
+  const [data, releases] = await Promise.all([
+    tmdbFetch<WatchProviderResponse>(`/movie/${movieId}/watch/providers`),
+    tmdbFetch<ReleaseDatesResponse>(`/movie/${movieId}/release_dates`),
+  ]);
+  const country = data.results[region];
+  const countryReleases = releases.results.find((entry) => entry.iso_3166_1 === region)?.release_dates ?? [];
+  return {
+    region,
+    link: country?.link ?? null,
+    theaters: theatricalLabel(countryReleases, todayInUS()),
+    stream: mapWatchOffers(country?.flatrate),
+    rent: mapWatchOffers(country?.rent),
+    buy: mapWatchOffers(country?.buy),
+  };
+}
+
 export type PersonSummary = {
   id: number;
   name: string;
   profile_path: string | null;
 };
 
-export type DirectedMovie = MovieSummary & {
+export type PersonSearchResult = PersonSummary & {
+  knownForDepartment: string | null;
+  knownFor: string[];
+};
+
+export type CreditMovie = MovieSummary & {
   credit_id: string;
 };
 
-type PersonMovieCredits = {
-  cast: MovieSummary[];
-  crew: (MovieSummary & { job: string; department: string; credit_id: string })[];
+type PersonCredit = MovieSummary & {
+  job?: string;
+  department?: string;
+  credit_id: string;
+  video?: boolean;
+  character?: string;
 };
+
+type PersonMovieCredits = {
+  cast: PersonCredit[];
+  crew: PersonCredit[];
+};
+
+/** Feature films, not shorts. TMDB also files short-film anthologies as movies. */
+const MIN_FEATURE_RUNTIME = 60;
+const TV_MOVIE_GENRE_ID = 10770;
+const FILMOGRAPHY_CACHE_MS = 60 * 60 * 1000;
+
+const directedMoviesCache = new Map<number, { at: number; movies: CreditMovie[] }>();
+const actingMoviesCache = new Map<number, { at: number; movies: CreditMovie[] }>();
+const featureFilmCache = new Map<number, boolean>();
+const profilePathCache = new Map<number, string | null>();
 
 export async function getPerson(id: number): Promise<PersonSummary & { biography: string }> {
   return tmdbFetch(`/person/${id}`);
 }
 
-export async function getPersonDirectedMovies(personId: number): Promise<DirectedMovie[]> {
-  const credits = await tmdbFetch<PersonMovieCredits>(`/person/${personId}/movie_credits`);
-  return credits.crew
-    .filter((credit) => credit.job === 'Director')
-    .map((credit) => ({
-      id: credit.id,
-      title: credit.title,
-      overview: credit.overview,
-      poster_path: credit.poster_path,
-      backdrop_path: credit.backdrop_path,
-      release_date: credit.release_date,
-      vote_average: credit.vote_average,
-      vote_count: credit.vote_count,
-      popularity: credit.popularity,
-      credit_id: credit.credit_id,
-    }))
-    .sort((a, b) => (b.release_date || '').localeCompare(a.release_date || ''));
+export async function getProfilePaths(personIds: number[]): Promise<Map<number, string | null>> {
+  const unique = [...new Set(personIds)];
+  const entries = await Promise.all(
+    unique.map(async (id) => {
+      if (profilePathCache.has(id)) return [id, profilePathCache.get(id) ?? null] as const;
+      try {
+        const person = await getPerson(id);
+        profilePathCache.set(id, person.profile_path);
+        return [id, person.profile_path] as const;
+      } catch {
+        return [id, null] as const;
+      }
+    }),
+  );
+  return new Map(entries);
 }
 
-export async function searchPeople(query: string): Promise<PersonSummary[]> {
-  const data = await tmdbFetch<{ results: PersonSummary[] }>('/search/person', {
+function toCreditMovie(credit: PersonCredit): CreditMovie {
+  return {
+    id: credit.id,
+    title: credit.title,
+    overview: credit.overview,
+    poster_path: credit.poster_path,
+    backdrop_path: credit.backdrop_path,
+    release_date: credit.release_date,
+    vote_average: credit.vote_average,
+    vote_count: credit.vote_count,
+    popularity: credit.popularity,
+    credit_id: credit.credit_id,
+  };
+}
+
+function isNonPerformance(character: string | undefined): boolean {
+  const value = (character ?? '').trim();
+  if (!value) return true;
+  return /^(self|himself|herself)\b/i.test(value) || /archive footage/i.test(value);
+}
+
+async function mapPool<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await fn(items[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, () => worker()));
+  return results;
+}
+
+async function isFeatureFilm(movieId: number): Promise<boolean> {
+  const cached = featureFilmCache.get(movieId);
+  if (cached !== undefined) return cached;
+
+  try {
+    const movie = await getMovie(movieId);
+    const runtime = movie.runtime ?? 0;
+    const isTvMovie = movie.genres.some((genre) => genre.id === TV_MOVIE_GENRE_ID);
+    const feature = runtime >= MIN_FEATURE_RUNTIME && !isTvMovie;
+    featureFilmCache.set(movieId, feature);
+    return feature;
+  } catch {
+    return true;
+  }
+}
+
+async function featureFilmCredits(credits: PersonCredit[], acting = false): Promise<CreditMovie[]> {
+  const unique = new Map<number, PersonCredit>();
+  for (const credit of credits) {
+    if (credit.video) continue;
+    if (acting && isNonPerformance(credit.character)) continue;
+    if (!unique.has(credit.id)) unique.set(credit.id, credit);
+  }
+
+  const movies = (
+    await mapPool([...unique.values()], 8, async (credit) =>
+      (await isFeatureFilm(credit.id)) ? toCreditMovie(credit) : null,
+    )
+  ).filter((movie): movie is CreditMovie => movie !== null);
+
+  movies.sort((a, b) => (b.release_date || '').localeCompare(a.release_date || ''));
+  return movies;
+}
+
+function cachedFilmography(
+  cache: Map<number, { at: number; movies: CreditMovie[] }>,
+  personId: number,
+): CreditMovie[] | null {
+  const cached = cache.get(personId);
+  if (!cached || Date.now() - cached.at >= FILMOGRAPHY_CACHE_MS) return null;
+  return cached.movies;
+}
+
+export async function getPersonDirectedMovies(personId: number): Promise<CreditMovie[]> {
+  const cached = cachedFilmography(directedMoviesCache, personId);
+  if (cached) return cached;
+
+  const credits = await tmdbFetch<PersonMovieCredits>(`/person/${personId}/movie_credits`);
+  const movies = await featureFilmCredits(credits.crew.filter((credit) => credit.job === 'Director'));
+  directedMoviesCache.set(personId, { at: Date.now(), movies });
+  return movies;
+}
+
+export async function getPersonActingMovies(personId: number): Promise<CreditMovie[]> {
+  const cached = cachedFilmography(actingMoviesCache, personId);
+  if (cached) return cached;
+
+  const credits = await tmdbFetch<PersonMovieCredits>(`/person/${personId}/movie_credits`);
+  const movies = await featureFilmCredits(credits.cast, true);
+  actingMoviesCache.set(personId, { at: Date.now(), movies });
+  return movies;
+}
+
+type PersonSearchResponse = {
+  results: (PersonSummary & {
+    known_for_department?: string;
+    known_for?: { title?: string; name?: string }[];
+  })[];
+};
+
+export async function searchPeople(query: string, limit = 8): Promise<PersonSearchResult[]> {
+  const data = await tmdbFetch<PersonSearchResponse>('/search/person', {
     query,
     include_adult: 'false',
   });
-  return data.results;
+  return data.results.slice(0, limit).map((person) => ({
+    id: person.id,
+    name: person.name,
+    profile_path: person.profile_path,
+    knownForDepartment: person.known_for_department ?? null,
+    knownFor: (person.known_for ?? [])
+      .map((item) => item.title || item.name)
+      .filter((title): title is string => Boolean(title))
+      .slice(0, 3),
+  }));
 }
 
 type DiscoverOptions = {

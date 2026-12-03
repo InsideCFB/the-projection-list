@@ -40,27 +40,29 @@ const { movieId, user, status, lists } = Astro.props;
           >
             {status === 'want' ? 'On watchlist' : 'Want to watch'}
           </button>
+          {
+            lists.length > 0 ? (
+              <details class="list-menu">
+                <summary class="button button-secondary">Add to list</summary>
+                <div class="list-menu-panel">
+                  {lists.map((list) => (
+                    <form method="post" action={`/api/lists/${list.id}/movies`}>
+                      <input type="hidden" name="movieId" value={movieId} />
+                      <button type="submit">{list.name}</button>
+                    </form>
+                  ))}
+                </div>
+              </details>
+            ) : null
+          }
         </div>
 
         {
-          lists.length > 0 ? (
-            <form class="movie-actions-row" method="post" action={`/api/lists/${lists[0]?.id}/movies`}>
-              <label class="sr-only" for="list-picker">Add to list</label>
-              <select id="list-picker" name="listId" class="search-input" data-list-picker>
-                {lists.map((list) => (
-                  <option value={list.id}>{list.name}</option>
-                ))}
-              </select>
-              <input type="hidden" name="movieId" value={movieId} />
-              <button class="button button-secondary" type="submit" formaction="" data-add-to-list>
-                Add to list
-              </button>
-            </form>
-          ) : (
+          lists.length === 0 ? (
             <p class="movie-actions-note">
               <a href="/lists">Create a list</a> to save this movie.
             </p>
-          )
+          ) : null
         }
       </>
     )
@@ -97,17 +99,5 @@ const { movieId, user, status, lists } = Astro.props;
       });
     });
 
-    const picker = root.querySelector('[data-list-picker]') as HTMLSelectElement | null;
-    const addButton = root.querySelector('[data-add-to-list]') as HTMLButtonElement | null;
-    const form = root.querySelector('form');
-
-    if (picker && addButton && form) {
-      addButton.addEventListener('click', (event) => {
-        event.preventDefault();
-        const listId = picker.value;
-        form.action = `/api/lists/${listId}/movies`;
-        form.submit();
-      });
-    }
   }
 </script>

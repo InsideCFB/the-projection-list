@@ -3,10 +3,10 @@ import { createSession, loginUser, setSessionCookie } from '../../../lib/auth';
 
 export const POST: APIRoute = async ({ request, cookies, redirect }) => {
   const form = await request.formData();
-  const email = String(form.get('email') ?? '');
+  const login = String(form.get('login') ?? '');
   const password = String(form.get('password') ?? '');
 
-  const user = await loginUser(email, password);
+  const user = await loginUser(login, password);
   if (!user) {
     return redirect('/login?error=1');
   }

@@ -1,0 +1,56 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PersonSearch from '../../../components/PersonSearch.astro';
+import PinnedPersonCards from '../../../components/PinnedPersonCards.astro';
+import { getPinnedActors, seenCountsForPinned } from '../../../lib/lists';
+import { getPersonActingMovies, getProfilePaths, searchPeople } from '../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+const [pinned, results] = await Promise.all([
+  getPinnedActors(user.id),
+  query ? searchPeople(query) : Promise.resolve([]),
+]);
+const counts = await seenCountsForPinned(user.id, pinned, getPersonActingMovies);
+const profilePaths = await getProfilePaths(pinned.map((person) => person.personId));
+---
+
+<Layout title="Actors">
+  <section class="hero">
+    <h1>Actors</h1>
+    <p>Search for an actor or actress and pin them. Open a card to see the feature films they appeared in.</p>
+    <p><a href="/lists">← All lists</a></p>
+  </section>
+
+  <PersonSearch
+    query={query}
+    pagePath="/lists/actors"
+    pinAction="/api/actors/pin"
+    pinnedIds={pinned.map((row) => row.personId)}
+    results={results}
+    title="Add an actor"
+    placeholder="Search for an actor…"
+  />
+
+  {
+    pinned.length > 0 ? (
+      <section class="list-section">
+        <h2 class="section-title">Your actors</h2>
+        <PinnedPersonCards
+          people={pinned.map((person) => ({
+            ...person,
+            profilePath: profilePaths.get(person.personId) ?? null,
+          }))}
+          counts={counts}
+          hrefBase="/lists/actors"
+        />
+      </section>
+    ) : (
+      <div class="empty-state">
+        <p>Nobody pinned yet. Search above to add an actor.</p>
+      </div>
+    )
+  }
+</Layout>

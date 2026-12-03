@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import MovieActions from '../../components/MovieActions.astro';
-import { getUserLists } from '../../lib/lists';
+import { getEditableLists } from '../../lib/lists';
 import { getMovieStatus } from '../../lib/movie-status';
-import { formatRuntime, getMovie, posterUrl, yearFromDate } from '../../lib/tmdb';
+import { formatRuntime, getMoviePage, posterUrl, yearFromDate } from '../../lib/tmdb';
+import { getWatchOffers } from '../../lib/watch';
+import WatchOffers from '../../components/WatchOffers.astro';
 
 const id = Number(Astro.params.id);
 
@@ -11,24 +13,26 @@ if (!Number.isFinite(id)) {
   return Astro.redirect('/');
 }
 
-let movie: Awaited<ReturnType<typeof getMovie>> | null = null;
+let movie: Awaited<ReturnType<typeof getMoviePage>> | null = null;
 let errorMessage: string | null = null;
 
 try {
-  movie = await getMovie(id);
+  movie = await getMoviePage(id);
 } catch {
   errorMessage = 'Movie not found or TMDB is unavailable.';
 }
 
 const user = Astro.locals.user;
 const [statusRow, userLists] = movie && user
-  ? await Promise.all([getMovieStatus(user.id, movie.id), getUserLists(user.id)])
+  ? await Promise.all([getMovieStatus(user.id, movie.id), getEditableLists(user.id)])
   : [null, []];
 
 const poster = movie ? posterUrl(movie.poster_path, 'w780') : null;
 const backdrop = movie ? posterUrl(movie.backdrop_path, 'w1280') : null;
 const year = movie ? yearFromDate(movie.release_date) : null;
 const runtime = movie ? formatRuntime(movie.runtime) : null;
+const showDetails = Astro.url.searchParams.get('tab') === 'details';
+const watch = movie && showDetails ? await getWatchOffers(movie.id) : null;
 ---
 
 {
@@ -49,7 +53,7 @@ const runtime = movie ? formatRuntime(movie.runtime) : null;
           )}
         </div>
 
-        <div>
+        <div class="movie-detail-heading">
           <h1 class="detail-title">{movie.title}</h1>
           {movie.tagline ? <p class="detail-tagline">{movie.tagline}</p> : null}
 
@@ -61,7 +65,9 @@ const runtime = movie ? formatRuntime(movie.runtime) : null;
               <span class="fact-pill">{genre.name}</span>
             ))}
           </div>
+        </div>
 
+        <div class="movie-detail-main">
           <MovieActions
             movieId={movie.id}
             user={user}
@@ -69,11 +75,75 @@ const runtime = movie ? formatRuntime(movie.runtime) : null;
             lists={userLists.map((list) => ({ id: list.id, name: list.name }))}
           />
 
-          {movie.overview ? <p class="detail-overview">{movie.overview}</p> : null}
+          <div class="view-toggle detail-tabs" role="tablist" aria-label="Movie sections">
+            <a
+              class:list={['view-toggle-btn', !showDetails && 'is-active']}
+              href={`/movie/${movie.id}`}
+              role="tab"
+              aria-selected={!showDetails}
+            >
+              Overview
+            </a>
+            <a
+              class:list={['view-toggle-btn', showDetails && 'is-active']}
+              href={`/movie/${movie.id}?tab=details`}
+              role="tab"
+              aria-selected={showDetails}
+            >
+              Details
+            </a>
+          </div>
 
-          <p style="margin-top: 1.5rem;">
-            <a class="button button-secondary" href="/search">Back to search</a>
-          </p>
+          {
+            showDetails ? (
+              <dl class="detail-sheet">
+                {movie.directors.length > 0 && (
+                  <div>
+                    <dt>Director</dt>
+                    <dd>
+                      {movie.directors.map((person, index) => (
+                        <>
+                          {index > 0 ? ', ' : null}
+                          <a href={`/lists/directors/${person.id}`}>{person.name}</a>
+                        </>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+                {movie.cast.length > 0 && (
+                  <div>
+                    <dt>Cast</dt>
+                    <dd>
+                      <ul class="detail-cast">
+                        {movie.cast.map((person) => (
+                          <li>
+                            <a href={`/lists/actors/${person.id}`}>{person.name}</a>
+                            {person.character ? <span> · {person.character}</span> : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+                {movie.studios.length > 0 && (
+                  <div>
+                    <dt>Studio</dt>
+                    <dd>{movie.studios.join(', ')}</dd>
+                  </div>
+                )}
+                {movie.countries.length > 0 && (
+                  <div>
+                    <dt>Country</dt>
+                    <dd>{movie.countries.join(', ')}</dd>
+                  </div>
+                )}
+              </dl>
+              <WatchOffers offers={watch} />
+            ) : movie.overview ? (
+              <p class="detail-overview">{movie.overview}</p>
+            ) : null
+          }
+
         </div>
       </article>
     </Layout>

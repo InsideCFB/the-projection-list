@@ -12,8 +12,21 @@ export const POST: APIRoute = async ({ locals, request, redirect }) => {
   }
 
   await pinDirector(locals.user.id, personId, personName);
-  return redirect('/lists/directors');
+  return redirect(backTo(request, '/lists/directors'));
 };
+
+function backTo(request: Request, fallback: string): string {
+  const referer = request.headers.get('referer');
+  if (!referer) return fallback;
+  try {
+    const from = new URL(referer);
+    const here = new URL(request.url);
+    if (from.origin === here.origin) return `${from.pathname}${from.search}`;
+  } catch {
+    return fallback;
+  }
+  return fallback;
+}
 
 export const DELETE: APIRoute = async ({ locals, request }) => {
   if (!locals.user) {

@@ -1,26 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MovieGrid from '../components/MovieGrid.astro';
-import { searchMovies } from '../lib/tmdb';
+import { posterUrl, searchMovies, searchPeople } from '../lib/tmdb';
+import type { PersonSearchResult } from '../lib/tmdb';
 
 const query = Astro.url.searchParams.get('q')?.trim() ?? '';
-let results = [] as Awaited<ReturnType<typeof searchMovies>>['results'];
+let movies = [] as Awaited<ReturnType<typeof searchMovies>>['results'];
+let directors: PersonSearchResult[] = [];
+let actors: PersonSearchResult[] = [];
 let errorMessage: string | null = null;
 
 if (query) {
   try {
-    const data = await searchMovies(query);
-    results = data.results;
+    const [movieData, people] = await Promise.all([searchMovies(query), searchPeople(query, 20)]);
+    movies = movieData.results.slice(0, 18);
+    directors = people.filter((person) => person.knownForDepartment === 'Directing').slice(0, 6);
+    actors = people.filter((person) => person.knownForDepartment === 'Acting').slice(0, 6);
   } catch (error) {
     errorMessage = error instanceof Error ? error.message : 'Search failed.';
   }
 }
+
+const hasResults = movies.length > 0 || directors.length > 0 || actors.length > 0;
 ---
 
-<Layout title={query ? `Search: ${query}` : 'Search'} description={`Search results for ${query || 'movies'}.`}>
+<Layout title={query ? `Search: ${query}` : 'Search'}>
   <section class="hero">
     <h1>Search</h1>
-    <p>{query ? `Results for “${query}”` : 'Enter a movie title in the header to search TMDB.'}</p>
+    <p>{query ? `Results for “${query}”` : 'Search for a movie, director, or actor.'}</p>
   </section>
 
   {
@@ -30,16 +37,67 @@ if (query) {
       </div>
     ) : !query ? (
       <div class="empty-state">
-        <p>Try “Dune”, “Paddington”, or any title you’re curious about.</p>
+        <p>Try a title or a name.</p>
       </div>
-    ) : results.length === 0 ? (
+    ) : !hasResults ? (
       <div class="empty-state">
-        <p>No movies found for “{query}”.</p>
+        <p>Nothing found for “{query}”.</p>
       </div>
     ) : (
-      <section class="section">
-        <MovieGrid movies={results.slice(0, 24)} />
-      </section>
+      <>
+        {directors.length > 0 && (
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Directors</h2>
+            </div>
+            <div class="folder-grid">
+              {directors.map((person) => (
+                <a class="folder-card person-hit" href={`/lists/directors/${person.id}`}>
+                  {posterUrl(person.profile_path, 'w342') ? (
+                    <img src={posterUrl(person.profile_path, 'w342')!} alt="" loading="lazy" />
+                  ) : (
+                    <span class="person-hit-fallback" aria-hidden="true" />
+                  )}
+                  <span class="folder-label">{person.name}</span>
+                  {person.knownFor.length > 0 && (
+                    <span class="folder-meta">{person.knownFor.join(', ')}</span>
+                  )}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+        {actors.length > 0 && (
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Actors</h2>
+            </div>
+            <div class="folder-grid">
+              {actors.map((person) => (
+                <a class="folder-card person-hit" href={`/lists/actors/${person.id}`}>
+                  {posterUrl(person.profile_path, 'w342') ? (
+                    <img src={posterUrl(person.profile_path, 'w342')!} alt="" loading="lazy" />
+                  ) : (
+                    <span class="person-hit-fallback" aria-hidden="true" />
+                  )}
+                  <span class="folder-label">{person.name}</span>
+                  {person.knownFor.length > 0 && (
+                    <span class="folder-meta">{person.knownFor.join(', ')}</span>
+                  )}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+        {movies.length > 0 && (
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Movies</h2>
+            </div>
+            <MovieGrid movies={movies} />
+          </section>
+        )}
+      </>
     )
   }
 </Layout>

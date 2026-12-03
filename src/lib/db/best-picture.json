@@ -1,0 +1,4349 @@
+[
+  {
+    "year": 1929,
+    "movieId": 28966,
+    "title": "Wings",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1929,
+    "movieId": 27777,
+    "title": "The Racket",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1929,
+    "movieId": 82474,
+    "title": "7th Heaven",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1930,
+    "movieId": 65203,
+    "title": "The Broadway Melody",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1930,
+    "movieId": 143,
+    "title": "All Quiet on the Western Front",
+    "sortOrder": 1,
+    "won": true
+  },
+  {
+    "year": 1930,
+    "movieId": 13847,
+    "title": "Alibi",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1930,
+    "movieId": 31678,
+    "title": "The Hollywood Revue of 1929",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1930,
+    "movieId": 83989,
+    "title": "In Old Arizona",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1930,
+    "movieId": 83990,
+    "title": "The Patriot",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1930,
+    "movieId": 47250,
+    "title": "The Big House",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1930,
+    "movieId": 84274,
+    "title": "Disraeli",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1930,
+    "movieId": 80708,
+    "title": "The Divorcee",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1930,
+    "movieId": 51759,
+    "title": "The Love Parade",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1931,
+    "movieId": 42861,
+    "title": "Cimarron",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1931,
+    "movieId": 84277,
+    "title": "East Lynne",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1931,
+    "movieId": 42814,
+    "title": "The Front Page",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1931,
+    "movieId": 84295,
+    "title": "Skippy",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1931,
+    "movieId": 84296,
+    "title": "Trader Horn",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1932,
+    "movieId": 33680,
+    "title": "Grand Hotel",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1932,
+    "movieId": 84298,
+    "title": "Arrowsmith",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1932,
+    "movieId": 84299,
+    "title": "Bad Girl",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1932,
+    "movieId": 42816,
+    "title": "The Champ",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1932,
+    "movieId": 42669,
+    "title": "Five Star Final",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1932,
+    "movieId": 43145,
+    "title": "One Hour with You",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1932,
+    "movieId": 875,
+    "title": "Shanghai Express",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1932,
+    "movieId": 31409,
+    "title": "The Smiling Lieutenant",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 56164,
+    "title": "Cavalcade",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1934,
+    "movieId": 3062,
+    "title": "42nd Street",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 22649,
+    "title": "A Farewell to Arms",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 29740,
+    "title": "I Am a Fugitive from a Chain Gang",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 43130,
+    "title": "Lady for a Day",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 39938,
+    "title": "Little Women",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 43122,
+    "title": "The Private Life of Henry VIII",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 43595,
+    "title": "She Done Him Wrong",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 84303,
+    "title": "Smilin' Through",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1934,
+    "movieId": 52517,
+    "title": "State Fair",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 3078,
+    "title": "It Happened One Night",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1935,
+    "movieId": 43693,
+    "title": "The Barretts of Wimpole Street",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 43902,
+    "title": "Cleopatra",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 84100,
+    "title": "Flirtation Walk",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 28288,
+    "title": "The Gay Divorcee",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 84099,
+    "title": "Here Comes the Navy",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 57035,
+    "title": "The House of Rothschild",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 47921,
+    "title": "Imitation of Life",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 84097,
+    "title": "One Night of Love",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 3529,
+    "title": "The Thin Man",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 43604,
+    "title": "Viva Villa!",
+    "sortOrder": 10,
+    "won": false
+  },
+  {
+    "year": 1935,
+    "movieId": 84095,
+    "title": "The White Parade",
+    "sortOrder": 11,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 12311,
+    "title": "Mutiny on the Bounty",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1936,
+    "movieId": 43886,
+    "title": "Alice Adams",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 43890,
+    "title": "Broadway Melody of 1936",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 16905,
+    "title": "Captain Blood",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 43899,
+    "title": "David Copperfield",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 43896,
+    "title": "The Informer",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 43898,
+    "title": "The Lives of a Bengal Lancer",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 19075,
+    "title": "A Midsummer Night's Dream",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 43893,
+    "title": "Les Mis\u00e9rables",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 43894,
+    "title": "Naughty Marietta",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 36006,
+    "title": "Ruggles of Red Gap",
+    "sortOrder": 10,
+    "won": false
+  },
+  {
+    "year": 1936,
+    "movieId": 3080,
+    "title": "Top Hat",
+    "sortOrder": 11,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 43277,
+    "title": "The Great Ziegfeld",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1937,
+    "movieId": 37658,
+    "title": "Anthony Adverse",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 31507,
+    "title": "Dodsworth",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 31773,
+    "title": "Libeled Lady",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 24807,
+    "title": "Mr. Deeds Goes to Town",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 43879,
+    "title": "Romeo and Juliet",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 43881,
+    "title": "San Francisco",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 74469,
+    "title": "The Story of Louis Pasteur",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 17831,
+    "title": "A Tale of Two Cities",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1937,
+    "movieId": 64142,
+    "title": "Three Smart Girls",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 43278,
+    "title": "The Life of Emile Zola",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1938,
+    "movieId": 14675,
+    "title": "The Awful Truth",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 16515,
+    "title": "Captains Courageous",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 27973,
+    "title": "Dead End",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 36652,
+    "title": "The Good Earth",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 78734,
+    "title": "In Old Chicago",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 3598,
+    "title": "Lost Horizon",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 61647,
+    "title": "One Hundred Men and a Girl",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 43864,
+    "title": "Stage Door",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1938,
+    "movieId": 22692,
+    "title": "A Star Is Born",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 34106,
+    "title": "You Can't Take It with You",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1939,
+    "movieId": 10907,
+    "title": "The Adventures of Robin Hood",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 43839,
+    "title": "Alexander's Ragtime Band",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 42390,
+    "title": "Boys Town",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 84090,
+    "title": "The Citadel",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 67880,
+    "title": "Four Daughters",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 777,
+    "title": "Grand Illusion",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 1976,
+    "title": "Jezebel",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 25016,
+    "title": "Pygmalion",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1939,
+    "movieId": 43155,
+    "title": "Test Pilot",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 770,
+    "title": "Gone with the Wind",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1940,
+    "movieId": 27972,
+    "title": "Dark Victory",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 42852,
+    "title": "Goodbye, Mr. Chips",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 43739,
+    "title": "Love Affair",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 3083,
+    "title": "Mr. Smith Goes to Washington",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 1859,
+    "title": "Ninotchka",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 51802,
+    "title": "Of Mice and Men",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 995,
+    "title": "Stagecoach",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 630,
+    "title": "The Wizard of Oz",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1940,
+    "movieId": 3084,
+    "title": "Wuthering Heights",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 223,
+    "title": "Rebecca",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1941,
+    "movieId": 43807,
+    "title": "All This, and Heaven Too",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 25670,
+    "title": "Foreign Correspondent",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 596,
+    "title": "The Grapes of Wrath",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 914,
+    "title": "The Great Dictator",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 77744,
+    "title": "Kitty Foyle",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 17801,
+    "title": "The Letter",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 52859,
+    "title": "The Long Voyage Home",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 23283,
+    "title": "Our Town",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1941,
+    "movieId": 981,
+    "title": "The Philadelphia Story",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 43266,
+    "title": "How Green Was My Valley",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1942,
+    "movieId": 84087,
+    "title": "Blossoms in the Dust",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 15,
+    "title": "Citizen Kane",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 38914,
+    "title": "Here Comes Mr. Jordan",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 51395,
+    "title": "Hold Back the Dawn",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 43802,
+    "title": "The Little Foxes",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 963,
+    "title": "The Maltese Falcon",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 84086,
+    "title": "One Foot in Heaven",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 16442,
+    "title": "Sergeant York",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1942,
+    "movieId": 11462,
+    "title": "Suspicion",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 27367,
+    "title": "Mrs. Miniver",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1943,
+    "movieId": 21735,
+    "title": "49th Parallel",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 53779,
+    "title": "Kings Row",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 965,
+    "title": "The Magnificent Ambersons",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 84085,
+    "title": "The Pied Piper",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 19140,
+    "title": "The Pride of the Yankees",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 22387,
+    "title": "Random Harvest",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 23159,
+    "title": "The Talk of the Town",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 43786,
+    "title": "Wake Island",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1943,
+    "movieId": 3087,
+    "title": "Yankee Doodle Dandy",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 289,
+    "title": "Casablanca",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1944,
+    "movieId": 27854,
+    "title": "For Whom the Bell Tolls",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 18727,
+    "title": "Heaven Can Wait",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 48993,
+    "title": "The Human Comedy",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 28093,
+    "title": "In Which We Serve",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 37631,
+    "title": "Madame Curie",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 80616,
+    "title": "The More the Merrier",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 980,
+    "title": "The Ox-Bow Incident",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 43516,
+    "title": "The Song of Bernadette",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 1944,
+    "movieId": 68440,
+    "title": "Watch on the Rhine",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 1945,
+    "movieId": 17661,
+    "title": "Going My Way",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1945,
+    "movieId": 996,
+    "title": "Double Indemnity",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1945,
+    "movieId": 13528,
+    "title": "Gaslight",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1945,
+    "movieId": 42401,
+    "title": "Since You Went Away",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1945,
+    "movieId": 84084,
+    "title": "Wilson",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1946,
+    "movieId": 28580,
+    "title": "The Lost Weekend",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1946,
+    "movieId": 17889,
+    "title": "Anchors Aweigh",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1946,
+    "movieId": 32430,
+    "title": "The Bells of St. Mary's",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1946,
+    "movieId": 3309,
+    "title": "Mildred Pierce",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1946,
+    "movieId": 4174,
+    "title": "Spellbound",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1947,
+    "movieId": 887,
+    "title": "The Best Years of Our Lives",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1947,
+    "movieId": 22638,
+    "title": "Henry V",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1947,
+    "movieId": 1585,
+    "title": "It's a Wonderful Life",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1947,
+    "movieId": 56135,
+    "title": "The Razor's Edge",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1947,
+    "movieId": 19049,
+    "title": "The Yearling",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1948,
+    "movieId": 33667,
+    "title": "Gentleman's Agreement",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1948,
+    "movieId": 19490,
+    "title": "The Bishop's Wife",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1948,
+    "movieId": 28120,
+    "title": "Crossfire",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1948,
+    "movieId": 14320,
+    "title": "Great Expectations",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1948,
+    "movieId": 11881,
+    "title": "Miracle on 34th Street",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1949,
+    "movieId": 23383,
+    "title": "Hamlet",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1949,
+    "movieId": 62000,
+    "title": "Johnny Belinda",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1949,
+    "movieId": 19542,
+    "title": "The Red Shoes",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1949,
+    "movieId": 62694,
+    "title": "The Snake Pit",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1949,
+    "movieId": 3090,
+    "title": "The Treasure of the Sierra Madre",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1950,
+    "movieId": 25430,
+    "title": "All the King's Men",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1950,
+    "movieId": 31623,
+    "title": "Battleground",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1950,
+    "movieId": 28571,
+    "title": "The Heiress",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1950,
+    "movieId": 45578,
+    "title": "A Letter to Three Wives",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1950,
+    "movieId": 15497,
+    "title": "Twelve O'Clock High",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1951,
+    "movieId": 705,
+    "title": "All About Eve",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1951,
+    "movieId": 24481,
+    "title": "Born Yesterday",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1951,
+    "movieId": 20758,
+    "title": "Father of the Bride",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1951,
+    "movieId": 43388,
+    "title": "King Solomon's Mines",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1951,
+    "movieId": 599,
+    "title": "Sunset Boulevard",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1952,
+    "movieId": 2769,
+    "title": "An American in Paris",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1952,
+    "movieId": 4461,
+    "title": "Decision Before Dawn",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1952,
+    "movieId": 25673,
+    "title": "A Place in the Sun",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1952,
+    "movieId": 11620,
+    "title": "Quo Vadis",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1952,
+    "movieId": 702,
+    "title": "A Streetcar Named Desire",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1953,
+    "movieId": 27191,
+    "title": "The Greatest Show on Earth",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1953,
+    "movieId": 288,
+    "title": "High Noon",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1953,
+    "movieId": 26175,
+    "title": "Ivanhoe",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1953,
+    "movieId": 10910,
+    "title": "Moulin Rouge",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1953,
+    "movieId": 3109,
+    "title": "The Quiet Man",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1954,
+    "movieId": 11426,
+    "title": "From Here to Eternity",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1954,
+    "movieId": 18019,
+    "title": "Julius Caesar",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1954,
+    "movieId": 29912,
+    "title": "The Robe",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1954,
+    "movieId": 804,
+    "title": "Roman Holiday",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1954,
+    "movieId": 3110,
+    "title": "Shane",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1955,
+    "movieId": 654,
+    "title": "On the Waterfront",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1955,
+    "movieId": 10178,
+    "title": "The Caine Mutiny",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1955,
+    "movieId": 2438,
+    "title": "The Country Girl",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1955,
+    "movieId": 16563,
+    "title": "Seven Brides for Seven Brothers",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1955,
+    "movieId": 41503,
+    "title": "Three Coins in the Fountain",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1956,
+    "movieId": 15919,
+    "title": "Marty",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1956,
+    "movieId": 53879,
+    "title": "Love Is a Many-Splendored Thing",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1956,
+    "movieId": 37853,
+    "title": "Mister Roberts",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1956,
+    "movieId": 39940,
+    "title": "Picnic",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1956,
+    "movieId": 65550,
+    "title": "The Rose Tattoo",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1957,
+    "movieId": 2897,
+    "title": "Around the World in Eighty Days",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1957,
+    "movieId": 43258,
+    "title": "Friendly Persuasion",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1957,
+    "movieId": 1712,
+    "title": "Giant",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1957,
+    "movieId": 16520,
+    "title": "The King and I",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1957,
+    "movieId": 6844,
+    "title": "The Ten Commandments",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1958,
+    "movieId": 826,
+    "title": "The Bridge on the River Kwai",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1958,
+    "movieId": 389,
+    "title": "12 Angry Men",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1958,
+    "movieId": 43236,
+    "title": "Peyton Place",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1958,
+    "movieId": 40885,
+    "title": "Sayonara",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1958,
+    "movieId": 37257,
+    "title": "Witness for the Prosecution",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1959,
+    "movieId": 17281,
+    "title": "Gigi",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1959,
+    "movieId": 16347,
+    "title": "Auntie Mame",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1959,
+    "movieId": 261,
+    "title": "Cat on a Hot Tin Roof",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1959,
+    "movieId": 11414,
+    "title": "The Defiant Ones",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1959,
+    "movieId": 43136,
+    "title": "Separate Tables",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1960,
+    "movieId": 665,
+    "title": "Ben-Hur",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1960,
+    "movieId": 93,
+    "title": "Anatomy of a Murder",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1960,
+    "movieId": 2576,
+    "title": "The Diary of Anne Frank",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1960,
+    "movieId": 27029,
+    "title": "The Nun's Story",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1960,
+    "movieId": 43103,
+    "title": "Room at the Top",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1961,
+    "movieId": 284,
+    "title": "The Apartment",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1961,
+    "movieId": 11209,
+    "title": "The Alamo",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1961,
+    "movieId": 22013,
+    "title": "Elmer Gantry",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1961,
+    "movieId": 53939,
+    "title": "Sons and Lovers",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1961,
+    "movieId": 43047,
+    "title": "The Sundowners",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1962,
+    "movieId": 1725,
+    "title": "West Side Story",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1962,
+    "movieId": 84050,
+    "title": "Fanny",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1962,
+    "movieId": 10911,
+    "title": "The Guns of Navarone",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1962,
+    "movieId": 990,
+    "title": "The Hustler",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1962,
+    "movieId": 821,
+    "title": "Judgment at Nuremberg",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1963,
+    "movieId": 947,
+    "title": "Lawrence of Arabia",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1963,
+    "movieId": 9289,
+    "title": "The Longest Day",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1963,
+    "movieId": 13671,
+    "title": "The Music Man",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1963,
+    "movieId": 11085,
+    "title": "Mutiny on the Bounty",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1963,
+    "movieId": 595,
+    "title": "To Kill a Mockingbird",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1964,
+    "movieId": 5769,
+    "title": "Tom Jones",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1964,
+    "movieId": 47249,
+    "title": "America America",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1964,
+    "movieId": 8095,
+    "title": "Cleopatra",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1964,
+    "movieId": 11897,
+    "title": "How the West Was Won",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1964,
+    "movieId": 38805,
+    "title": "Lilies of the Field",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1965,
+    "movieId": 11113,
+    "title": "My Fair Lady",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1965,
+    "movieId": 15421,
+    "title": "Becket",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1965,
+    "movieId": 935,
+    "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1965,
+    "movieId": 433,
+    "title": "Mary Poppins",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1965,
+    "movieId": 10604,
+    "title": "Zorba the Greek",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1966,
+    "movieId": 15121,
+    "title": "The Sound of Music",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1966,
+    "movieId": 24134,
+    "title": "Darling",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1966,
+    "movieId": 907,
+    "title": "Doctor Zhivago",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1966,
+    "movieId": 30080,
+    "title": "Ship of Fools",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1966,
+    "movieId": 42731,
+    "title": "A Thousand Clowns",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1967,
+    "movieId": 874,
+    "title": "A Man for All Seasons",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1967,
+    "movieId": 15598,
+    "title": "Alfie",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1967,
+    "movieId": 31918,
+    "title": "The Russians Are Coming! The Russians Are Coming!",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1967,
+    "movieId": 5923,
+    "title": "The Sand Pebbles",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1967,
+    "movieId": 396,
+    "title": "Who's Afraid of Virginia Woolf?",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1968,
+    "movieId": 10633,
+    "title": "In the Heat of the Night",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1968,
+    "movieId": 475,
+    "title": "Bonnie and Clyde",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1968,
+    "movieId": 16081,
+    "title": "Doctor Dolittle",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1968,
+    "movieId": 37247,
+    "title": "The Graduate",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1968,
+    "movieId": 1879,
+    "title": "Guess Who's Coming to Dinner",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1969,
+    "movieId": 17917,
+    "title": "Oliver!",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1969,
+    "movieId": 16085,
+    "title": "Funny Girl",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1969,
+    "movieId": 18988,
+    "title": "The Lion in Winter",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1969,
+    "movieId": 42635,
+    "title": "Rachel, Rachel",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1969,
+    "movieId": 6003,
+    "title": "Romeo and Juliet",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1970,
+    "movieId": 3116,
+    "title": "Midnight Cowboy",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1970,
+    "movieId": 22522,
+    "title": "Anne of the Thousand Days",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1970,
+    "movieId": 642,
+    "title": "Butch Cassidy and the Sundance Kid",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1970,
+    "movieId": 14030,
+    "title": "Hello, Dolly!",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1970,
+    "movieId": 2721,
+    "title": "Z",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1971,
+    "movieId": 11202,
+    "title": "Patton",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1971,
+    "movieId": 10671,
+    "title": "Airport",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1971,
+    "movieId": 26617,
+    "title": "Five Easy Pieces",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1971,
+    "movieId": 9062,
+    "title": "Love Story",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1971,
+    "movieId": 651,
+    "title": "M*A*S*H",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1972,
+    "movieId": 1051,
+    "title": "The French Connection",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1972,
+    "movieId": 185,
+    "title": "A Clockwork Orange",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1972,
+    "movieId": 14811,
+    "title": "Fiddler on the Roof",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1972,
+    "movieId": 25188,
+    "title": "The Last Picture Show",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1972,
+    "movieId": 38646,
+    "title": "Nicholas and Alexandra",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1973,
+    "movieId": 238,
+    "title": "The Godfather",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1973,
+    "movieId": 10784,
+    "title": "Cabaret",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1973,
+    "movieId": 10669,
+    "title": "Deliverance",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1973,
+    "movieId": 40732,
+    "title": "The Emigrants",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1973,
+    "movieId": 42489,
+    "title": "Sounder",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1974,
+    "movieId": 9277,
+    "title": "The Sting",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1974,
+    "movieId": 838,
+    "title": "American Graffiti",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1974,
+    "movieId": 10238,
+    "title": "Cries and Whispers",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1974,
+    "movieId": 9552,
+    "title": "The Exorcist",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1974,
+    "movieId": 42458,
+    "title": "A Touch of Class",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1975,
+    "movieId": 240,
+    "title": "The Godfather Part II",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1975,
+    "movieId": 829,
+    "title": "Chinatown",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1975,
+    "movieId": 592,
+    "title": "The Conversation",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1975,
+    "movieId": 27094,
+    "title": "Lenny",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1975,
+    "movieId": 5919,
+    "title": "The Towering Inferno",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1976,
+    "movieId": 510,
+    "title": "One Flew Over the Cuckoo's Nest",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1976,
+    "movieId": 3175,
+    "title": "Barry Lyndon",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1976,
+    "movieId": 968,
+    "title": "Dog Day Afternoon",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1976,
+    "movieId": 578,
+    "title": "Jaws",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1976,
+    "movieId": 3121,
+    "title": "Nashville",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1977,
+    "movieId": 1366,
+    "title": "Rocky",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1977,
+    "movieId": 891,
+    "title": "All the President's Men",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1977,
+    "movieId": 42232,
+    "title": "Bound for Glory",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1977,
+    "movieId": 10774,
+    "title": "Network",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1977,
+    "movieId": 103,
+    "title": "Taxi Driver",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1978,
+    "movieId": 703,
+    "title": "Annie Hall",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1978,
+    "movieId": 14741,
+    "title": "The Goodbye Girl",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1978,
+    "movieId": 42222,
+    "title": "Julia",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1978,
+    "movieId": 11,
+    "title": "Star Wars",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1978,
+    "movieId": 61280,
+    "title": "The Turning Point",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1979,
+    "movieId": 11778,
+    "title": "The Deer Hunter",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1979,
+    "movieId": 31657,
+    "title": "Coming Home",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1979,
+    "movieId": 12185,
+    "title": "Heaven Can Wait",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1979,
+    "movieId": 11327,
+    "title": "Midnight Express",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1979,
+    "movieId": 38731,
+    "title": "An Unmarried Woman",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1980,
+    "movieId": 12102,
+    "title": "Kramer vs. Kramer",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1980,
+    "movieId": 16858,
+    "title": "All That Jazz",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1980,
+    "movieId": 28,
+    "title": "Apocalypse Now",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1980,
+    "movieId": 20283,
+    "title": "Breaking Away",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1980,
+    "movieId": 40842,
+    "title": "Norma Rae",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1981,
+    "movieId": 16619,
+    "title": "Ordinary People",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1981,
+    "movieId": 16769,
+    "title": "Coal Miner's Daughter",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1981,
+    "movieId": 1955,
+    "title": "The Elephant Man",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1981,
+    "movieId": 1578,
+    "title": "Raging Bull",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1981,
+    "movieId": 11121,
+    "title": "Tess",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1982,
+    "movieId": 9443,
+    "title": "Chariots of Fire",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1982,
+    "movieId": 23954,
+    "title": "Atlantic City",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1982,
+    "movieId": 11816,
+    "title": "On Golden Pond",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1982,
+    "movieId": 85,
+    "title": "Raiders of the Lost Ark",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1982,
+    "movieId": 18254,
+    "title": "Reds",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1983,
+    "movieId": 783,
+    "title": "Gandhi",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1983,
+    "movieId": 601,
+    "title": "E.T. the Extra-Terrestrial",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1983,
+    "movieId": 15600,
+    "title": "Missing",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1983,
+    "movieId": 9576,
+    "title": "Tootsie",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1983,
+    "movieId": 24226,
+    "title": "The Verdict",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1984,
+    "movieId": 11050,
+    "title": "Terms of Endearment",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1984,
+    "movieId": 12560,
+    "title": "The Big Chill",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1984,
+    "movieId": 42122,
+    "title": "The Dresser",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1984,
+    "movieId": 9549,
+    "title": "The Right Stuff",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1984,
+    "movieId": 42121,
+    "title": "Tender Mercies",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1985,
+    "movieId": 279,
+    "title": "Amadeus",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1985,
+    "movieId": 625,
+    "title": "The Killing Fields",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1985,
+    "movieId": 15927,
+    "title": "A Passage to India",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1985,
+    "movieId": 13681,
+    "title": "Places in the Heart",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1985,
+    "movieId": 26522,
+    "title": "A Soldier's Story",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1986,
+    "movieId": 606,
+    "title": "Out of Africa",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1986,
+    "movieId": 873,
+    "title": "The Color Purple",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1986,
+    "movieId": 11703,
+    "title": "Kiss of the Spider Woman",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1986,
+    "movieId": 2075,
+    "title": "Prizzi's Honor",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1986,
+    "movieId": 9281,
+    "title": "Witness",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1987,
+    "movieId": 792,
+    "title": "Platoon",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1987,
+    "movieId": 1890,
+    "title": "Children of a Lesser God",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1987,
+    "movieId": 5143,
+    "title": "Hannah and Her Sisters",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1987,
+    "movieId": 11416,
+    "title": "The Mission",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1987,
+    "movieId": 11257,
+    "title": "A Room with a View",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1988,
+    "movieId": 746,
+    "title": "The Last Emperor",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1988,
+    "movieId": 12626,
+    "title": "Broadcast News",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1988,
+    "movieId": 10998,
+    "title": "Fatal Attraction",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1988,
+    "movieId": 32054,
+    "title": "Hope and Glory",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1988,
+    "movieId": 2039,
+    "title": "Moonstruck",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1989,
+    "movieId": 380,
+    "title": "Rain Man",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1989,
+    "movieId": 31052,
+    "title": "The Accidental Tourist",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1989,
+    "movieId": 859,
+    "title": "Dangerous Liaisons",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1989,
+    "movieId": 1632,
+    "title": "Mississippi Burning",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1989,
+    "movieId": 3525,
+    "title": "Working Girl",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1990,
+    "movieId": 403,
+    "title": "Driving Miss Daisy",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1990,
+    "movieId": 2604,
+    "title": "Born on the Fourth of July",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1990,
+    "movieId": 207,
+    "title": "Dead Poets Society",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1990,
+    "movieId": 2323,
+    "title": "Field of Dreams",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1990,
+    "movieId": 10161,
+    "title": "My Left Foot: The Story of Christy Brown",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1991,
+    "movieId": 581,
+    "title": "Dances with Wolves",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1991,
+    "movieId": 11005,
+    "title": "Awakenings",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1991,
+    "movieId": 251,
+    "title": "Ghost",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1991,
+    "movieId": 242,
+    "title": "The Godfather Part III",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1991,
+    "movieId": 769,
+    "title": "GoodFellas",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1992,
+    "movieId": 274,
+    "title": "The Silence of the Lambs",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1992,
+    "movieId": 10020,
+    "title": "Beauty and the Beast",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1992,
+    "movieId": 10337,
+    "title": "Bugsy",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1992,
+    "movieId": 820,
+    "title": "JFK",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1992,
+    "movieId": 10333,
+    "title": "The Prince of Tides",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1993,
+    "movieId": 33,
+    "title": "Unforgiven",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1993,
+    "movieId": 11386,
+    "title": "The Crying Game",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1993,
+    "movieId": 881,
+    "title": "A Few Good Men",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1993,
+    "movieId": 8293,
+    "title": "Howards End",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1993,
+    "movieId": 9475,
+    "title": "Scent of a Woman",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1994,
+    "movieId": 424,
+    "title": "Schindler's List",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1994,
+    "movieId": 5503,
+    "title": "The Fugitive",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1994,
+    "movieId": 7984,
+    "title": "In the Name of the Father",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1994,
+    "movieId": 713,
+    "title": "The Piano",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1994,
+    "movieId": 1245,
+    "title": "The Remains of the Day",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1995,
+    "movieId": 13,
+    "title": "Forrest Gump",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1995,
+    "movieId": 712,
+    "title": "Four Weddings and a Funeral",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1995,
+    "movieId": 680,
+    "title": "Pulp Fiction",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1995,
+    "movieId": 11450,
+    "title": "Quiz Show",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1995,
+    "movieId": 278,
+    "title": "The Shawshank Redemption",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1996,
+    "movieId": 197,
+    "title": "Braveheart",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1996,
+    "movieId": 568,
+    "title": "Apollo 13",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1996,
+    "movieId": 9598,
+    "title": "Babe",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1996,
+    "movieId": 11010,
+    "title": "The Postman",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1996,
+    "movieId": 4584,
+    "title": "Sense and Sensibility",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1997,
+    "movieId": 409,
+    "title": "The English Patient",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1997,
+    "movieId": 275,
+    "title": "Fargo",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1997,
+    "movieId": 9390,
+    "title": "Jerry Maguire",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1997,
+    "movieId": 11159,
+    "title": "Secrets & Lies",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1997,
+    "movieId": 7863,
+    "title": "Shine",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1998,
+    "movieId": 597,
+    "title": "Titanic",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1998,
+    "movieId": 2898,
+    "title": "As Good as It Gets",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1998,
+    "movieId": 9427,
+    "title": "The Full Monty",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1998,
+    "movieId": 489,
+    "title": "Good Will Hunting",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1998,
+    "movieId": 2118,
+    "title": "L.A. Confidential",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 1999,
+    "movieId": 1934,
+    "title": "Shakespeare in Love",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 1999,
+    "movieId": 4518,
+    "title": "Elizabeth",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 1999,
+    "movieId": 637,
+    "title": "Life Is Beautiful",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 1999,
+    "movieId": 857,
+    "title": "Saving Private Ryan",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 1999,
+    "movieId": 8741,
+    "title": "The Thin Red Line",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2000,
+    "movieId": 14,
+    "title": "American Beauty",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2000,
+    "movieId": 1715,
+    "title": "The Cider House Rules",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2000,
+    "movieId": 497,
+    "title": "The Green Mile",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2000,
+    "movieId": 9008,
+    "title": "The Insider",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2000,
+    "movieId": 745,
+    "title": "The Sixth Sense",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2001,
+    "movieId": 98,
+    "title": "Gladiator",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2001,
+    "movieId": 392,
+    "title": "Chocolat",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2001,
+    "movieId": 146,
+    "title": "Crouching Tiger, Hidden Dragon",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2001,
+    "movieId": 462,
+    "title": "Erin Brockovich",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2001,
+    "movieId": 1900,
+    "title": "Traffic",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2002,
+    "movieId": 453,
+    "title": "A Beautiful Mind",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2002,
+    "movieId": 5279,
+    "title": "Gosford Park",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2002,
+    "movieId": 1999,
+    "title": "In the Bedroom",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2002,
+    "movieId": 120,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2002,
+    "movieId": 824,
+    "title": "Moulin Rouge!",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2003,
+    "movieId": 1574,
+    "title": "Chicago",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2003,
+    "movieId": 3131,
+    "title": "Gangs of New York",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2003,
+    "movieId": 590,
+    "title": "The Hours",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2003,
+    "movieId": 121,
+    "title": "The Lord of the Rings: The Two Towers",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2003,
+    "movieId": 423,
+    "title": "The Pianist",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2004,
+    "movieId": 122,
+    "title": "The Lord of the Rings: The Return of the King",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2004,
+    "movieId": 153,
+    "title": "Lost in Translation",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2004,
+    "movieId": 8619,
+    "title": "Master and Commander: The Far Side of the World",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2004,
+    "movieId": 322,
+    "title": "Mystic River",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2004,
+    "movieId": 4464,
+    "title": "Seabiscuit",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2005,
+    "movieId": 70,
+    "title": "Million Dollar Baby",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2005,
+    "movieId": 2567,
+    "title": "The Aviator",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2005,
+    "movieId": 866,
+    "title": "Finding Neverland",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2005,
+    "movieId": 1677,
+    "title": "Ray",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2005,
+    "movieId": 9675,
+    "title": "Sideways",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2006,
+    "movieId": 1640,
+    "title": "Crash",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2006,
+    "movieId": 142,
+    "title": "Brokeback Mountain",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2006,
+    "movieId": 398,
+    "title": "Capote",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2006,
+    "movieId": 3291,
+    "title": "Good Night, and Good Luck.",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2006,
+    "movieId": 612,
+    "title": "Munich",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2007,
+    "movieId": 1422,
+    "title": "The Departed",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2007,
+    "movieId": 1164,
+    "title": "Babel",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2007,
+    "movieId": 1251,
+    "title": "Letters from Iwo Jima",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2007,
+    "movieId": 773,
+    "title": "Little Miss Sunshine",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2007,
+    "movieId": 1165,
+    "title": "The Queen",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2008,
+    "movieId": 6977,
+    "title": "No Country for Old Men",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2008,
+    "movieId": 4347,
+    "title": "Atonement",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2008,
+    "movieId": 7326,
+    "title": "Juno",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2008,
+    "movieId": 4566,
+    "title": "Michael Clayton",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2008,
+    "movieId": 7345,
+    "title": "There Will Be Blood",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2009,
+    "movieId": 12405,
+    "title": "Slumdog Millionaire",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2009,
+    "movieId": 4922,
+    "title": "The Curious Case of Benjamin Button",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2009,
+    "movieId": 11499,
+    "title": "Frost/Nixon",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2009,
+    "movieId": 10139,
+    "title": "Milk",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2009,
+    "movieId": 8055,
+    "title": "The Reader",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 12162,
+    "title": "The Hurt Locker",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2010,
+    "movieId": 19995,
+    "title": "Avatar",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 22881,
+    "title": "The Blind Side",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 17654,
+    "title": "District 9",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 24684,
+    "title": "An Education",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 16869,
+    "title": "Inglourious Basterds",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 25793,
+    "title": "Precious",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 12573,
+    "title": "A Serious Man",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 14160,
+    "title": "Up",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2010,
+    "movieId": 22947,
+    "title": "Up in the Air",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 45269,
+    "title": "The King's Speech",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2011,
+    "movieId": 44115,
+    "title": "127 Hours",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 44214,
+    "title": "Black Swan",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 45317,
+    "title": "The Fighter",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 27205,
+    "title": "Inception",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 39781,
+    "title": "The Kids Are All Right",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 37799,
+    "title": "The Social Network",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 10193,
+    "title": "Toy Story 3",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 44264,
+    "title": "True Grit",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2011,
+    "movieId": 39013,
+    "title": "Winter's Bone",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 2012,
+    "movieId": 74643,
+    "title": "The Artist",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2012,
+    "movieId": 65057,
+    "title": "The Descendants",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2012,
+    "movieId": 64685,
+    "title": "Extremely Loud & Incredibly Close",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2012,
+    "movieId": 50014,
+    "title": "The Help",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2012,
+    "movieId": 44826,
+    "title": "Hugo",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2012,
+    "movieId": 59436,
+    "title": "Midnight in Paris",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2012,
+    "movieId": 60308,
+    "title": "Moneyball",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2012,
+    "movieId": 8967,
+    "title": "The Tree of Life",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2012,
+    "movieId": 57212,
+    "title": "War Horse",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2013,
+    "movieId": 68734,
+    "title": "Argo",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2013,
+    "movieId": 86837,
+    "title": "Amour",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2013,
+    "movieId": 84175,
+    "title": "Beasts of the Southern Wild",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2013,
+    "movieId": 68718,
+    "title": "Django Unchained",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2013,
+    "movieId": 82695,
+    "title": "Les Mis\u00e9rables",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2013,
+    "movieId": 87827,
+    "title": "Life of Pi",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2013,
+    "movieId": 72976,
+    "title": "Lincoln",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2013,
+    "movieId": 82693,
+    "title": "Silver Linings Playbook",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2013,
+    "movieId": 97630,
+    "title": "Zero Dark Thirty",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2014,
+    "movieId": 76203,
+    "title": "12 Years a Slave",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2014,
+    "movieId": 168672,
+    "title": "American Hustle",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2014,
+    "movieId": 109424,
+    "title": "Captain Phillips",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2014,
+    "movieId": 152532,
+    "title": "Dallas Buyers Club",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2014,
+    "movieId": 49047,
+    "title": "Gravity",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2014,
+    "movieId": 152601,
+    "title": "Her",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2014,
+    "movieId": 129670,
+    "title": "Nebraska",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2014,
+    "movieId": 205220,
+    "title": "Philomena",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2014,
+    "movieId": 106646,
+    "title": "The Wolf of Wall Street",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2015,
+    "movieId": 194662,
+    "title": "Birdman or (The Unexpected Virtue of Ignorance)",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2015,
+    "movieId": 190859,
+    "title": "American Sniper",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2015,
+    "movieId": 85350,
+    "title": "Boyhood",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2015,
+    "movieId": 120467,
+    "title": "The Grand Budapest Hotel",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2015,
+    "movieId": 205596,
+    "title": "The Imitation Game",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2015,
+    "movieId": 273895,
+    "title": "Selma",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2015,
+    "movieId": 266856,
+    "title": "The Theory of Everything",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2015,
+    "movieId": 244786,
+    "title": "Whiplash",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2016,
+    "movieId": 314365,
+    "title": "Spotlight",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2016,
+    "movieId": 296098,
+    "title": "Bridge of Spies",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2016,
+    "movieId": 167073,
+    "title": "Brooklyn",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2016,
+    "movieId": 318846,
+    "title": "The Big Short",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2016,
+    "movieId": 76341,
+    "title": "Mad Max: Fury Road",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2016,
+    "movieId": 286217,
+    "title": "The Martian",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2016,
+    "movieId": 281957,
+    "title": "The Revenant",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2016,
+    "movieId": 264644,
+    "title": "Room",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2017,
+    "movieId": 376867,
+    "title": "Moonlight",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2017,
+    "movieId": 329865,
+    "title": "Arrival",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2017,
+    "movieId": 393457,
+    "title": "Fences",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2017,
+    "movieId": 324786,
+    "title": "Hacksaw Ridge",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2017,
+    "movieId": 338766,
+    "title": "Hell or High Water",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2017,
+    "movieId": 381284,
+    "title": "Hidden Figures",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2017,
+    "movieId": 313369,
+    "title": "La La Land",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2017,
+    "movieId": 334543,
+    "title": "Lion",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2017,
+    "movieId": 334541,
+    "title": "Manchester by the Sea",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2018,
+    "movieId": 399055,
+    "title": "The Shape of Water",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2018,
+    "movieId": 398818,
+    "title": "Call Me by Your Name",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2018,
+    "movieId": 399404,
+    "title": "Darkest Hour",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2018,
+    "movieId": 374720,
+    "title": "Dunkirk",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2018,
+    "movieId": 419430,
+    "title": "Get Out",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2018,
+    "movieId": 391713,
+    "title": "Lady Bird",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2018,
+    "movieId": 400617,
+    "title": "Phantom Thread",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2018,
+    "movieId": 446354,
+    "title": "The Post",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2018,
+    "movieId": 359940,
+    "title": "Three Billboards Outside Ebbing, Missouri",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2019,
+    "movieId": 490132,
+    "title": "Green Book",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2019,
+    "movieId": 487558,
+    "title": "BlacKkKlansman",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2019,
+    "movieId": 424694,
+    "title": "Bohemian Rhapsody",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2019,
+    "movieId": 375262,
+    "title": "The Favourite",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2019,
+    "movieId": 284054,
+    "title": "Black Panther",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2019,
+    "movieId": 426426,
+    "title": "Roma",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2019,
+    "movieId": 332562,
+    "title": "A Star Is Born",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2019,
+    "movieId": 429197,
+    "title": "Vice",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2020,
+    "movieId": 496243,
+    "title": "Parasite",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2020,
+    "movieId": 530915,
+    "title": "1917",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2020,
+    "movieId": 359724,
+    "title": "Ford v Ferrari",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2020,
+    "movieId": 398978,
+    "title": "The Irishman",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2020,
+    "movieId": 515001,
+    "title": "Jojo Rabbit",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2020,
+    "movieId": 475557,
+    "title": "Joker",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2020,
+    "movieId": 331482,
+    "title": "Little Women",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2020,
+    "movieId": 492188,
+    "title": "Marriage Story",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2020,
+    "movieId": 466272,
+    "title": "Once Upon a Time... in Hollywood",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2021,
+    "movieId": 581734,
+    "title": "Nomadland",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2021,
+    "movieId": 600354,
+    "title": "The Father",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2021,
+    "movieId": 583406,
+    "title": "Judas and the Black Messiah",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2021,
+    "movieId": 614560,
+    "title": "Mank",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2021,
+    "movieId": 615643,
+    "title": "Minari",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2021,
+    "movieId": 582014,
+    "title": "Promising Young Woman",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2021,
+    "movieId": 502033,
+    "title": "Sound of Metal",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2021,
+    "movieId": 556984,
+    "title": "The Trial of the Chicago 7",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 776503,
+    "title": "CODA",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2022,
+    "movieId": 777270,
+    "title": "Belfast",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 646380,
+    "title": "Don't Look Up",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 758866,
+    "title": "Drive My Car",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 438631,
+    "title": "Dune",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 614917,
+    "title": "King Richard",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 718032,
+    "title": "Licorice Pizza",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 597208,
+    "title": "Nightmare Alley",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 600583,
+    "title": "The Power of the Dog",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2022,
+    "movieId": 511809,
+    "title": "West Side Story",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 545611,
+    "title": "Everything Everywhere All at Once",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2023,
+    "movieId": 49046,
+    "title": "All Quiet on the Western Front",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 76600,
+    "title": "Avatar: The Way of Water",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 674324,
+    "title": "The Banshees of Inisherin",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 614934,
+    "title": "Elvis",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 804095,
+    "title": "The Fabelmans",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 817758,
+    "title": "T\u00c1R",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 361743,
+    "title": "Top Gun: Maverick",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 497828,
+    "title": "Triangle of Sadness",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2023,
+    "movieId": 777245,
+    "title": "Women Talking",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 872585,
+    "title": "Oppenheimer",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2024,
+    "movieId": 1056360,
+    "title": "American Fiction",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 915935,
+    "title": "Anatomy of a Fall",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 346698,
+    "title": "Barbie",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 840430,
+    "title": "The Holdovers",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 466420,
+    "title": "Killers of the Flower Moon",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 523607,
+    "title": "Maestro",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 666277,
+    "title": "Past Lives",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 792307,
+    "title": "Poor Things",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2024,
+    "movieId": 467244,
+    "title": "The Zone of Interest",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 1064213,
+    "title": "Anora",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2025,
+    "movieId": 549509,
+    "title": "The Brutalist",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 661539,
+    "title": "A Complete Unknown",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 974576,
+    "title": "Conclave",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 693134,
+    "title": "Dune: Part Two",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 974950,
+    "title": "Emilia P\u00e9rez",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 1000837,
+    "title": "I'm Still Here",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 1028196,
+    "title": "Nickel Boys",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 933260,
+    "title": "The Substance",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2025,
+    "movieId": 402431,
+    "title": "Wicked",
+    "sortOrder": 9,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 1054867,
+    "title": "One Battle After Another",
+    "sortOrder": 0,
+    "won": true
+  },
+  {
+    "year": 2026,
+    "movieId": 701387,
+    "title": "Bugonia",
+    "sortOrder": 1,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 911430,
+    "title": "F1",
+    "sortOrder": 2,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 1062722,
+    "title": "Frankenstein",
+    "sortOrder": 3,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 858024,
+    "title": "Hamnet",
+    "sortOrder": 4,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 1317288,
+    "title": "Marty Supreme",
+    "sortOrder": 5,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 1220564,
+    "title": "The Secret Agent",
+    "sortOrder": 6,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 1124566,
+    "title": "Sentimental Value",
+    "sortOrder": 7,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 1233413,
+    "title": "Sinners",
+    "sortOrder": 8,
+    "won": false
+  },
+  {
+    "year": 2026,
+    "movieId": 1241983,
+    "title": "Train Dreams",
+    "sortOrder": 9,
+    "won": false
+  }
+]

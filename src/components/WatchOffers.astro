@@ -1,0 +1,67 @@
+---
+import type { WatchOffer, WatchOffers } from '../lib/tmdb';
+
+interface Props {
+  offers: WatchOffers | null;
+}
+
+const { offers } = Astro.props;
+
+type Row =
+  | { label: string; text: string }
+  | { label: string; items: WatchOffer[] };
+
+const rows: Row[] = [];
+if (offers) {
+  if (offers.theaters) rows.push({ label: 'Theaters', text: offers.theaters });
+  rows.push({ label: 'Rent', items: offers.rent });
+  rows.push({ label: 'Stream', items: offers.stream });
+  if (offers.buy.length > 0) rows.push({ label: 'Buy', items: offers.buy });
+}
+
+const hasAnything = rows.some((row) => ('text' in row ? true : row.items.length > 0));
+---
+
+<section class="watch-block" aria-label="Where to watch">
+  <h2>Where to watch</h2>
+  {
+    offers && hasAnything ? (
+      rows.map((row) => (
+        <div class="watch-group">
+          <h3>{row.label}</h3>
+          {'text' in row ? (
+            <p class="watch-note">{row.text}</p>
+          ) : row.items.length > 0 ? (
+            <ul class="watch-providers">
+              {row.items.map((provider) => (
+                <li>
+                  {provider.logoUrl ? <img src={provider.logoUrl} alt="" width="28" height="28" /> : null}
+                  <span>{provider.name}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="watch-note">Not available</p>
+          )}
+        </div>
+      ))
+    ) : offers ? (
+      <p class="watch-empty">Nothing listed for theaters, streaming, or rent in the US right now.</p>
+    ) : (
+      <p class="watch-empty">Watch options aren’t available right now.</p>
+    )
+  }
+  {
+    offers ? (
+      <p class="watch-credit">
+        US availability data by <a href="https://www.justwatch.com/" target="_blank" rel="noreferrer">JustWatch</a>
+        {offers.link ? (
+          <>
+            {' '}
+            · <a href={offers.link} target="_blank" rel="noreferrer">See options on TMDB</a>
+          </>
+        ) : null}
+      </p>
+    ) : null
+  }
+</section>

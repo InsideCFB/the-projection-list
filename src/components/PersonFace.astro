@@ -1,0 +1,17 @@
+---
+import { posterUrl } from '../lib/tmdb';
+
+interface Props {
+  profilePath: string | null;
+}
+
+const src = posterUrl(Astro.props.profilePath, 'w342');
+---
+
+{
+  src ? (
+    <img src={src} alt="" loading="lazy" width="342" height="513" />
+  ) : (
+    <span class="person-hit-fallback" aria-hidden="true" />
+  )
+}

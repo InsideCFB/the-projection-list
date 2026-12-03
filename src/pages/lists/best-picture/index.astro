@@ -1,11 +1,11 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { getBestPictureYears } from '../../../lib/lists';
+import { getBestPictureYearSummaries } from '../../../lib/lists';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
 
-const years = await getBestPictureYears();
+const years = await getBestPictureYearSummaries(user.id);
 ---
 
 <Layout title="Best Picture Nominees">
@@ -18,8 +18,9 @@ const years = await getBestPictureYears();
   <ul class="year-list">
     {years.map((year) => (
       <li>
-        <a href={`/lists/best-picture/${year}`} class="year-card">
-          <span>{year}</span>
+        <a href={`/lists/best-picture/${year.year}`} class="year-card">
+          <span class="year-card-year">{year.year}</span>
+          <span class="year-card-count">{year.seen} / {year.total} seen</span>
         </a>
       </li>
     ))}

@@ -1,0 +1,77 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import FilmographyList from '../../../components/FilmographyList.astro';
+import PersonSaveButtons from '../../../components/PersonSaveButtons.astro';
+import { getPinnedActors, getPinnedDirectors } from '../../../lib/lists';
+import { getMovieStatusesForUser } from '../../../lib/movie-status';
+import { getPerson, getPersonActingMovies, getPersonDirectedMovies } from '../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const personId = Number(Astro.params.personId);
+if (!Number.isFinite(personId)) return Astro.redirect('/lists/actors');
+
+const [pinnedDirectors, pinnedActors] = await Promise.all([
+  getPinnedDirectors(user.id),
+  getPinnedActors(user.id),
+]);
+
+let personName = pinnedActors.find((row) => row.personId === personId)?.personName ?? 'Actor';
+let movies: Awaited<ReturnType<typeof getPersonActingMovies>> = [];
+let hasDirectedFilms = false;
+
+try {
+  const [person, acting, directed] = await Promise.all([
+    getPerson(personId),
+    getPersonActingMovies(personId),
+    getPersonDirectedMovies(personId),
+  ]);
+  personName = person.name;
+  movies = acting;
+  hasDirectedFilms = directed.length > 0;
+} catch {
+  return Astro.redirect('/lists/actors');
+}
+
+const statuses = await getMovieStatusesForUser(
+  user.id,
+  movies.map((movie) => movie.id),
+);
+const seenCount = movies.filter((movie) => statuses.get(movie.id) === 'seen').length;
+const showUnseenOnly = Astro.url.searchParams.get('filter') === 'unseen';
+---
+
+<Layout title={personName}>
+  <section class="hero">
+    <h1>{personName}</h1>
+    <p>
+      {seenCount} of {movies.length} films marked seen.
+      <a href="/lists/actors">← Actors</a>
+    </p>
+    <div class="movie-actions-row">
+      <a
+        class:list={['button button-secondary button-small', !showUnseenOnly && 'is-active']}
+        href={`/lists/actors/${personId}`}
+      >
+        All
+      </a>
+      <a
+        class:list={['button button-secondary button-small', showUnseenOnly && 'is-active']}
+        href={`/lists/actors/${personId}?filter=unseen`}
+      >
+        Unseen only
+      </a>
+    </div>
+    <PersonSaveButtons
+      personId={personId}
+      personName={personName}
+      showDirector={hasDirectedFilms}
+      showActor={true}
+      directorPinned={pinnedDirectors.some((row) => row.personId === personId)}
+      actorPinned={pinnedActors.some((row) => row.personId === personId)}
+    />
+  </section>
+
+  <FilmographyList movies={movies} statuses={statuses} showUnseenOnly={showUnseenOnly} />
+</Layout>

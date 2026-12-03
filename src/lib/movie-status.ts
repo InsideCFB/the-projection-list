@@ -33,6 +33,34 @@ export async function getMovieStatusesForUser(
   return new Map(rows.map((row) => [row.movieId, row.status]));
 }
 
+export async function getSeenUserIdsByMovie(
+  userIds: string[],
+  movieIds: number[],
+): Promise<Map<number, Set<string>>> {
+  await ensureDatabase();
+  const seenByMovie = new Map<number, Set<string>>();
+  if (userIds.length === 0 || movieIds.length === 0) return seenByMovie;
+
+  const rows = await db
+    .select({ userId: userMovieStates.userId, movieId: userMovieStates.movieId })
+    .from(userMovieStates)
+    .where(
+      and(
+        inArray(userMovieStates.userId, userIds),
+        inArray(userMovieStates.movieId, movieIds),
+        eq(userMovieStates.status, 'seen'),
+      ),
+    );
+
+  for (const row of rows) {
+    const seenBy = seenByMovie.get(row.movieId) ?? new Set<string>();
+    seenBy.add(row.userId);
+    seenByMovie.set(row.movieId, seenBy);
+  }
+
+  return seenByMovie;
+}
+
 export async function setMovieStatus(
   userId: string,
   movieId: number,

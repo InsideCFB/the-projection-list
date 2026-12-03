@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ListMovieSearch from '../../components/ListMovieSearch.astro';
+import { getWatchlistMovieIds } from '../../lib/lists';
+import { getMovieStatusesForUser } from '../../lib/movie-status';
+import { getMovie, posterUrl, searchMovies, yearFromDate } from '../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+const movieIds = await getWatchlistMovieIds(user.id);
+
+const [movies, search] = await Promise.all([
+  Promise.all(
+    movieIds.map(async (id) => {
+      try {
+        return await getMovie(id);
+      } catch {
+        return null;
+      }
+    }),
+  ),
+  query
+    ? searchMovies(query).catch(() => null)
+    : Promise.resolve(null),
+]);
+
+const visible = movies.filter((movie) => movie !== null);
+const results = search?.results.slice(0, 8) ?? [];
+const resultIds = results.map((movie) => movie.id);
+const resultStatuses = await getMovieStatusesForUser(user.id, resultIds);
+const resultSeenIds = resultIds.filter((id) => resultStatuses.get(id) === 'seen');
+---
+
+<Layout title="Watchlist">
+  <section class="hero">
+    <h1>Watchlist</h1>
+    <p>
+      {visible.length} to watch. Anything you mark “Want to watch”, or save to a list, shows up here
+      until you mark it seen.
+    </p>
+    <p><a href="/lists">← All lists</a></p>
+  </section>
+
+  <ListMovieSearch
+    query={query}
+    movies={results}
+    includedIds={movieIds}
+    seenIds={resultSeenIds}
+    action="/api/watchlist"
+    addedLabel="On watchlist"
+  />
+
+  {
+    visible.length === 0 ? (
+      <div class="empty-state">
+        <p>Nothing to watch yet.</p>
+      </div>
+    ) : (
+      <ul class="filmography-list">
+        {visible.map((movie) => {
+          const poster = posterUrl(movie.poster_path, 'w342');
+          const year = yearFromDate(movie.release_date);
+          return (
+            <li class="filmography-item" data-movie-status-root data-movie-id={movie.id}>
+              <a href={`/movie/${movie.id}`} class="filmography-link">
+                <div class="filmography-poster">
+                  {poster ? (
+                    <img src={poster} alt="" loading="lazy" width="342" height="513" />
+                  ) : (
+                    <div class="poster-placeholder">No poster</div>
+                  )}
+                </div>
+                <div class="filmography-copy">
+                  <h3>{movie.title}</h3>
+                  <p>{year ?? 'TBA'}</p>
+                </div>
+              </a>
+              <div class="filmography-status">
+                <button type="button" class="button button-secondary button-small" data-mark-seen>
+                  Mark seen
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</Layout>
+
+<script>
+  document.querySelectorAll('[data-mark-seen]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const root = button.closest('[data-movie-status-root]');
+      const movieId = Number(root?.getAttribute('data-movie-id'));
+      if (!Number.isFinite(movieId)) return;
+      const response = await fetch(`/api/movies/${movieId}/status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'seen' }),
+      });
+      if (!response.ok) {
+        window.location.href = '/login';
+        return;
+      }
+      window.location.reload();
+    });
+  });
+</script>

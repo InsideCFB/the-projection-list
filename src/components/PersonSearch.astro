@@ -1,0 +1,61 @@
+---
+import PersonFace from './PersonFace.astro';
+import type { PersonSearchResult } from '../lib/tmdb';
+
+interface Props {
+  query: string;
+  pagePath: string;
+  pinAction: string;
+  pinnedIds: number[];
+  results: PersonSearchResult[];
+  title: string;
+  placeholder: string;
+}
+
+const { query, pagePath, pinAction, pinnedIds, results, title, placeholder } = Astro.props;
+const pinned = new Set(pinnedIds);
+---
+
+<section class="list-section">
+  <h2 class="section-title">{title}</h2>
+  <form class="inline-form person-search-form" method="get" action={pagePath}>
+    <input class="search-input" type="search" name="q" value={query} placeholder={placeholder} required />
+    <button class="button" type="submit">Search</button>
+  </form>
+
+  {
+    query && results.length === 0 ? (
+      <p class="empty-state">No matches for “{query}”.</p>
+    ) : null
+  }
+
+  {
+    results.length > 0 && (
+      <div class="folder-grid person-results">
+        {results.map((person) => {
+          const detail = [person.knownForDepartment, person.knownFor.join(', ')].filter(Boolean).join(' · ');
+          return pinned.has(person.id) ? (
+            <a class="folder-card person-hit" href={`${pagePath}/${person.id}`}>
+              <PersonFace profilePath={person.profile_path} />
+              <span class="folder-label">{person.name}</span>
+              <span class="folder-meta">Pinned · view films</span>
+            </a>
+          ) : (
+            <div class="folder-card folder-card--static person-hit">
+              <PersonFace profilePath={person.profile_path} />
+              <span class="folder-label">{person.name}</span>
+              {detail ? <span class="folder-meta">{detail}</span> : null}
+              <form method="post" action={pinAction}>
+                <input type="hidden" name="personId" value={person.id} />
+                <input type="hidden" name="personName" value={person.name} />
+                <button class="button button-secondary button-small" type="submit">
+                  Pin
+                </button>
+              </form>
+            </div>
+          );
+        })}
+      </div>
+    )
+  }
+</section>

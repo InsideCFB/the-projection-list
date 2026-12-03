@@ -9,9 +9,11 @@ const error = Astro.url.searchParams.get('error');
 const errorMessage =
   error === 'exists'
     ? 'An account with that email already exists.'
-    : error === 'invalid'
-      ? 'Use a valid email and a password with at least 8 characters.'
-      : null;
+    : error === 'username'
+      ? 'That username is taken, or it needs 3–20 letters, numbers, or underscores.'
+      : error === 'invalid'
+        ? 'Use a valid email, a username, and a password with at least 8 characters.'
+        : null;
 ---
 
 <Layout title="Create account">
@@ -20,8 +22,22 @@ const errorMessage =
     {errorMessage ? <p class="auth-error">{errorMessage}</p> : null}
     <form method="post" action="/api/auth/register" class="auth-form">
       <label>
+        Username
+        <input
+          class="search-input"
+          type="text"
+          name="username"
+          required
+          minlength="3"
+          maxlength="20"
+          pattern="[A-Za-z0-9_]+"
+          autocomplete="username"
+          spellcheck="false"
+        />
+      </label>
+      <label>
         Display name
-        <input class="search-input" type="text" name="displayName" autocomplete="name" />
+        <input class="search-input" type="text" name="displayName" autocomplete="nickname" />
       </label>
       <label>
         Email

@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getFollowing, searchUsers } from '../lib/follows';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+const [results, following] = await Promise.all([
+  query ? searchUsers(user.id, query) : Promise.resolve([]),
+  getFollowing(user.id),
+]);
+const followingIds = new Set(following.map((person) => person.id));
+---
+
+<Layout title="People">
+  <section class="hero">
+    <h1>People</h1>
+    <p>
+      Search by name or username. Follow someone, then invite them from a list when you want to share it.
+    </p>
+    <p><a href={`/u/${user.username}`}>← Your profile</a></p>
+  </section>
+
+  <section class="list-section">
+    <h2 class="section-title">Find someone</h2>
+    <form class="inline-form" method="get">
+      <input class="search-input" type="search" name="q" value={query} placeholder="Name or username" aria-label="Search people" />
+      <button class="button" type="submit">Search</button>
+    </form>
+
+    {
+      query && results.length === 0 ? (
+        <p class="empty-state">No one named “{query}”.</p>
+      ) : results.length > 0 ? (
+        <ul class="member-list">
+          {results.map((person) => {
+            const followed = followingIds.has(person.id);
+            return (
+              <li class="member-row">
+                <a href={`/u/${person.username}`}>
+                  <span class="folder-label">{person.displayName}</span>
+                  <span class="folder-meta">@{person.username}</span>
+                </a>
+                <form method="post" action="/api/follows">
+                  <input type="hidden" name="userId" value={person.id} />
+                  <input type="hidden" name="action" value={followed ? 'unfollow' : 'follow'} />
+                  <button class:list={['button', 'button-small', followed && 'button-secondary']} type="submit">
+                    {followed ? 'Unfollow' : 'Follow'}
+                  </button>
+                </form>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null
+    }
+  </section>
+
+  <section class="list-section">
+    <h2 class="section-title">Following</h2>
+    {
+      following.length === 0 ? (
+        <div class="empty-state">
+          <p>You are not following anyone yet.</p>
+        </div>
+      ) : (
+        <ul class="member-list">
+          {following.map((person) => (
+            <li class="member-row">
+              <a href={`/u/${person.username}`}>
+                <span class="folder-label">{person.displayName}</span>
+                <span class="folder-meta">@{person.username}</span>
+              </a>
+              <form method="post" action="/api/follows">
+                <input type="hidden" name="userId" value={person.id} />
+                <input type="hidden" name="action" value="unfollow" />
+                <button class="button button-secondary button-small" type="submit">Unfollow</button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</Layout>

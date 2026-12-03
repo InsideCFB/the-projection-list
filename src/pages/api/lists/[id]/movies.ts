@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { addMovieToList, getUserList, removeMovieFromList } from '../../../../lib/lists';
+import { addMovieToList, canEditList, getAccessibleList, removeMovieFromList } from '../../../../lib/lists';
 
 export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   if (!locals.user) return redirect('/login');
@@ -7,8 +7,8 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   const listId = params.id;
   if (!listId) return new Response('Bad request', { status: 400 });
 
-  const list = await getUserList(locals.user.id, listId);
-  if (!list) return new Response('Not found', { status: 404 });
+  const access = await getAccessibleList(locals.user.id, listId);
+  if (!access || !canEditList(access.role)) return new Response('Not found', { status: 404 });
 
   const form = await request.formData();
   const movieId = Number(form.get('movieId'));
@@ -27,8 +27,8 @@ export const DELETE: APIRoute = async ({ params, locals, request }) => {
   const listId = params.id;
   if (!listId) return new Response('Bad request', { status: 400 });
 
-  const list = await getUserList(locals.user.id, listId);
-  if (!list) return new Response('Not found', { status: 404 });
+  const access = await getAccessibleList(locals.user.id, listId);
+  if (!access || !canEditList(access.role)) return new Response('Not found', { status: 404 });
 
   const url = new URL(request.url);
   const movieId = Number(url.searchParams.get('movieId'));

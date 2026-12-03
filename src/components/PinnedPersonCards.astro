@@ -1,0 +1,28 @@
+---
+import PersonFace from './PersonFace.astro';
+
+interface Props {
+  people: { personId: number; personName: string; profilePath: string | null }[];
+  counts: Map<number, { seen: number; total: number } | null>;
+  hrefBase: string;
+}
+
+const { people, counts, hrefBase } = Astro.props;
+---
+
+<div class="folder-grid">
+  {
+    people.map((person) => {
+      const count = counts.get(person.personId);
+      return (
+        <a class="folder-card person-hit" href={`${hrefBase}/${person.personId}`}>
+          <PersonFace profilePath={person.profilePath} />
+          <span class="folder-label">{person.personName}</span>
+          <span class="folder-meta">
+            {count ? `${count.seen} / ${count.total} seen` : 'Seen count unavailable'}
+          </span>
+        </a>
+      );
+    })
+  }
+</div>

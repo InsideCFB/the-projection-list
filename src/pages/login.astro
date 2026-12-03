@@ -6,16 +6,24 @@ if (Astro.locals.user) {
 }
 
 const error = Astro.url.searchParams.get('error');
+const verified = Astro.url.searchParams.get('verified') === '1';
+const errorMessage =
+  error === 'verify'
+    ? 'That confirmation link is invalid or expired.'
+    : error
+      ? 'Invalid username or password.'
+      : null;
 ---
 
 <Layout title="Sign in">
   <section class="auth-panel">
     <h1>Sign in</h1>
-    {error ? <p class="auth-error">Invalid email or password.</p> : null}
+    {verified ? <p>Email confirmed. You can sign in.</p> : null}
+    {errorMessage ? <p class="auth-error">{errorMessage}</p> : null}
     <form method="post" action="/api/auth/login" class="auth-form">
       <label>
-        Email
-        <input class="search-input" type="email" name="email" required autocomplete="email" />
+        Username or email
+        <input class="search-input" type="text" name="login" required autocomplete="username" />
       </label>
       <label>
         Password

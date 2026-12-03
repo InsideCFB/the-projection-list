@@ -1,4 +1,4 @@
-# The Projection List
+# Film Stax
 
 A movie discovery website powered by [The Movie Database (TMDB)](https://www.themoviedb.org/) API.
 
@@ -38,7 +38,7 @@ Built with [Astro](https://astro.build/) — server-rendered pages so your TMDB 
 - **Lists** (`/lists`)
   - Custom lists you create
   - **Directors** folder — pin Nolan, Fincher, etc.; filmography with seen/unseen
-  - **Best Picture Nominees** by year (2021–2024 seeded)
+  - **Best Picture Nominees** by ceremony year (1929–2026; no ceremony in 1933)
 - TMDB attribution in the footer
 
 Local data is stored in `data/projection-list.db` (SQLite). Reset with `npm run db:reset`.

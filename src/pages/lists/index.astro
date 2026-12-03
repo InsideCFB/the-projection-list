@@ -1,17 +1,28 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getBestPictureYears, getPinnedDirectors, getUserLists } from '../../lib/lists';
+import {
+  getBestPictureYears,
+  getCustomListSummaries,
+  getPendingInvites,
+  getPinnedActors,
+  getPinnedDirectors,
+  getWatchlistMovieIds,
+} from '../../lib/lists';
 
 const user = Astro.locals.user;
 if (!user) {
   return Astro.redirect('/login');
 }
 
-const [customLists, pinnedDirectors, bpYears] = await Promise.all([
-  getUserLists(user.id),
-  getPinnedDirectors(user.id),
-  getBestPictureYears(),
-]);
+const [customLists, pinnedDirectors, pinnedActors, bpYears, watchlistIds, invites] =
+  await Promise.all([
+    getCustomListSummaries(user.id),
+    getPinnedDirectors(user.id),
+    getPinnedActors(user.id),
+    getBestPictureYears(),
+    getWatchlistMovieIds(user.id),
+    getPendingInvites(user.id),
+  ]);
 ---
 
 <Layout title="My Lists">
@@ -19,8 +30,20 @@ const [customLists, pinnedDirectors, bpYears] = await Promise.all([
     <h1>Lists</h1>
     <p>
       Seen status is global — mark a movie once and it updates everywhere: custom lists, directors,
-      and Best Picture nominees.
+      actors, and Best Picture nominees.
     </p>
+  </section>
+
+  <section class="list-section">
+    <div class="section-header">
+      <h2 class="section-title">Watchlist</h2>
+    </div>
+    <div class="folder-grid">
+      <a href="/lists/watchlist" class="folder-card">
+        <span class="folder-label">Watchlist</span>
+        <span class="folder-meta">{watchlistIds.length} to watch</span>
+      </a>
+    </div>
   </section>
 
   <section class="list-section">
@@ -32,12 +55,44 @@ const [customLists, pinnedDirectors, bpYears] = await Promise.all([
         <span class="folder-label">Directors</span>
         <span class="folder-meta">{pinnedDirectors.length} pinned</span>
       </a>
+      <a href="/lists/actors" class="folder-card">
+        <span class="folder-label">Actors</span>
+        <span class="folder-meta">{pinnedActors.length} pinned</span>
+      </a>
       <a href="/lists/best-picture" class="folder-card">
         <span class="folder-label">Best Picture Nominees</span>
         <span class="folder-meta">{bpYears.length} years</span>
       </a>
     </div>
   </section>
+
+  {
+    invites.length > 0 ? (
+      <section class="list-section">
+        <div class="section-header">
+          <h2 class="section-title">Invites</h2>
+        </div>
+        <div class="folder-grid">
+          {invites.map((invite) => (
+            <div class="folder-card">
+              <span class="folder-label">{invite.listName}</span>
+              <span class="folder-meta">From {invite.ownerName}</span>
+              <div class="invite-actions">
+                <form method="post" action={`/api/lists/${invite.listId}/members`}>
+                  <input type="hidden" name="action" value="accept" />
+                  <button class="button button-small" type="submit">Accept</button>
+                </form>
+                <form method="post" action={`/api/lists/${invite.listId}/members`}>
+                  <input type="hidden" name="action" value="decline" />
+                  <button class="button button-secondary button-small" type="submit">Decline</button>
+                </form>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ) : null
+  }
 
   <section class="list-section">
     <div class="section-header">
@@ -55,13 +110,18 @@ const [customLists, pinnedDirectors, bpYears] = await Promise.all([
           <p>No custom lists yet. Create one above.</p>
         </div>
       ) : (
-        <ul class="simple-list">
+        <div class="folder-grid">
           {customLists.map((list) => (
-            <li>
-              <a href={`/lists/custom/${list.id}`}>{list.name}</a>
-            </li>
+            <a href={`/lists/custom/${list.id}`} class="folder-card">
+              <span class="folder-label">{list.name}</span>
+              <span class="folder-meta">
+                {list.seen} / {list.total} seen
+                {list.visibility === 'public' ? ' · Public' : ' · Private'}
+                {list.collaborators.length > 0 ? ` · with ${list.collaborators.join(', ')}` : ''}
+              </span>
+            </a>
           ))}
-        </ul>
+        </div>
       )
     }
   </section>

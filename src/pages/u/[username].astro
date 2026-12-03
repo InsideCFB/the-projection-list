@@ -1,0 +1,184 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getFollowing, getUserByUsername, isFollowing } from '../../lib/follows';
+import { getProfileLists } from '../../lib/lists';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const username = Astro.params.username?.trim().toLowerCase() ?? '';
+const profile = username ? await getUserByUsername(username) : null;
+if (!profile) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const isYou = profile.id === user.id;
+const editing = isYou && Astro.url.searchParams.get('edit') === '1';
+const profileError = isYou
+  ? Astro.url.searchParams.get('error') === 'username'
+    ? 'That username is already taken.'
+    : Astro.url.searchParams.get('error') === 'name'
+      ? 'Names can use letters, spaces, hyphens, and apostrophes.'
+      : Astro.url.searchParams.get('error') === 'invalid'
+        ? 'Use 3–20 letters, numbers, or underscores for the username.'
+        : null
+  : null;
+const [profileLists, followed, following] = await Promise.all([
+  getProfileLists(profile.id, user.id, profile.displayName),
+  isYou ? Promise.resolve(false) : isFollowing(user.id, profile.id),
+  isYou ? getFollowing(user.id) : Promise.resolve([]),
+]);
+---
+
+<Layout title={profile.displayName}>
+  <section class="hero">
+    <h1>{editing ? 'Edit profile' : profile.displayName}</h1>
+    {
+      editing ? (
+        <form method="post" action="/api/auth/profile" class="auth-form">
+          {profileError ? <p class="auth-error">{profileError}</p> : null}
+          <label>
+            First name
+            <input
+              class="search-input"
+              type="text"
+              name="firstName"
+              value={profile.firstName}
+              maxlength="40"
+              autocomplete="given-name"
+            />
+          </label>
+          <label>
+            Last name
+            <input
+              class="search-input"
+              type="text"
+              name="lastName"
+              value={profile.lastName}
+              maxlength="40"
+              autocomplete="family-name"
+            />
+          </label>
+          <label>
+            Username
+            <input
+              class="search-input"
+              type="text"
+              name="username"
+              value={profile.username}
+              required
+              minlength="3"
+              maxlength="20"
+              pattern="[A-Za-z0-9_]+"
+              autocomplete="username"
+              spellcheck="false"
+            />
+          </label>
+          <div class="inline-form">
+            <button class="button" type="submit">Save</button>
+            <a class="button button-secondary" href={`/u/${user.username}`}>Cancel</a>
+          </div>
+        </form>
+      ) : (
+        <>
+          <p>@{profile.username}</p>
+          {
+            isYou ? (
+              <dl class="profile-details">
+                <div>
+                  <dt>First name</dt>
+                  <dd>{profile.firstName || 'Not set'}</dd>
+                </div>
+                <div>
+                  <dt>Last name</dt>
+                  <dd>{profile.lastName || 'Not set'}</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>{user.email}</dd>
+                </div>
+              </dl>
+            ) : (
+              <form method="post" action="/api/follows" class="inline-form">
+                <input type="hidden" name="userId" value={profile.id} />
+                <input type="hidden" name="action" value={followed ? 'unfollow' : 'follow'} />
+                <button class:list={['button', followed && 'button-secondary']} type="submit">
+                  {followed ? 'Unfollow' : 'Follow'}
+                </button>
+              </form>
+            )
+          }
+          {
+            isYou ? (
+              <div class="inline-form">
+                <a class="button" href={`/u/${user.username}?edit=1`}>Edit profile</a>
+              </div>
+            ) : null
+          }
+          {
+            isYou ? (
+              <form method="post" action="/api/auth/logout" class="inline-form">
+                <button class="button button-secondary" type="submit">Sign out</button>
+              </form>
+            ) : null
+          }
+        </>
+      )
+    }
+  </section>
+
+  <section class="list-section">
+    <div class="section-header">
+      <h2 class="section-title">Lists</h2>
+    </div>
+    {
+      profileLists.length === 0 ? (
+        <div class="empty-state">
+          <p>{isYou ? 'You have no lists yet.' : 'No public lists.'}</p>
+        </div>
+      ) : (
+        <div class="folder-grid">
+          {profileLists.map((list) => (
+            <a href={`/lists/custom/${list.id}`} class="folder-card">
+              <span class="folder-label">{list.name}</span>
+              <span class="folder-meta">
+                {list.seen} / {list.total} seen
+                {list.visibility === 'public' ? ' · Public' : ' · Private'}
+                {list.collaborators.length > 0 ? ` · with ${list.collaborators.join(', ')}` : ''}
+              </span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  {
+    isYou ? (
+      <section class="list-section">
+        <div class="section-header">
+          <h2 class="section-title">Following</h2>
+          <a href="/people">Find someone</a>
+        </div>
+        {
+          following.length === 0 ? (
+            <div class="empty-state">
+              <p>You are not following anyone yet.</p>
+            </div>
+          ) : (
+            <ul class="member-list">
+              {following.map((person) => (
+                <li class="member-row">
+                  <a href={`/u/${person.username}`}>
+                    <span class="folder-label">{person.displayName}</span>
+                    <span class="folder-meta">@{person.username}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </section>
+    ) : null
+  }
+</Layout>

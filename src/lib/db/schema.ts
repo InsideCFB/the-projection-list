@@ -3,8 +3,23 @@ import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 export const users = sqliteTable('users', {
   id: text('id').primaryKey(),
   email: text('email').notNull().unique(),
+  username: text('username').notNull().unique(),
   passwordHash: text('password_hash').notNull(),
+  firstName: text('first_name').notNull().default(''),
+  lastName: text('last_name').notNull().default(''),
   displayName: text('display_name').notNull(),
+  emailVerifiedAt: integer('email_verified_at', { mode: 'timestamp' }),
+  createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+});
+
+/** Single-use links for confirming an email or resetting a password. */
+export const emailTokens = sqliteTable('email_tokens', {
+  id: text('id').primaryKey(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  purpose: text('purpose', { enum: ['verify', 'reset'] }).notNull(),
+  expiresAt: integer('expires_at', { mode: 'timestamp' }).notNull(),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
 });
 
@@ -37,8 +52,39 @@ export const lists = sqliteTable('lists', {
     .notNull()
     .references(() => users.id, { onDelete: 'cascade' }),
   name: text('name').notNull(),
+  description: text('description').notNull().default(''),
+  visibility: text('visibility', { enum: ['private', 'public'] }).notNull().default('private'),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
 });
+
+export const userFollows = sqliteTable(
+  'user_follows',
+  {
+    followerId: text('follower_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    followingId: text('following_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.followerId, table.followingId] })],
+);
+
+export const listMembers = sqliteTable(
+  'list_members',
+  {
+    listId: text('list_id')
+      .notNull()
+      .references(() => lists.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    status: text('status', { enum: ['invited', 'active'] }).notNull(),
+    createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.listId, table.userId] })],
+);
 
 export const listMovies = sqliteTable(
   'list_movies',
@@ -51,6 +97,19 @@ export const listMovies = sqliteTable(
     sortOrder: integer('sort_order').notNull().default(0),
   },
   (table) => [primaryKey({ columns: [table.listId, table.movieId] })],
+);
+
+export const userPinnedActors = sqliteTable(
+  'user_pinned_actors',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    personId: integer('person_id').notNull(),
+    personName: text('person_name').notNull(),
+    pinnedAt: integer('pinned_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.personId] })],
 );
 
 export const userPinnedDirectors = sqliteTable(
@@ -66,6 +125,19 @@ export const userPinnedDirectors = sqliteTable(
   (table) => [primaryKey({ columns: [table.userId, table.personId] })],
 );
 
+/** JustWatch availability for one movie in one country. Refreshed about once a day. */
+export const movieWatchOffers = sqliteTable(
+  'movie_watch_offers',
+  {
+    movieId: integer('movie_id').notNull(),
+    region: text('region').notNull(),
+    link: text('link'),
+    offersJson: text('offers_json').notNull(),
+    fetchedAt: integer('fetched_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.movieId, table.region] })],
+);
+
 /** Curated system data — Best Picture nominees by year. */
 export const bestPictureNominees = sqliteTable(
   'best_picture_nominees',
@@ -74,6 +146,7 @@ export const bestPictureNominees = sqliteTable(
     movieId: integer('movie_id').notNull(),
     title: text('title').notNull(),
     sortOrder: integer('sort_order').notNull().default(0),
+    won: integer('won', { mode: 'boolean' }).notNull().default(false),
   },
   (table) => [primaryKey({ columns: [table.year, table.movieId] })],
 );

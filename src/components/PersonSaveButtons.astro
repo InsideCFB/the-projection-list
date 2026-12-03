@@ -1,0 +1,39 @@
+---
+interface Props {
+  personId: number;
+  personName: string;
+  showDirector: boolean;
+  showActor: boolean;
+  directorPinned: boolean;
+  actorPinned: boolean;
+}
+
+const { personId, personName, showDirector, showActor, directorPinned, actorPinned } = Astro.props;
+---
+
+{
+  (showDirector || showActor) && (
+    <div class="movie-actions-row">
+      {showDirector &&
+        (directorPinned ? (
+          <span class="status-badge status-badge--seen">In directors</span>
+        ) : (
+          <form method="post" action="/api/directors/pin">
+            <input type="hidden" name="personId" value={personId} />
+            <input type="hidden" name="personName" value={personName} />
+            <button class="button" type="submit">Add to directors</button>
+          </form>
+        ))}
+      {showActor &&
+        (actorPinned ? (
+          <span class="status-badge status-badge--seen">In actors</span>
+        ) : (
+          <form method="post" action="/api/actors/pin">
+            <input type="hidden" name="personId" value={personId} />
+            <input type="hidden" name="personName" value={personName} />
+            <button class="button" type="submit">Add to actors</button>
+          </form>
+        ))}
+    </div>
+  )
+}

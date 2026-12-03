@@ -1,62 +1,85 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { FEATURED_DIRECTORS, getPinnedDirectors } from '../../../lib/lists';
+import PersonFace from '../../../components/PersonFace.astro';
+import PersonSearch from '../../../components/PersonSearch.astro';
+import PinnedPersonCards from '../../../components/PinnedPersonCards.astro';
+import { FEATURED_DIRECTORS, getPinnedDirectors, seenCountsForPinned } from '../../../lib/lists';
+import { getPersonDirectedMovies, getProfilePaths, searchPeople } from '../../../lib/tmdb';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
 
-const pinned = await getPinnedDirectors(user.id);
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+const [pinned, results] = await Promise.all([
+  getPinnedDirectors(user.id),
+  query ? searchPeople(query) : Promise.resolve([]),
+]);
 const pinnedIds = new Set(pinned.map((row) => row.personId));
+const unpinnedFeatured = FEATURED_DIRECTORS.filter((director) => !pinnedIds.has(director.id));
+const counts = await seenCountsForPinned(user.id, pinned, getPersonDirectedMovies);
+const profilePaths = await getProfilePaths([
+  ...pinned.map((person) => person.personId),
+  ...unpinnedFeatured.map((director) => director.id),
+]);
 ---
 
 <Layout title="Directors">
   <section class="hero">
     <h1>Directors</h1>
-    <p>
-      Pin directors you follow. Each director page shows their full filmography with global seen
-      tracking.
-    </p>
+    <p>Search for a director and pin them. Open a card to see the feature films they directed.</p>
     <p><a href="/lists">← All lists</a></p>
   </section>
+
+  <PersonSearch
+    query={query}
+    pagePath="/lists/directors"
+    pinAction="/api/directors/pin"
+    pinnedIds={pinned.map((row) => row.personId)}
+    results={results}
+    title="Add a director"
+    placeholder="Search for a director…"
+  />
+
+  {
+    unpinnedFeatured.length > 0 && (
+      <section class="list-section">
+        <h2 class="section-title">Suggestions</h2>
+        <div class="folder-grid">
+          {unpinnedFeatured.map((director) => (
+            <div class="folder-card folder-card--static person-hit">
+              <PersonFace profilePath={profilePaths.get(director.id) ?? null} />
+              <span class="folder-label">{director.name}</span>
+              <form method="post" action="/api/directors/pin">
+                <input type="hidden" name="personId" value={director.id} />
+                <input type="hidden" name="personName" value={director.name} />
+                <button class="button button-secondary button-small" type="submit">
+                  Pin
+                </button>
+              </form>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   {
     pinned.length > 0 ? (
       <section class="list-section">
         <h2 class="section-title">Your directors</h2>
-        <ul class="simple-list">
-          {pinned.map((director) => (
-            <li>
-              <a href={`/lists/directors/${director.personId}`}>{director.personName}</a>
-            </li>
-          ))}
-        </ul>
+        <PinnedPersonCards
+          people={pinned.map((person) => ({
+            ...person,
+            profilePath: profilePaths.get(person.personId) ?? null,
+          }))}
+          counts={counts}
+          hrefBase="/lists/directors"
+        />
       </section>
     ) : (
       <div class="empty-state">
-        <p>Pin a director below to get started.</p>
+        <p>Nobody pinned yet. Search above to add a director.</p>
       </div>
     )
   }
-
-  <section class="list-section">
-    <h2 class="section-title">Add a director</h2>
-    <div class="folder-grid">
-      {FEATURED_DIRECTORS.map((director) => (
-        <div class="folder-card folder-card--static">
-          <span class="folder-label">{director.name}</span>
-          {pinnedIds.has(director.id) ? (
-            <a class="button button-secondary button-small" href={`/lists/directors/${director.id}`}>
-              View
-            </a>
-          ) : (
-            <form method="post" action="/api/directors/pin">
-              <input type="hidden" name="personId" value={director.id} />
-              <input type="hidden" name="personName" value={director.name} />
-              <button class="button button-secondary button-small" type="submit">Pin</button>
-            </form>
-          )}
-        </div>
-      ))}
-    </div>
-  </section>
 </Layout>
