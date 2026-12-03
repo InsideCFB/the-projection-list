@@ -10,17 +10,29 @@ interface Props {
   results: PersonSearchResult[];
   title: string;
   placeholder: string;
+  suggest: 'directors' | 'actors';
 }
 
-const { query, pagePath, pinAction, pinnedIds, results, title, placeholder } = Astro.props;
+const { query, pagePath, pinAction, pinnedIds, results, title, placeholder, suggest } = Astro.props;
 const pinned = new Set(pinnedIds);
 ---
 
 <section class="list-section">
   <h2 class="section-title">{title}</h2>
-  <form class="inline-form person-search-form" method="get" action={pagePath}>
-    <input class="search-input" type="search" name="q" value={query} placeholder={placeholder} required />
-    <button class="button" type="submit">Search</button>
+  <form class="inline-form person-search-form" method="get" action={pagePath} data-suggest={suggest}>
+    <div class="suggest">
+      <input
+        class="search-input"
+        type="search"
+        name="q"
+        value={query}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        autocomplete="off"
+        required
+      />
+      <div class="suggest-panel" hidden></div>
+    </div>
   </form>
 
   {

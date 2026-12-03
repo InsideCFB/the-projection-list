@@ -15,7 +15,7 @@ import {
   shiftMonth,
   sortedReleaseDates,
 } from '../lib/calendar';
-import { getMoviesReleasingBetween } from '../lib/tmdb';
+import { getUsTheatricalReleases } from '../lib/tmdb';
 
 const { year, month } = parseMonthParam(Astro.url.searchParams.get('month'));
 const view = parseViewParam(Astro.url.searchParams.get('view'));
@@ -26,13 +26,11 @@ const next = shiftMonth(year, month, 1);
 const monthLabel = formatMonthLabel(year, month);
 const calendarDays = buildCalendarGrid(year, month);
 
-let movies: Awaited<ReturnType<typeof getMoviesReleasingBetween>> = [];
+let movies: Awaited<ReturnType<typeof getUsTheatricalReleases>> = [];
 let errorMessage: string | null = null;
 
 try {
-  const fetched = await getMoviesReleasingBetween(start, end, {
-    wideTheatrical: scope === 'major',
-  });
+  const fetched = await getUsTheatricalReleases(start, end);
   const inMonth = fetched.filter((movie) => movie.release_date >= start && movie.release_date <= end);
   movies = scope === 'major' ? inMonth.filter(isMajorRelease) : inMonth;
 } catch (error) {
@@ -44,8 +42,8 @@ const releaseDates = sortedReleaseDates(moviesByDate);
 const totalReleases = movies.length;
 const scopeSummary =
   scope === 'major'
-    ? 'Major releases — wide theatrical, with strong TMDB buzz or ratings.'
-    : 'All releases — every US title with at least one TMDB rating.';
+    ? 'Major releases — wide US openings, including films that have not been reviewed yet.'
+    : 'All releases — every US theatrical date, including limited openings.';
 ---
 
 <Layout
@@ -55,9 +53,9 @@ const scopeSummary =
   <section class="hero calendar-hero">
     <h1>Release calendar</h1>
     <p>
-      See what opens when — calendar view or a scrollable release list, sorted by date.
-      Toggle <strong>Major</strong> for the mainstream stuff most people care about, or
-      <strong>All</strong> for the full list.
+      Every US theatrical date for this month is loaded, including films that have not been reviewed yet.
+      Toggle <strong>Major</strong> for the bigger wide openings, or <strong>All</strong> for the full list.
+      Later months only include titles studios have already dated.
     </p>
   </section>
 
@@ -124,7 +122,11 @@ const scopeSummary =
       </div>
     ) : totalReleases === 0 ? (
       <div class="empty-state">
-        <p>No releases match this filter for {monthLabel}.</p>
+        <p>
+          {scope === 'major'
+            ? `No major releases for ${monthLabel} yet.`
+            : `No US theatrical dates for ${monthLabel} yet.`}
+        </p>
         {scope === 'major' ? (
           <p>
             <a class="button button-secondary" href={calendarPageUrl(year, month, view, 'all')}>

@@ -7,9 +7,13 @@ export const POST: APIRoute = async ({ locals, request, redirect }) => {
   const form = await request.formData();
   const personId = Number(form.get('personId'));
   const personName = String(form.get('personName') ?? '').trim();
-  if (!Number.isFinite(personId) || !personName) {
-    return redirect('/lists/directors?error=1');
+  if (!Number.isFinite(personId)) return redirect('/lists/directors?error=1');
+
+  if (form.get('action') === 'unpin') {
+    await unpinDirector(locals.user.id, personId);
+    return redirect(backTo(request, '/lists/directors'));
   }
+  if (!personName) return redirect('/lists/directors?error=1');
 
   await pinDirector(locals.user.id, personId, personName);
   return redirect(backTo(request, '/lists/directors'));

@@ -14,7 +14,9 @@ const {
 const pageTitle = title === 'Film Stax' ? title : `${title} · Film Stax`;
 const user = Astro.locals.user;
 const profilePath = user ? `/u/${user.username}` : '';
-const onProfile = Boolean(profilePath) && Astro.url.pathname === profilePath;
+const onProfile =
+  Boolean(profilePath) &&
+  (Astro.url.pathname === profilePath || Astro.url.pathname === `${profilePath}/streaming`);
 ---
 
 <!doctype html>
@@ -130,5 +132,224 @@ const onProfile = Boolean(profilePath) && Astro.url.pathname === profilePath;
         </a>
       </nav>
     </div>
+    <script>
+      const SAFE_HREF = /^\/(?:movie|lists\/directors|lists\/actors)\/\d+$/;
+
+      function setupSuggest(form: HTMLFormElement, index: number) {
+        const input = form.querySelector('input[name="q"]');
+        const panel = form.querySelector('.suggest-panel');
+        const kind = form.dataset.suggest;
+        if (!(input instanceof HTMLInputElement) || !(panel instanceof HTMLElement) || !kind) return;
+
+        const panelId = `suggest-${index}`;
+        panel.id = panelId;
+        input.setAttribute('role', 'combobox');
+        input.setAttribute('aria-autocomplete', 'list');
+        input.setAttribute('aria-expanded', 'false');
+        input.setAttribute('aria-controls', panelId);
+        panel.setAttribute('role', 'listbox');
+
+        let items: { title: string; href?: string }[] = [];
+        let active = -1;
+        let timer = 0;
+        let request: AbortController | null = null;
+        let composing = false;
+
+        function setActive(next: number, scroll = false) {
+          active = next;
+          const options = panel.querySelectorAll('.suggest-option');
+          options.forEach((option, optionIndex) => {
+            option.classList.toggle('is-active', optionIndex === next);
+          });
+          const current = next >= 0 ? document.getElementById(`${panelId}-opt-${next}`) : null;
+          if (current) input.setAttribute('aria-activedescendant', current.id);
+          else input.removeAttribute('aria-activedescendant');
+          if (scroll && current instanceof HTMLElement) {
+            const top = current.offsetTop;
+            const bottom = top + current.offsetHeight;
+            if (top < panel.scrollTop) panel.scrollTop = top;
+            else if (bottom > panel.scrollTop + panel.clientHeight) panel.scrollTop = bottom - panel.clientHeight;
+          }
+        }
+
+        function close() {
+          panel.hidden = true;
+          input.setAttribute('aria-expanded', 'false');
+          setActive(-1);
+        }
+
+        function open() {
+          panel.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+        }
+
+        function optionRow(row: { title: string; detail?: string; image?: string | null; href?: string }, optionIndex: number) {
+          const fill = form.dataset.suggestPick === 'fill';
+          const option = fill ? document.createElement('button') : document.createElement('a');
+          option.className = 'suggest-option';
+          option.id = `${panelId}-opt-${optionIndex}`;
+          option.setAttribute('role', 'option');
+          option.dataset.suggestIndex = String(optionIndex);
+          if (option instanceof HTMLButtonElement) option.type = 'button';
+          if (option instanceof HTMLAnchorElement && row.href && SAFE_HREF.test(row.href)) option.href = row.href;
+          if (row.image && row.image.startsWith('https://image.tmdb.org/')) {
+            const image = document.createElement('img');
+            image.src = row.image;
+            image.alt = '';
+            option.append(image);
+          }
+          const copy = document.createElement('span');
+          copy.className = 'suggest-copy';
+          const title = document.createElement('span');
+          title.className = 'suggest-title';
+          title.textContent = row.title;
+          copy.append(title);
+          if (row.detail) {
+            const meta = document.createElement('span');
+            meta.className = 'suggest-meta';
+            meta.textContent = row.detail;
+            copy.append(meta);
+          }
+          option.append(copy);
+          return option;
+        }
+
+        function show(payload: { movies?: { title: string; detail?: string; image?: string | null; href?: string }[]; directors?: { title: string; detail?: string; image?: string | null; href?: string }[]; actors?: { title: string; detail?: string; image?: string | null; href?: string }[] }) {
+          panel.replaceChildren();
+          items = [];
+          const groups = [
+            ['Movies', payload.movies ?? []],
+            ['Directors', payload.directors ?? []],
+            ['Actors', payload.actors ?? []],
+          ].filter((group) => group[1].length > 0) as [string, { title: string; detail?: string; image?: string | null; href?: string }[]][];
+
+          if (groups.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'suggest-empty';
+            empty.textContent = 'No matches';
+            panel.append(empty);
+            open();
+            setActive(-1);
+            return;
+          }
+
+          for (const [label, rows] of groups) {
+            if (groups.length > 1) {
+              const heading = document.createElement('p');
+              heading.className = 'suggest-label';
+              heading.textContent = label;
+              panel.append(heading);
+            }
+            for (const row of rows) {
+              const optionIndex = items.length;
+              items.push(row);
+              panel.append(optionRow(row, optionIndex));
+            }
+          }
+          open();
+          setActive(-1);
+        }
+
+        async function run(query: string) {
+          request?.abort();
+          const current = new AbortController();
+          request = current;
+          try {
+            const response = await fetch(`/api/search/suggest?q=${encodeURIComponent(query)}&kind=${encodeURIComponent(kind)}`, {
+              signal: current.signal,
+            });
+            if (!response.ok) throw new Error('suggest failed');
+            const payload = await response.json();
+            if (input.value.trim().replace(/\s+/g, ' ') !== query) return;
+            show(payload);
+          } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') return;
+            close();
+          }
+        }
+
+        function schedule() {
+          window.clearTimeout(timer);
+          const query = input.value.trim().replace(/\s+/g, ' ');
+          if (query.length < 2) {
+            request?.abort();
+            items = [];
+            close();
+            return;
+          }
+          timer = window.setTimeout(() => run(query), 300);
+        }
+
+        function choose(optionIndex: number) {
+          const row = items[optionIndex];
+          if (!row) return;
+          if (form.dataset.suggestPick === 'fill') {
+            input.value = row.title;
+            close();
+            form.requestSubmit();
+            return;
+          }
+          if (row.href && SAFE_HREF.test(row.href)) window.location.assign(row.href);
+        }
+
+        input.addEventListener('input', () => {
+          if (composing) {
+            window.clearTimeout(timer);
+            return;
+          }
+          schedule();
+        });
+        input.addEventListener('search', schedule);
+        input.addEventListener('compositionstart', () => {
+          composing = true;
+          window.clearTimeout(timer);
+        });
+        input.addEventListener('compositionend', () => {
+          composing = false;
+          schedule();
+        });
+        input.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            close();
+            return;
+          }
+          if (panel.hidden || items.length === 0) return;
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            setActive(Math.min(active + 1, items.length - 1), true);
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            setActive(Math.max(active - 1, -1), true);
+          } else if (event.key === 'Enter' && active >= 0) {
+            event.preventDefault();
+            choose(active);
+          }
+        });
+        panel.addEventListener('mousedown', (event) => event.preventDefault());
+        panel.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const option = target.closest('.suggest-option');
+          if (!(option instanceof HTMLElement)) return;
+          event.preventDefault();
+          choose(Number(option.dataset.suggestIndex));
+        });
+        panel.addEventListener('mousemove', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const option = target.closest('.suggest-option');
+          if (!(option instanceof HTMLElement)) return;
+          const optionIndex = Number(option.dataset.suggestIndex);
+          if (optionIndex !== active) setActive(optionIndex);
+        });
+        document.addEventListener('click', (event) => {
+          if (!form.contains(event.target as Node)) close();
+        });
+      }
+
+      document.querySelectorAll('[data-suggest]').forEach((form, index) => {
+        if (form instanceof HTMLFormElement) setupSuggest(form, index);
+      });
+    </script>
   </body>
 </html>

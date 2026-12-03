@@ -1,0 +1,27 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StreamingPicker from '../../../components/StreamingPicker.astro';
+import { getUserByUsername } from '../../../lib/follows';
+import { getUserStreamingServiceIds } from '../../../lib/user-streaming';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const username = Astro.params.username?.trim().toLowerCase() ?? '';
+const profile = username ? await getUserByUsername(username) : null;
+if (!profile || profile.id !== user.id) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const streamingIds = await getUserStreamingServiceIds(user.id);
+---
+
+<Layout title="Streaming">
+  <section class="hero">
+    <h1>Streaming</h1>
+    <p>Tap the services you have.</p>
+    <p><a href={`/u/${user.username}`}>← Your profile</a></p>
+  </section>
+
+  <StreamingPicker selectedIds={streamingIds} />
+</Layout>

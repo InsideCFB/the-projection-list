@@ -28,6 +28,20 @@ const hasResults = movies.length > 0 || directors.length > 0 || actors.length > 
   <section class="hero">
     <h1>Search</h1>
     <p>{query ? `Results for “${query}”` : 'Search for a movie, director, or actor.'}</p>
+    <form class="search-form home-search" action="/search" method="get" role="search" data-suggest="all">
+      <div class="suggest">
+        <input
+          class="search-input"
+          type="search"
+          name="q"
+          value={query}
+          placeholder="Search"
+          aria-label="Search"
+          autocomplete="off"
+        />
+        <div class="suggest-panel" hidden></div>
+      </div>
+    </form>
   </section>
 
   {

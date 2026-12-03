@@ -51,7 +51,7 @@ async function tmdbFetch<T>(path: string, params: Record<string, string> = {}): 
 
 export function posterUrl(
   path: string | null,
-  size: 'w342' | 'w500' | 'w780' | 'w1280' | 'original' = 'w500',
+  size: 'w92' | 'w342' | 'w500' | 'w780' | 'w1280' | 'original' = 'w500',
 ): string | null {
   if (!path) return null;
   return `${IMAGE_BASE}/${size}${path}`;
@@ -480,6 +480,90 @@ type DiscoverOptions = {
   /** Wide theatrical US releases (better pool for major-release filtering). */
   wideTheatrical?: boolean;
 };
+
+const usTheatricalDateCache = new Map<number, { type: number; date: string }[]>();
+
+async function usTheatricalDates(movieId: number): Promise<{ type: number; date: string }[]> {
+  const cached = usTheatricalDateCache.get(movieId);
+  if (cached) return cached;
+  const data = await tmdbFetch<ReleaseDatesResponse>(`/movie/${movieId}/release_dates`);
+  const country = data.results.find((entry) => entry.iso_3166_1 === 'US')?.release_dates ?? [];
+  const dates = country
+    .filter(
+      (release) =>
+        (release.type === LIMITED_THEATRICAL || release.type === WIDE_THEATRICAL) && release.release_date,
+    )
+    .map((release) => ({ type: release.type, date: release.release_date.slice(0, 10) }));
+  usTheatricalDateCache.set(movieId, dates);
+  return dates;
+}
+
+function theatricalDateInRange(
+  dates: { type: number; date: string }[],
+  startDate: string,
+  endDate: string,
+): { date: string; type: number } | null {
+  const matching = (type: number) =>
+    dates
+      .filter((item) => item.type === type && item.date >= startDate && item.date <= endDate)
+      .map((item) => item.date)
+      .sort();
+  const wide = matching(WIDE_THEATRICAL)[0];
+  if (wide) return { date: wide, type: WIDE_THEATRICAL };
+  const limited = matching(LIMITED_THEATRICAL)[0];
+  return limited ? { date: limited, type: LIMITED_THEATRICAL } : null;
+}
+
+export type TheatricalRelease = MovieSummary & {
+  /** TMDB release type used to place this title: 3 wide, 2 limited. */
+  theatricalType: number;
+};
+
+/** US theatrical openings dated in this range, including films with no reviews yet. */
+export async function getUsTheatricalReleases(startDate: string, endDate: string): Promise<TheatricalRelease[]> {
+  const found: MovieSummary[] = [];
+  let page = 1;
+  let totalPages = 1;
+
+  while (page <= totalPages && page <= 20) {
+    const data = await tmdbFetch<PaginatedMovies>('/discover/movie', {
+      region: 'US',
+      sort_by: 'popularity.desc',
+      include_adult: 'false',
+      'release_date.gte': startDate,
+      'release_date.lte': endDate,
+      with_release_type: `${LIMITED_THEATRICAL}|${WIDE_THEATRICAL}`,
+      page: String(page),
+    });
+    found.push(...data.results);
+    totalPages = data.total_pages;
+    page += 1;
+  }
+
+  const unique = new Map<number, MovieSummary>();
+  for (const movie of found) unique.set(movie.id, movie);
+  const pending = [...unique.values()];
+  const placed: TheatricalRelease[] = [];
+
+  async function placeNext(): Promise<void> {
+    const movie = pending.shift();
+    if (!movie) return;
+    try {
+      const placedDate = theatricalDateInRange(await usTheatricalDates(movie.id), startDate, endDate);
+      if (placedDate) {
+        placed.push({ ...movie, release_date: placedDate.date, theatricalType: placedDate.type });
+      }
+    } catch {
+      if (movie.release_date >= startDate && movie.release_date <= endDate) {
+        placed.push({ ...movie, theatricalType: 0 });
+      }
+    }
+    await placeNext();
+  }
+
+  await Promise.all(Array.from({ length: Math.min(8, pending.length) }, () => placeNext()));
+  return placed;
+}
 
 export async function getMoviesReleasingBetween(
   startDate: string,

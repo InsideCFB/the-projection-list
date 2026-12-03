@@ -1,9 +1,14 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import ListOptions from '../../../components/ListOptions.astro';
+import SiteListFollow from '../../../components/SiteListFollow.astro';
 import StatePill from '../../../components/StatePill.astro';
+import { arrangeListMovies, listEmptyMessage, parseListView } from '../../../lib/list-view';
 import { getBestPictureNomineesForYear } from '../../../lib/lists';
 import { getMovieStatusesForUser } from '../../../lib/movie-status';
-import { getMovie, posterUrl } from '../../../lib/tmdb';
+import { isFollowingSiteList } from '../../../lib/site-lists';
+import { getMovie, posterUrl, yearFromDate } from '../../../lib/tmdb';
+import { movieIdsOnUserServices } from '../../../lib/user-streaming';
 import type { MovieStatus } from '../../../lib/db/schema';
 
 const user = Astro.locals.user;
@@ -16,25 +21,31 @@ const nominees = await getBestPictureNomineesForYear(year);
 if (nominees.length === 0) return Astro.redirect('/lists/best-picture');
 
 const movieIds = nominees.map((row) => row.movieId);
-const statuses = await getMovieStatusesForUser(user.id, movieIds);
+const [statuses, following, details] = await Promise.all([
+  getMovieStatusesForUser(user.id, movieIds),
+  isFollowingSiteList(user.id, 'best-picture'),
+  Promise.all(
+    nominees.map(async (nominee) => {
+      try {
+        const movie = await getMovie(nominee.movieId);
+        return {
+          ...nominee,
+          id: nominee.movieId,
+          year: yearFromDate(movie.release_date),
+          poster: posterUrl(movie.poster_path, 'w342'),
+        };
+      } catch {
+        return { ...nominee, id: nominee.movieId, year: null, poster: null };
+      }
+    }),
+  ),
+]);
 const seenCount = movieIds.filter((id) => statuses.get(id) === 'seen').length;
-const showUnseenOnly = Astro.url.searchParams.get('filter') === 'unseen';
-
-const visible = showUnseenOnly
-  ? nominees.filter((row) => statuses.get(row.movieId) !== 'seen')
-  : nominees;
-
-const posters = new Map<number, string | null>();
-await Promise.all(
-  visible.map(async (nominee) => {
-    try {
-      const movie = await getMovie(nominee.movieId);
-      posters.set(nominee.movieId, posterUrl(movie.poster_path, 'w342'));
-    } catch {
-      posters.set(nominee.movieId, null);
-    }
-  }),
-);
+const view = parseListView(Astro.url.searchParams);
+const seenIds = new Set(movieIds.filter((id) => statuses.get(id) === 'seen'));
+const onServices = view.stream === 'mine' ? await movieIdsOnUserServices(user.id, movieIds) : null;
+const visible = arrangeListMovies(details, seenIds, view, onServices);
+const emptyMessage = listEmptyMessage(view, onServices === null);
 ---
 
 <Layout title={`Best Picture ${year}`}>
@@ -52,32 +63,22 @@ await Promise.all(
         </p>
       )
     }
-    <div class="movie-actions-row">
-      <a
-        class:list={['button button-secondary button-small', !showUnseenOnly && 'is-active']}
-        href={`/lists/best-picture/${year}`}
-      >
-        All
-      </a>
-      <a
-        class:list={['button button-secondary button-small', showUnseenOnly && 'is-active']}
-        href={`/lists/best-picture/${year}?filter=unseen`}
-      >
-        Unseen only
-      </a>
-    </div>
+    <ListOptions path={`/lists/best-picture/${year}`} view={view}>
+      <SiteListFollow slug="best-picture" following={following} />
+    </ListOptions>
+    {view.stream === 'mine' && onServices === null ? <p class="streaming-count"><a href={`/u/${user.username}/streaming`}>Select streaming</a></p> : null}
   </section>
 
   {
     visible.length === 0 ? (
       <div class="empty-state">
-        <p>You have seen every nominee for {year}.</p>
+        <p>{emptyMessage}</p>
       </div>
     ) : (
       <ul class="filmography-list">
         {visible.map((nominee) => {
           const status: MovieStatus | undefined = statuses.get(nominee.movieId);
-          const poster = posters.get(nominee.movieId);
+          const poster = nominee.poster;
           return (
             <li
               class:list={[
@@ -102,7 +103,7 @@ await Promise.all(
                 </div>
               </a>
               <div class="filmography-status">
-                <StatePill on={status === 'seen'} removeWhenOn={showUnseenOnly} />
+                <StatePill on={status === 'seen'} removeWhenOn={view.filter === 'unseen'} />
               </div>
             </li>
           );

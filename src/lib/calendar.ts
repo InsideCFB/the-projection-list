@@ -10,10 +10,7 @@ export type CalendarDay = {
 export type CalendarView = 'calendar' | 'list';
 export type ReleaseScope = 'all' | 'major';
 
-export const MAJOR_RELEASE_RULES = {
-  minVoteCount: 20,
-  minPopularity: 25,
-} as const;
+const WIDE_THEATRICAL = 3;
 
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -48,11 +45,8 @@ export function parseScopeParam(value: string | null): ReleaseScope {
   return value === 'all' ? 'all' : 'major';
 }
 
-export function isMajorRelease(movie: MovieSummary): boolean {
-  return (
-    movie.vote_count >= MAJOR_RELEASE_RULES.minVoteCount ||
-    movie.popularity >= MAJOR_RELEASE_RULES.minPopularity
-  );
+export function isMajorRelease(movie: MovieSummary & { theatricalType?: number }): boolean {
+  return movie.theatricalType === WIDE_THEATRICAL;
 }
 
 export function formatMonthParam(year: number, month: number): string {

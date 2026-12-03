@@ -1,9 +1,12 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import ListMovieSearch from '../../../components/ListMovieSearch.astro';
+import ListOptions from '../../../components/ListOptions.astro';
 import StatePill from '../../../components/StatePill.astro';
 import { searchUsers } from '../../../lib/follows';
+import { arrangeListMovies, listEmptyMessage, listViewSearch, parseListView } from '../../../lib/list-view';
 import { canEditList, getAccessibleList, getListMovieIds, getListParticipants } from '../../../lib/lists';
+import { movieIdsOnUserServices } from '../../../lib/user-streaming';
 import { getMovieStatusesForUser, getSeenUserIdsByMovie } from '../../../lib/movie-status';
 import { getMovie, posterUrl, searchMovies, yearFromDate } from '../../../lib/tmdb';
 
@@ -65,6 +68,15 @@ const inviteRows = inviteResults.map((person) => ({
   displayName: person.displayName,
   state: membership.get(person.id) ?? null,
 }));
+const view = parseListView(Astro.url.searchParams);
+const seenIds = new Set(
+  visibleMovies.filter((movie) => statuses.get(movie.id) === 'seen').map((movie) => movie.id),
+);
+const onServices =
+  tab === 'movies' && view.stream === 'mine'
+    ? await movieIdsOnUserServices(user.id, visibleMovies.map((movie) => movie.id))
+    : null;
+const emptyMessage = listEmptyMessage(view, onServices === null);
 const movieRows = visibleMovies.map((movie) => {
   const seenBy = seenByMovie.get(movie.id) ?? new Set<string>();
   return {
@@ -82,6 +94,9 @@ const movieRows = visibleMovies.map((movie) => {
       })),
   };
 });
+const arrangedMovies = arrangeListMovies(movieRows, seenIds, view, onServices);
+const optionsExtra: Record<string, string> = {};
+if (query) optionsExtra.q = query;
 ---
 
 <Layout title={list.name}>
@@ -89,6 +104,22 @@ const movieRows = visibleMovies.map((movie) => {
     <h1>{list.name}</h1>
     <p><a href="/lists">← All lists</a></p>
     {list.description ? <p class="list-description">{list.description}</p> : null}
+    {
+      tab === 'movies' ? (
+        <ListOptions path={`/lists/custom/${list.id}`} view={view} extra={optionsExtra}>
+          {
+            role === 'member' ? (
+              <form method="post" action={`/api/lists/${list.id}/members`}>
+                <input type="hidden" name="action" value="remove" />
+                <input type="hidden" name="userId" value={user.id} />
+                <button class="button button-secondary button-small" type="submit">Unfollow</button>
+              </form>
+            ) : null
+          }
+        </ListOptions>
+      ) : null
+    }
+    {tab === 'movies' && view.stream === 'mine' && onServices === null ? <p class="streaming-count"><a href={`/u/${user.username}/streaming`}>Select streaming</a></p> : null}
     {
       role === 'invited' ? (
         <p>
@@ -101,7 +132,7 @@ const movieRows = visibleMovies.map((movie) => {
   <div class="view-toggle detail-tabs" role="tablist" aria-label="List sections">
     <a
       class:list={['view-toggle-btn', tab === 'movies' && 'is-active']}
-      href={`/lists/custom/${list.id}`}
+      href={`/lists/custom/${list.id}${listViewSearch(view, {}, new URLSearchParams(optionsExtra))}`}
       role="tab"
       aria-selected={tab === 'movies'}
     >
@@ -264,13 +295,13 @@ const movieRows = visibleMovies.map((movie) => {
             />
           ) : null
         }
-        {visibleMovies.length === 0 ? (
+        {arrangedMovies.length === 0 ? (
       <div class="empty-state">
-        <p>Nothing in this list yet.</p>
+        <p>{visibleMovies.length === 0 ? 'Nothing in this list yet.' : emptyMessage}</p>
       </div>
     ) : (
       <ul class="filmography-list">
-        {movieRows.map((movie) => (
+        {arrangedMovies.map((movie) => (
           <li
             class:list={['filmography-item', movie.status === 'seen' && canEdit && 'filmography-item--seen']}
             data-movie-status-root
@@ -288,7 +319,7 @@ const movieRows = visibleMovies.map((movie) => {
             {
               canEdit || movie.people.length > 0 ? (
                 <div class="filmography-status">
-                  {canEdit && <StatePill on={movie.status === 'seen'} />}
+                  {canEdit && <StatePill on={movie.status === 'seen'} removeWhenOn={view.filter === 'unseen'} />}
                   {
                     movie.people.length > 0 && (
                       <details class="seen-menu">
@@ -317,3 +348,23 @@ const movieRows = visibleMovies.map((movie) => {
     )
   }
 </Layout>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    const inside = target instanceof Element ? target.closest('details.seen-menu') : null;
+    window.setTimeout(() => {
+      document.querySelectorAll('details.seen-menu').forEach((menu) => {
+        if (!(menu instanceof HTMLDetailsElement) || menu === inside) return;
+        menu.open = false;
+      });
+    }, 0);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('details.seen-menu').forEach((menu) => {
+      if (menu instanceof HTMLDetailsElement) menu.open = false;
+    });
+  });
+</script>

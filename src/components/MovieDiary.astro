@@ -1,0 +1,178 @@
+---
+import type { MovieLog } from '../lib/diary';
+
+interface Props {
+  movieId: number;
+  signedIn: boolean;
+  logs: MovieLog[];
+  error?: string | null;
+}
+
+const { movieId, signedIn, logs, error = null } = Astro.props;
+
+function localDay(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function formatDay(iso: string): string {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function starFill(rating: number, index: number): string {
+  const full = (index + 1) * 2;
+  if (rating >= full) return '100%';
+  if (rating >= full - 1) return '50%';
+  return '0%';
+}
+
+const errorMessage =
+  error === 'empty'
+    ? 'Add a date, a rating, a review, or any mix of those.'
+    : error === 'date'
+      ? 'That watch date is not a real day.'
+      : error === 'rating'
+        ? 'Pick a rating from half a star up to five.'
+        : null;
+---
+
+<section class="diary" aria-label="Your logs">
+  <h2>Your logs</h2>
+  {
+    signedIn ? (
+      <>
+        <p class="diary-note">Save a watch date, a rating, a written review, or any mix. Seen stays separate.</p>
+        {errorMessage ? <p class="auth-error">{errorMessage}</p> : null}
+        <form method="post" action={`/api/movies/${movieId}/diary`} class="diary-form">
+          <label>
+            Watched on
+            <input class="search-input" type="date" name="watchedOn" />
+          </label>
+          <fieldset class="star-picker" data-star-picker data-rating="0">
+            <legend>Rating</legend>
+            <input type="hidden" name="rating" value="" data-rating-input />
+            <div class="star-row" role="group" aria-label="No rating">
+              {Array.from({ length: 5 }, (_, index) => (
+                <button type="button" class="star-slot" data-star={index} aria-label={`${index + 1} stars`}>
+                  <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+                  </svg>
+                  <span class="star-fill">
+                    <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+                    </svg>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <button type="button" class="star-clear" data-star-clear>Clear rating</button>
+          </fieldset>
+          <label>
+            Review
+            <textarea class="search-input diary-review" name="body" rows="4" maxlength="4000" placeholder="Optional" />
+          </label>
+          <button class="button" type="submit">Save</button>
+        </form>
+      </>
+    ) : (
+      <p class="diary-note">
+        <a href="/login">Sign in</a> to log watches, ratings, and reviews.
+      </p>
+    )
+  }
+
+  {
+    logs.length === 0 ? (
+      signedIn ? <p class="diary-note">No logs yet.</p> : null
+    ) : (
+      <ul class="diary-list">
+        {logs.map((log) => (
+          <li class="diary-entry">
+            <div class="diary-entry-head">
+              <p>
+                {log.watchedOn ? `Watched ${formatDay(log.watchedOn)}` : `Logged ${formatDay(localDay(log.createdAt))}`}
+              </p>
+              {signedIn ? (
+                <form method="post" action={`/api/movies/${movieId}/diary`}>
+                  <input type="hidden" name="action" value="delete" />
+                  <input type="hidden" name="entryId" value={log.id} />
+                  <button class="button button-secondary button-small" type="submit">Remove</button>
+                </form>
+              ) : null}
+            </div>
+            {log.rating ? (
+              <div class="star-row star-row-static" aria-label={`${log.rating / 2} out of 5 stars`}>
+                {Array.from({ length: 5 }, (_, index) => (
+                  <span class="star-slot">
+                    <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+                    </svg>
+                    <span class="star-fill" style={`width: ${starFill(log.rating!, index)}`}>
+                      <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+                      </svg>
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            {log.body ? <p class="diary-body">{log.body}</p> : null}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<script>
+  function nextRating(current: number, index: number): number {
+    const full = (index + 1) * 2;
+    const half = full - 1;
+    if (current === full) return half;
+    if (current === half) return index * 2;
+    return full;
+  }
+
+  function paintStars(picker: HTMLElement) {
+    const input = picker.querySelector('[data-rating-input]');
+    const rating = input instanceof HTMLInputElement ? Number(input.value) || 0 : 0;
+    picker.dataset.rating = String(rating);
+    const row = picker.querySelector('.star-row');
+    if (row instanceof HTMLElement) {
+      row.setAttribute('aria-label', rating ? `${rating / 2} out of 5 stars` : 'No rating');
+    }
+    picker.querySelectorAll('.star-slot').forEach((slot, index) => {
+      const fill = slot.querySelector('.star-fill');
+      if (!(fill instanceof HTMLElement)) return;
+      const full = (index + 1) * 2;
+      fill.style.width = rating >= full ? '100%' : rating >= full - 1 ? '50%' : '0%';
+    });
+  }
+
+  document.querySelectorAll('[data-star-picker]').forEach((picker) => {
+    if (!(picker instanceof HTMLElement)) return;
+    picker.querySelectorAll('[data-star]').forEach((star) => {
+      star.addEventListener('click', () => {
+        if (!(star instanceof HTMLElement)) return;
+        const input = picker.querySelector('[data-rating-input]');
+        if (!(input instanceof HTMLInputElement)) return;
+        const current = Number(input.value) || 0;
+        const next = nextRating(current, Number(star.dataset.star));
+        input.value = next ? String(next) : '';
+        paintStars(picker);
+      });
+    });
+    picker.querySelector('[data-star-clear]')?.addEventListener('click', () => {
+      const input = picker.querySelector('[data-rating-input]');
+      if (input instanceof HTMLInputElement) input.value = '';
+      paintStars(picker);
+    });
+    paintStars(picker);
+  });
+</script>

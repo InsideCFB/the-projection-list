@@ -31,6 +31,20 @@ export const sessions = sqliteTable('sessions', {
   expiresAt: integer('expires_at', { mode: 'timestamp' }).notNull(),
 });
 
+/** One saved log for a movie: a watch date, a rating, a review, or any mix. */
+export const userMovieEntries = sqliteTable('user_movie_entries', {
+  id: text('id').primaryKey(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  movieId: integer('movie_id').notNull(),
+  watchedOn: text('watched_on'),
+  /** Half-stars from 1 (½) through 10 (5). Null when this log has no rating. */
+  rating: integer('rating'),
+  body: text('body').notNull().default(''),
+  createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+});
+
 /** One row per user per movie — seen state is global across all lists. */
 export const userMovieStates = sqliteTable(
   'user_movie_states',
@@ -150,6 +164,19 @@ export const userRewatchableListens = sqliteTable(
     listenedAt: integer('listened_at', { mode: 'timestamp' }).notNull(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.movieId, table.episodeDate] })],
+);
+
+/** A streaming service this user says they have. Provider ids match TMDB. */
+export const userStreamingServices = sqliteTable(
+  'user_streaming_services',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    providerId: integer('provider_id').notNull(),
+    createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.providerId] })],
 );
 
 /** A Film Stax list the user chose to keep on their lists page. */

@@ -7,24 +7,21 @@ import { posterUrl, yearFromDate } from '../lib/tmdb';
 interface Props {
   movies: CreditMovie[];
   statuses: Map<number, MovieStatus>;
-  showUnseenOnly?: boolean;
+  removeWhenOn?: boolean;
+  emptyMessage?: string;
 }
 
-const { movies, statuses, showUnseenOnly = false } = Astro.props;
-
-const visible = showUnseenOnly
-  ? movies.filter((movie) => statuses.get(movie.id) !== 'seen')
-  : movies;
+const { movies, statuses, removeWhenOn = false, emptyMessage = 'No films found.' } = Astro.props;
 ---
 
 {
-  visible.length === 0 ? (
+  movies.length === 0 ? (
     <div class="empty-state">
-      <p>{showUnseenOnly ? 'You have seen everything here.' : 'No films found.'}</p>
+      <p>{emptyMessage}</p>
     </div>
   ) : (
     <ul class="filmography-list">
-      {visible.map((movie) => {
+      {movies.map((movie) => {
         const status = statuses.get(movie.id);
         const poster = posterUrl(movie.poster_path, 'w342');
         const year = yearFromDate(movie.release_date);
@@ -44,7 +41,7 @@ const visible = showUnseenOnly
               </div>
             </a>
             <div class="filmography-status">
-              <StatePill on={status === 'seen'} removeWhenOn={showUnseenOnly} />
+              <StatePill on={status === 'seen'} removeWhenOn={removeWhenOn} />
             </div>
           </li>
         );

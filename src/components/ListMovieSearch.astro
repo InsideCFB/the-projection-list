@@ -27,9 +27,19 @@ const seen = new Set(seenIds);
 
 <section class="list-section">
   <h2 class="section-title">Add a movie</h2>
-  <form class="inline-form" method="get">
-    <input class="search-input" type="search" name="q" value={query} placeholder="Search" aria-label="Search movies to add" />
-    <button class="button" type="submit">Search</button>
+  <form class="inline-form" method="get" data-suggest="movies" data-suggest-pick="fill">
+    <div class="suggest">
+      <input
+        class="search-input"
+        type="search"
+        name="q"
+        value={query}
+        placeholder="Search"
+        aria-label="Search movies to add"
+        autocomplete="off"
+      />
+      <div class="suggest-panel" hidden></div>
+    </div>
   </form>
 
   {

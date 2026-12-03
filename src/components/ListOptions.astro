@@ -1,0 +1,75 @@
+---
+import { listViewSearch, type ListView } from '../lib/list-view';
+
+interface Props {
+  path: string;
+  view: ListView;
+  extra?: Record<string, string>;
+}
+
+const { path, view, extra = {} } = Astro.props;
+const extraParams = new URLSearchParams(extra);
+
+function href(patch: Partial<ListView>): string {
+  return `${path}${listViewSearch(view, patch, extraParams)}`;
+}
+---
+
+<details class="options-menu">
+  <summary class="button button-secondary button-small">Options</summary>
+  <div class="options-panel">
+    {
+      Astro.slots.has('default') ? (
+        <div class="options-line">
+          <slot />
+        </div>
+      ) : null
+    }
+    <div class="options-line">
+      <span class="list-control-label">Seen</span>
+      <a class:list={['button button-secondary button-small', view.filter === 'all' && 'is-active']} href={href({ filter: 'all' })}>
+        All
+      </a>
+      <a
+        class:list={['button button-secondary button-small', view.filter === 'unseen' && 'is-active']}
+        href={href({ filter: 'unseen' })}
+      >
+        Not seen
+      </a>
+    </div>
+    <div class="options-line">
+      <span class="list-control-label">Stream</span>
+      <a class:list={['button button-secondary button-small', view.stream === 'all' && 'is-active']} href={href({ stream: 'all' })}>
+        All
+      </a>
+      <a
+        class:list={['button button-secondary button-small', view.stream === 'mine' && 'is-active']}
+        href={href({ stream: 'mine' })}
+      >
+        My services
+      </a>
+    </div>
+    <div class="options-line">
+      <span class="list-control-label">Sort</span>
+      <a class:list={['button button-secondary button-small', view.sort === 'newest' && 'is-active']} href={href({ sort: 'newest' })}>
+        Newest
+      </a>
+      <a class:list={['button button-secondary button-small', view.sort === 'oldest' && 'is-active']} href={href({ sort: 'oldest' })}>
+        Oldest
+      </a>
+      <a class:list={['button button-secondary button-small', view.sort === 'title' && 'is-active']} href={href({ sort: 'title' })}>
+        Title
+      </a>
+      {
+        view.filter === 'all' ? (
+          <a
+            class:list={['button button-secondary button-small', view.group === 'unseen' && 'is-active']}
+            href={href({ group: view.group === 'unseen' ? 'mixed' : 'unseen' })}
+          >
+            Unseen first
+          </a>
+        ) : null
+      }
+    </div>
+  </div>
+</details>

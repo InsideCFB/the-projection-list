@@ -1,0 +1,32 @@
+import type { APIRoute } from 'astro';
+import { addMovieLog, deleteMovieLog, parseRating, parseWatchDate } from '../../../../lib/diary';
+
+export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
+  if (!locals.user) return redirect('/login');
+
+  const movieId = Number(params.id);
+  const fallback = Number.isFinite(movieId) ? `/movie/${movieId}` : '/';
+  if (!Number.isFinite(movieId)) return redirect(fallback);
+
+  const form = await request.formData();
+  const action = String(form.get('action') ?? 'save');
+
+  if (action === 'delete') {
+    const entryId = String(form.get('entryId') ?? '');
+    if (entryId) await deleteMovieLog(locals.user.id, movieId, entryId);
+    return redirect(fallback);
+  }
+
+  const watchedRaw = String(form.get('watchedOn') ?? '').trim();
+  const ratingRaw = String(form.get('rating') ?? '').trim();
+  const body = String(form.get('body') ?? '');
+  const watchedOn = watchedRaw ? parseWatchDate(watchedRaw) : null;
+  const rating = ratingRaw ? parseRating(ratingRaw) : null;
+
+  if (watchedRaw && !watchedOn) return redirect(`${fallback}?diary=date`);
+  if (ratingRaw && rating === null) return redirect(`${fallback}?diary=rating`);
+  if (!watchedOn && rating === null && !body.trim()) return redirect(`${fallback}?diary=empty`);
+
+  await addMovieLog(locals.user.id, movieId, { watchedOn, rating, body });
+  return redirect(fallback);
+};

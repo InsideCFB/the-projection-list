@@ -3,20 +3,29 @@ import type { WatchOffer, WatchOffers } from '../lib/tmdb';
 
 interface Props {
   offers: WatchOffers | null;
+  yours?: Set<number>;
 }
 
-const { offers } = Astro.props;
+const { offers, yours = new Set<number>() } = Astro.props;
+
+type MarkedOffer = WatchOffer & { yours: boolean };
 
 type Row =
   | { label: string; text: string }
-  | { label: string; items: WatchOffer[] };
+  | { label: string; items: MarkedOffer[] };
+
+function mark(items: WatchOffer[], prioritize: boolean): MarkedOffer[] {
+  const marked = items.map((item) => ({ ...item, yours: prioritize && yours.has(item.providerId) }));
+  if (!prioritize) return marked;
+  return [...marked.filter((item) => item.yours), ...marked.filter((item) => !item.yours)];
+}
 
 const rows: Row[] = [];
 if (offers) {
   if (offers.theaters) rows.push({ label: 'Theaters', text: offers.theaters });
-  rows.push({ label: 'Rent', items: offers.rent });
-  rows.push({ label: 'Stream', items: offers.stream });
-  if (offers.buy.length > 0) rows.push({ label: 'Buy', items: offers.buy });
+  rows.push({ label: 'Rent', items: mark(offers.rent, false) });
+  rows.push({ label: 'Stream', items: mark(offers.stream, true) });
+  if (offers.buy.length > 0) rows.push({ label: 'Buy', items: mark(offers.buy, false) });
 }
 
 const hasAnything = rows.some((row) => ('text' in row ? true : row.items.length > 0));
@@ -34,9 +43,10 @@ const hasAnything = rows.some((row) => ('text' in row ? true : row.items.length 
           ) : row.items.length > 0 ? (
             <ul class="watch-providers">
               {row.items.map((provider) => (
-                <li>
+                <li class:list={[provider.yours && 'is-yours']}>
                   {provider.logoUrl ? <img src={provider.logoUrl} alt="" width="28" height="28" /> : null}
                   <span>{provider.name}</span>
+                  {provider.yours ? <span class="watch-yours">Yours</span> : null}
                 </li>
               ))}
             </ul>

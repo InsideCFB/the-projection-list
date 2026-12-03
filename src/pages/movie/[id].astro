@@ -2,8 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import MovieActions from '../../components/MovieActions.astro';
 import { getEditableLists } from '../../lib/lists';
+import MovieDiary from '../../components/MovieDiary.astro';
+import { getMovieLogs } from '../../lib/diary';
 import { getMovieStatus } from '../../lib/movie-status';
 import { formatRuntime, getMoviePage, posterUrl, yearFromDate } from '../../lib/tmdb';
+import { streamingMatchIds } from '../../lib/streaming-services';
+import { getUserStreamingServiceIds } from '../../lib/user-streaming';
 import { getWatchOffers } from '../../lib/watch';
 import WatchOffers from '../../components/WatchOffers.astro';
 
@@ -32,7 +36,18 @@ const backdrop = movie ? posterUrl(movie.backdrop_path, 'w1280') : null;
 const year = movie ? yearFromDate(movie.release_date) : null;
 const runtime = movie ? formatRuntime(movie.runtime) : null;
 const showDetails = Astro.url.searchParams.get('tab') === 'details';
-const watch = movie && showDetails ? await getWatchOffers(movie.id) : null;
+const diaryError = Astro.url.searchParams.get('diary');
+const logs = movie && user ? await getMovieLogs(user.id, movie.id) : [];
+let watch: Awaited<ReturnType<typeof getWatchOffers>> | null = null;
+let yours = new Set<number>();
+if (movie && showDetails) {
+  const [offers, selected] = await Promise.all([
+    getWatchOffers(movie.id),
+    user ? getUserStreamingServiceIds(user.id) : Promise.resolve(new Set<number>()),
+  ]);
+  watch = offers;
+  yours = streamingMatchIds(selected);
+}
 ---
 
 {
@@ -138,10 +153,18 @@ const watch = movie && showDetails ? await getWatchOffers(movie.id) : null;
                   </div>
                 )}
               </dl>
-              <WatchOffers offers={watch} />
-            ) : movie.overview ? (
-              <p class="detail-overview">{movie.overview}</p>
-            ) : null
+              <WatchOffers offers={watch} yours={yours} />
+            ) : (
+              <>
+                {movie.overview ? <p class="detail-overview">{movie.overview}</p> : null}
+                <MovieDiary
+                  movieId={movie.id}
+                  signedIn={Boolean(user)}
+                  logs={logs}
+                  error={diaryError}
+                />
+              </>
+            )
           }
 
         </div>

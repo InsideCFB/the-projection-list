@@ -1,0 +1,72 @@
+---
+import { IMAGE_BASE } from '../lib/tmdb';
+import { STREAMING_SERVICES } from '../lib/streaming-services';
+
+interface Props {
+  selectedIds: Set<number>;
+}
+
+const { selectedIds } = Astro.props;
+const selectedCount = STREAMING_SERVICES.filter((service) => selectedIds.has(service.id)).length;
+---
+
+<section class="list-section" aria-label="Streaming services">
+  <p class="streaming-count" data-streaming-count>
+    {selectedCount === 0 ? 'None selected' : `${selectedCount} selected`}
+  </p>
+  <ul class="streaming-grid">
+    {
+      STREAMING_SERVICES.map((service) => {
+        const on = selectedIds.has(service.id);
+        return (
+          <li>
+            <button
+              type="button"
+              class:list={['streaming-choice', on && 'is-on']}
+              data-streaming-choice
+              data-provider-id={service.id}
+              data-on={on ? 'true' : 'false'}
+              aria-pressed={on ? 'true' : 'false'}
+            >
+              <img src={`${IMAGE_BASE}/w92${service.logoPath}`} alt="" width="36" height="36" />
+              <span>{service.name}</span>
+            </button>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<script>
+  const count = document.querySelector('[data-streaming-count]');
+
+  function paintCount() {
+    if (!count) return;
+    const total = document.querySelectorAll('[data-streaming-choice].is-on').length;
+    count.textContent = total === 0 ? 'None selected' : `${total} selected`;
+  }
+
+  document.querySelectorAll('[data-streaming-choice]').forEach((button) => {
+    if (!(button instanceof HTMLButtonElement)) return;
+    button.addEventListener('click', async () => {
+      const providerId = Number(button.dataset.providerId);
+      const next = button.dataset.on !== 'true';
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/streaming', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ providerId, selected: next }),
+        });
+        if (!response.ok) return;
+        button.classList.toggle('is-on', next);
+        button.dataset.on = next ? 'true' : 'false';
+        button.setAttribute('aria-pressed', next ? 'true' : 'false');
+        paintCount();
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

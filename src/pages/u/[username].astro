@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getFollowing, getUserByUsername, isFollowing } from '../../lib/follows';
 import { getProfileLists } from '../../lib/lists';
+import { getUserStreamingServiceIds } from '../../lib/user-streaming';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
@@ -23,10 +24,11 @@ const profileError = isYou
         ? 'Use 3–20 letters, numbers, or underscores for the username.'
         : null
   : null;
-const [profileLists, followed, following] = await Promise.all([
+const [profileLists, followed, following, streamingIds] = await Promise.all([
   getProfileLists(profile.id, user.id, profile.displayName),
   isYou ? Promise.resolve(false) : isFollowing(user.id, profile.id),
   isYou ? getFollowing(user.id) : Promise.resolve([]),
+  isYou ? getUserStreamingServiceIds(user.id) : Promise.resolve(new Set<number>()),
 ]);
 ---
 
@@ -178,6 +180,23 @@ const [profileLists, followed, following] = await Promise.all([
             </ul>
           )
         }
+      </section>
+    ) : null
+  }
+
+  {
+    isYou ? (
+      <section class="list-section">
+        <div class="folder-grid">
+          <a href={`/u/${user.username}/streaming`} class="folder-card">
+            <span class="folder-label">Select streaming</span>
+            <span class="folder-meta">
+              {streamingIds.size === 0
+                ? 'None selected'
+                : `${streamingIds.size} selected`}
+            </span>
+          </a>
+        </div>
       </section>
     ) : null
   }

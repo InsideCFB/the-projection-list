@@ -110,6 +110,13 @@ CREATE TABLE IF NOT EXISTS movie_watch_offers (
   PRIMARY KEY (movie_id, region)
 );
 
+CREATE TABLE IF NOT EXISTS user_streaming_services (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  provider_id INTEGER NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, provider_id)
+);
+
 CREATE TABLE IF NOT EXISTS user_site_list_follows (
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   slug TEXT NOT NULL,
@@ -124,6 +131,21 @@ CREATE TABLE IF NOT EXISTS user_rewatchable_listens (
   listened_at INTEGER NOT NULL,
   PRIMARY KEY (user_id, movie_id, episode_date)
 );
+
+CREATE TABLE IF NOT EXISTS user_movie_entries (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  movie_id INTEGER NOT NULL,
+  watched_on TEXT,
+  rating INTEGER,
+  body TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  CHECK (rating IS NULL OR (rating >= 1 AND rating <= 10)),
+  CHECK (watched_on IS NOT NULL OR rating IS NOT NULL OR length(trim(body)) > 0)
+);
+
+CREATE INDEX IF NOT EXISTS user_movie_entries_user_movie
+  ON user_movie_entries (user_id, movie_id);
 
 CREATE TABLE IF NOT EXISTS best_picture_nominees (
   year INTEGER NOT NULL,

@@ -20,9 +20,11 @@ try {
   <section class="hero">
     <h1>Whats in your stax?</h1>
     <p>Search any title, open a movie page, and add it to your stack.</p>
-    <form class="search-form home-search" action="/search" method="get" role="search">
-      <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search" />
-      <button class="search-button" type="submit">Search</button>
+    <form class="search-form home-search" action="/search" method="get" role="search" data-suggest="all">
+      <div class="suggest">
+        <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search" autocomplete="off" />
+        <div class="suggest-panel" hidden></div>
+      </div>
     </form>
   </section>
 
