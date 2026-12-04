@@ -358,17 +358,42 @@ const onProfile =
         if (form instanceof HTMLFormElement) setupSuggest(form, index);
       });
 
-      document.querySelectorAll('details.seen-menu, details.options-menu, details.list-menu').forEach((menu) => {
-        if (!(menu instanceof HTMLDetailsElement)) return;
-        const panel = menu.querySelector(':scope > .seen-panel, :scope > .options-panel, :scope > .list-menu-panel');
-        if (!(panel instanceof HTMLElement)) return;
-        const syncMenu = () => {
-          panel.hidden = !menu.open;
-          if (menu.open) panel.style.removeProperty('display');
-          else panel.style.display = 'none';
-        };
-        menu.addEventListener('toggle', syncMenu);
-        syncMenu();
+      function popupPanel(menu: Element): HTMLElement | null {
+        const panel = menu.querySelector(':scope > [data-popup-panel]');
+        return panel instanceof HTMLElement ? panel : null;
+      }
+
+      function setPopup(menu: HTMLElement, open: boolean) {
+        menu.classList.toggle('is-open', open);
+        const button = menu.querySelector('[data-popup-button]');
+        if (button instanceof HTMLButtonElement) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        const panel = popupPanel(menu);
+        if (!panel) return;
+        panel.hidden = !open;
+      }
+
+      function closePopups(except: Element | null) {
+        document.querySelectorAll('[data-popup].is-open').forEach((menu) => {
+          if (menu !== except && menu instanceof HTMLElement) setPopup(menu, false);
+        });
+      }
+
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const button = target.closest('[data-popup-button]');
+        const menu = target.closest('[data-popup]');
+        if (button instanceof HTMLButtonElement && menu instanceof HTMLElement) {
+          const next = !menu.classList.contains('is-open');
+          closePopups(menu);
+          setPopup(menu, next);
+          return;
+        }
+        if (!menu) closePopups(null);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closePopups(null);
       });
     </script>
   </body>

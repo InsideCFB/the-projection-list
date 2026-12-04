@@ -15,9 +15,11 @@ function href(patch: Partial<ListView>): string {
 }
 ---
 
-<details class="options-menu">
-  <summary class="button button-secondary button-small">Options</summary>
-  <div class="options-panel">
+<div class="options-menu" data-popup>
+  <button type="button" class="button button-secondary button-small" data-popup-button aria-expanded="false">
+    Options
+  </button>
+  <div class="options-panel" data-popup-panel hidden>
     {
       Astro.slots.has('default') ? (
         <div class="options-line">
@@ -72,4 +74,4 @@ function href(patch: Partial<ListView>): string {
       }
     </div>
   </div>
-</details>
+</div>

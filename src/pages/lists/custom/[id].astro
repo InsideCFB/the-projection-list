@@ -322,9 +322,11 @@ if (query) optionsExtra.q = query;
                   {canEdit && <StatePill on={movie.status === 'seen'} removeWhenOn={view.filter === 'unseen'} />}
                   {
                     movie.people.length > 0 && (
-                      <details class="seen-menu">
-                        <summary class="button button-secondary button-small">Seen by</summary>
-                        <div class="seen-panel">
+                      <div class="seen-menu" data-popup>
+                        <button type="button" class="button button-secondary button-small" data-popup-button aria-expanded="false">
+                          Seen by
+                        </button>
+                        <div class="seen-panel" data-popup-panel hidden>
                           {movie.people.map((person) => (
                             <div class="seen-panel-row">
                               <span>{person.label}</span>
@@ -334,7 +336,7 @@ if (query) optionsExtra.q = query;
                             </div>
                           ))}
                         </div>
-                      </details>
+                      </div>
                     )
                   }
                 </div>
@@ -348,23 +350,3 @@ if (query) optionsExtra.q = query;
     )
   }
 </Layout>
-
-<script>
-  document.addEventListener('click', (event) => {
-    const target = event.target;
-    const inside = target instanceof Element ? target.closest('details.seen-menu') : null;
-    window.setTimeout(() => {
-      document.querySelectorAll('details.seen-menu').forEach((menu) => {
-        if (!(menu instanceof HTMLDetailsElement) || menu === inside) return;
-        menu.open = false;
-      });
-    }, 0);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    document.querySelectorAll('details.seen-menu').forEach((menu) => {
-      if (menu instanceof HTMLDetailsElement) menu.open = false;
-    });
-  });
-</script>

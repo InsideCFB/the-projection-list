@@ -1454,21 +1454,21 @@ button.star-slot {
   align-self: flex-start;
 }
 
-.list-menu > summary {
+.list-menu > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  list-style: none;
 }
 
-.list-menu > summary::-webkit-details-marker {
-  display: none;
-}
-
-.list-menu:not([open]) > .list-menu-panel,
+.list-menu-panel,
 .list-menu-panel[hidden] {
   display: none !important;
   visibility: hidden;
+}
+
+.list-menu.is-open > .list-menu-panel {
+  display: block !important;
+  visibility: visible;
 }
 
 .list-menu-panel {
@@ -1595,22 +1595,21 @@ button.star-slot {
   margin-top: 0.85rem;
 }
 
-.options-menu > summary {
+.options-menu > button {
   display: inline-flex;
   align-items: center;
   width: auto;
-  list-style: none;
-  cursor: pointer;
 }
 
-.options-menu > summary::-webkit-details-marker {
-  display: none;
-}
-
-.options-menu:not([open]) > .options-panel,
+.options-panel,
 .options-panel[hidden] {
   display: none !important;
   visibility: hidden;
+}
+
+.options-menu.is-open > .options-panel {
+  display: flex !important;
+  visibility: visible;
 }
 
 .options-panel {
@@ -1837,7 +1836,7 @@ button.star-slot {
   position: relative;
 }
 
-.seen-menu > summary {
+.seen-menu > button {
   position: relative;
   z-index: 7;
   width: auto;
@@ -1845,18 +1844,24 @@ button.star-slot {
   padding: 0.28rem 0.6rem;
   font-size: 0.78rem;
   line-height: 1.2;
-  list-style: none;
-  cursor: pointer;
 }
 
-.seen-menu > summary::-webkit-details-marker {
-  display: none;
-}
-
-.seen-menu:not([open]) > .seen-panel,
+.seen-panel,
 .seen-panel[hidden] {
   display: none !important;
   visibility: hidden;
+}
+
+.seen-menu.is-open > .seen-panel {
+  display: flex !important;
+  visibility: visible;
+}
+
+.hero:has(.is-open),
+.list-section:has(.is-open),
+.filmography-item:has(.is-open) {
+  position: relative;
+  z-index: 40;
 }
 
 .seen-panel {

@@ -168,9 +168,11 @@ const emptyMessage =
       films discussed on The Ringer’s Rewatchables podcast. Episodes about a TV series are left out.
     </p>
     <p><a href="/lists/site">← Site lists</a></p>
-    <details class="options-menu">
-      <summary class="button button-secondary button-small">Options</summary>
-      <div class="options-panel">
+    <div class="options-menu" data-popup>
+      <button type="button" class="button button-secondary button-small" data-popup-button aria-expanded="false">
+        Options
+      </button>
+      <div class="options-panel" data-popup-panel hidden>
         <div class="options-line">
           <SiteListFollow slug="rewatchables" following={following} />
         </div>
@@ -211,7 +213,7 @@ const emptyMessage =
           }
         </div>
       </div>
-    </details>
+    </div>
   </section>
 
   {
