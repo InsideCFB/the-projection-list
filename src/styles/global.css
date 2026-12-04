@@ -2348,3 +2348,62 @@ button.star-slot {
     font-size: 0.64rem;
   }
 }
+
+.page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.page-loading[hidden] {
+  display: none !important;
+}
+
+.page-loading-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #fff, transparent) left / 40% 100% no-repeat;
+  animation: page-loading-slide 1s linear infinite;
+}
+
+.page-loading-label {
+  position: fixed;
+  top: calc(0.7rem + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (min-width: 761px) {
+  .page-loading-label {
+    top: calc(3.5rem + env(safe-area-inset-top));
+  }
+}
+
+@keyframes page-loading-slide {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading-bar {
+    animation: none;
+    background: #fff;
+  }
+}

@@ -62,12 +62,14 @@ const label = kind === 'heard' ? (on ? 'Heard' : 'Not heard') : on ? 'Seen' : 'U
       button.dataset.pending = 'false';
 
       if (response.status === 401) {
+        document.dispatchEvent(new CustomEvent('app-loading'));
         window.location.href = '/login';
         return;
       }
       if (!response.ok) return;
 
       if (button.getAttribute('data-reload') === 'true') {
+        document.dispatchEvent(new CustomEvent('app-loading'));
         window.location.reload();
         return;
       }

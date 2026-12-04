@@ -13,8 +13,10 @@ const [pinned, results] = await Promise.all([
   getPinnedActors(user.id),
   query ? searchPeople(query) : Promise.resolve([]),
 ]);
-const counts = await seenCountsForPinned(user.id, pinned, getPersonActingMovies);
-const profilePaths = await getProfilePaths(pinned.map((person) => person.personId));
+const [counts, profilePaths] = await Promise.all([
+  seenCountsForPinned(user.id, pinned, getPersonActingMovies),
+  getProfilePaths(pinned.map((person) => person.personId)),
+]);
 ---
 
 <Layout title="Actors">

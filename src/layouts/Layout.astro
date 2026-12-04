@@ -38,6 +38,10 @@ const onProfile =
     <title>{pageTitle}</title>
   </head>
   <body>
+    <div class="page-loading" id="page-loading" hidden role="status" aria-live="polite">
+      <div class="page-loading-bar" aria-hidden="true"></div>
+      <p class="page-loading-label">Loading…</p>
+    </div>
     <div class="site-shell">
       <header class="site-header">
         <div class="container header-inner">
@@ -140,6 +144,50 @@ const onProfile =
       </nav>
     </div>
     <script>
+      const pageLoading = document.getElementById('page-loading');
+
+      function showPageLoading() {
+        if (pageLoading) pageLoading.hidden = false;
+      }
+
+      function hidePageLoading() {
+        if (pageLoading) pageLoading.hidden = true;
+      }
+
+      document.addEventListener('app-loading', showPageLoading);
+      document.addEventListener('app-loading-done', hidePageLoading);
+      window.addEventListener('pageshow', hidePageLoading);
+
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const anchor = target.closest('a');
+        if (!(anchor instanceof HTMLAnchorElement)) return;
+        if (anchor.target && anchor.target !== '_self') return;
+        if (anchor.hasAttribute('download')) return;
+        const raw = anchor.getAttribute('href');
+        if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:')) return;
+        let url: URL;
+        try {
+          url = new URL(anchor.href, window.location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+        showPageLoading();
+      });
+
+      document.addEventListener('submit', (event) => {
+        if (event.defaultPrevented) return;
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement)) return;
+        if (form.target && form.target !== '_self') return;
+        showPageLoading();
+      });
+
       const SAFE_HREF = /^\/(?:movie|lists\/directors|lists\/actors)\/\d+$/;
 
       function setupSuggest(form: HTMLFormElement, index: number) {
@@ -296,7 +344,10 @@ const onProfile =
             form.requestSubmit();
             return;
           }
-          if (row.href && SAFE_HREF.test(row.href)) window.location.assign(row.href);
+          if (row.href && SAFE_HREF.test(row.href)) {
+            showPageLoading();
+            window.location.assign(row.href);
+          }
         }
 
         input.addEventListener('input', () => {

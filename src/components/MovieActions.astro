@@ -79,18 +79,23 @@ const { movieId, user, status, lists } = Astro.props;
         const isActive = target === 'want' && button.classList.contains('is-active');
         const nextStatus = isActive ? null : target;
 
-        const response = await fetch(`/api/movies/${movieId}/status`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: nextStatus }),
-        });
+        document.dispatchEvent(new CustomEvent('app-loading'));
+        try {
+          const response = await fetch(`/api/movies/${movieId}/status`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: nextStatus }),
+          });
 
-        if (!response.ok) {
-          window.location.href = '/login';
-          return;
+          if (!response.ok) {
+            window.location.href = '/login';
+            return;
+          }
+
+          window.location.reload();
+        } catch {
+          document.dispatchEvent(new CustomEvent('app-loading-done'));
         }
-
-        window.location.reload();
       });
     });
 

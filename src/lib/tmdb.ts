@@ -328,8 +328,10 @@ const FILMOGRAPHY_CACHE_MS = 60 * 60 * 1000;
 
 const directedMoviesCache = new Map<number, { at: number; movies: CreditMovie[] }>();
 const actingMoviesCache = new Map<number, { at: number; movies: CreditMovie[] }>();
-const featureFilmCache = new Map<number, boolean>();
 const profilePathCache = new Map<number, string | null>();
+const creditsCache = new Map<number, { at: number; credits: PersonMovieCredits }>();
+const creditsInflight = new Map<number, Promise<PersonMovieCredits>>();
+const featureIdCache = new Map<string, { at: number; ids: Set<number> }>();
 
 export async function getPerson(id: number): Promise<PersonSummary & { biography: string }> {
   return tmdbFetch(`/person/${id}`);
@@ -373,49 +375,65 @@ function isNonPerformance(character: string | undefined): boolean {
   return /^(self|himself|herself)\b/i.test(value) || /archive footage/i.test(value);
 }
 
-async function mapPool<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const results = new Array<R>(items.length);
-  let next = 0;
-  async function worker() {
-    while (next < items.length) {
-      const index = next++;
-      results[index] = await fn(items[index]);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, () => worker()));
-  return results;
+async function getPersonMovieCredits(personId: number): Promise<PersonMovieCredits> {
+  const cached = creditsCache.get(personId);
+  if (cached && Date.now() - cached.at < FILMOGRAPHY_CACHE_MS) return cached.credits;
+
+  const existing = creditsInflight.get(personId);
+  if (existing) return existing;
+
+  const pending = tmdbFetch<PersonMovieCredits>(`/person/${personId}/movie_credits`)
+    .then((credits) => {
+      creditsCache.set(personId, { at: Date.now(), credits });
+      creditsInflight.delete(personId);
+      return credits;
+    })
+    .catch((error: unknown) => {
+      creditsInflight.delete(personId);
+      throw error;
+    });
+  creditsInflight.set(personId, pending);
+  return pending;
 }
 
-async function isFeatureFilm(movieId: number): Promise<boolean> {
-  const cached = featureFilmCache.get(movieId);
-  if (cached !== undefined) return cached;
+/** Feature-length movies for this person, without asking about each title one by one. */
+async function discoverFeatureIds(personId: number, role: 'cast' | 'crew'): Promise<Set<number>> {
+  const cacheKey = `${role}:${personId}`;
+  const cached = featureIdCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < FILMOGRAPHY_CACHE_MS) return cached.ids;
 
-  try {
-    const movie = await getMovie(movieId);
-    const runtime = movie.runtime ?? 0;
-    const isTvMovie = movie.genres.some((genre) => genre.id === TV_MOVIE_GENRE_ID);
-    const feature = runtime >= MIN_FEATURE_RUNTIME && !isTvMovie;
-    featureFilmCache.set(movieId, feature);
-    return feature;
-  } catch {
-    return true;
-  }
+  const params: Record<string, string> = {
+    [role === 'cast' ? 'with_cast' : 'with_crew']: String(personId),
+    'with_runtime.gte': String(MIN_FEATURE_RUNTIME),
+    without_genres: String(TV_MOVIE_GENRE_ID),
+    include_adult: 'true',
+    sort_by: 'primary_release_date.desc',
+  };
+  const first = await tmdbFetch<PaginatedMovies>('/discover/movie', { ...params, page: '1' });
+  const totalPages = Math.min(Math.max(first.total_pages || 1, 1), 15);
+  const rest =
+    totalPages > 1
+      ? await Promise.all(
+          Array.from({ length: totalPages - 1 }, (_, index) =>
+            tmdbFetch<PaginatedMovies>('/discover/movie', { ...params, page: String(index + 2) }),
+          ),
+        )
+      : [];
+  const ids = new Set([first, ...rest].flatMap((page) => page.results.map((movie) => movie.id)));
+  featureIdCache.set(cacheKey, { at: Date.now(), ids });
+  return ids;
 }
 
-async function featureFilmCredits(credits: PersonCredit[], acting = false): Promise<CreditMovie[]> {
+function selectCreditMovies(credits: PersonCredit[], featureIds: Set<number>, acting = false): CreditMovie[] {
   const unique = new Map<number, PersonCredit>();
   for (const credit of credits) {
     if (credit.video) continue;
     if (acting && isNonPerformance(credit.character)) continue;
+    if (!featureIds.has(credit.id)) continue;
     if (!unique.has(credit.id)) unique.set(credit.id, credit);
   }
 
-  const movies = (
-    await mapPool([...unique.values()], 8, async (credit) =>
-      (await isFeatureFilm(credit.id)) ? toCreditMovie(credit) : null,
-    )
-  ).filter((movie): movie is CreditMovie => movie !== null);
-
+  const movies = [...unique.values()].map(toCreditMovie);
   movies.sort((a, b) => (b.release_date || '').localeCompare(a.release_date || ''));
   return movies;
 }
@@ -433,8 +451,14 @@ export async function getPersonDirectedMovies(personId: number): Promise<CreditM
   const cached = cachedFilmography(directedMoviesCache, personId);
   if (cached) return cached;
 
-  const credits = await tmdbFetch<PersonMovieCredits>(`/person/${personId}/movie_credits`);
-  const movies = await featureFilmCredits(credits.crew.filter((credit) => credit.job === 'Director'));
+  const [credits, featureIds] = await Promise.all([
+    getPersonMovieCredits(personId),
+    discoverFeatureIds(personId, 'crew'),
+  ]);
+  const movies = selectCreditMovies(
+    credits.crew.filter((credit) => credit.job === 'Director'),
+    featureIds,
+  );
   directedMoviesCache.set(personId, { at: Date.now(), movies });
   return movies;
 }
@@ -443,8 +467,11 @@ export async function getPersonActingMovies(personId: number): Promise<CreditMov
   const cached = cachedFilmography(actingMoviesCache, personId);
   if (cached) return cached;
 
-  const credits = await tmdbFetch<PersonMovieCredits>(`/person/${personId}/movie_credits`);
-  const movies = await featureFilmCredits(credits.cast, true);
+  const [credits, featureIds] = await Promise.all([
+    getPersonMovieCredits(personId),
+    discoverFeatureIds(personId, 'cast'),
+  ]);
+  const movies = selectCreditMovies(credits.cast, featureIds, true);
   actingMoviesCache.set(personId, { at: Date.now(), movies });
   return movies;
 }

@@ -16,10 +16,12 @@ const [pinned, results] = await Promise.all([
 ]);
 const pinnedIds = new Set(pinned.map((row) => row.personId));
 const unpinnedFeatured = FEATURED_DIRECTORS.filter((director) => !pinnedIds.has(director.id));
-const counts = await seenCountsForPinned(user.id, pinned, getPersonDirectedMovies);
-const profilePaths = await getProfilePaths([
-  ...pinned.map((person) => person.personId),
-  ...unpinnedFeatured.map((director) => director.id),
+const [counts, profilePaths] = await Promise.all([
+  seenCountsForPinned(user.id, pinned, getPersonDirectedMovies),
+  getProfilePaths([
+    ...pinned.map((person) => person.personId),
+    ...unpinnedFeatured.map((director) => director.id),
+  ]),
 ]);
 ---
 
