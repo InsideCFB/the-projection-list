@@ -56,6 +56,38 @@ export async function getUserByUsername(username: string): Promise<PublicUser | 
   return rows[0] ?? null;
 }
 
+export async function getFollowers(userId: string): Promise<PublicUser[]> {
+  await ensureDatabase();
+  return db
+    .select({
+      id: users.id,
+      username: users.username,
+      displayName: users.displayName,
+      firstName: users.firstName,
+      lastName: users.lastName,
+    })
+    .from(userFollows)
+    .innerJoin(users, eq(userFollows.followerId, users.id))
+    .where(eq(userFollows.followingId, userId))
+    .orderBy(asc(users.displayName));
+}
+
+export async function getFollowCounts(userId: string): Promise<{ following: number; followers: number }> {
+  await ensureDatabase();
+  const [followingRow] = await db
+    .select({ total: sql<number>`count(*)` })
+    .from(userFollows)
+    .where(eq(userFollows.followerId, userId));
+  const [followersRow] = await db
+    .select({ total: sql<number>`count(*)` })
+    .from(userFollows)
+    .where(eq(userFollows.followingId, userId));
+  return {
+    following: Number(followingRow?.total ?? 0),
+    followers: Number(followersRow?.total ?? 0),
+  };
+}
+
 export async function getFollowing(userId: string): Promise<PublicUser[]> {
   await ensureDatabase();
   return db

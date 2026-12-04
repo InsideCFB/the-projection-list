@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getFollowing, getUserByUsername, isFollowing } from '../../lib/follows';
+import { getFollowCounts, getUserByUsername, isFollowing } from '../../lib/follows';
 import { getProfileLists } from '../../lib/lists';
 import { getUserStreamingServiceIds } from '../../lib/user-streaming';
 
@@ -24,10 +24,10 @@ const profileError = isYou
         ? 'Use 3–20 letters, numbers, or underscores for the username.'
         : null
   : null;
-const [profileLists, followed, following, streamingIds] = await Promise.all([
+const [profileLists, followed, followCounts, streamingIds] = await Promise.all([
   getProfileLists(profile.id, user.id, profile.displayName),
   isYou ? Promise.resolve(false) : isFollowing(user.id, profile.id),
-  isYou ? getFollowing(user.id) : Promise.resolve([]),
+  isYou ? getFollowCounts(user.id) : Promise.resolve({ following: 0, followers: 0 }),
   isYou ? getUserStreamingServiceIds(user.id) : Promise.resolve(new Set<number>()),
 ]);
 ---
@@ -84,6 +84,20 @@ const [profileLists, followed, following, streamingIds] = await Promise.all([
       ) : (
         <>
           <p>@{profile.username}</p>
+          {
+            isYou ? (
+              <div class="profile-stats">
+                <a class="profile-stat" href={`/u/${user.username}/following`}>
+                  <span class="profile-stat-count">{followCounts.following}</span>
+                  Following
+                </a>
+                <a class="profile-stat" href={`/u/${user.username}/followers`}>
+                  <span class="profile-stat-count">{followCounts.followers}</span>
+                  Followers
+                </a>
+              </div>
+            ) : null
+          }
           {
             isYou ? (
               <dl class="profile-details">
@@ -155,35 +169,6 @@ const [profileLists, followed, following, streamingIds] = await Promise.all([
       )
     }
   </section>
-
-  {
-    isYou ? (
-      <section class="list-section">
-        <div class="section-header">
-          <h2 class="section-title">Following</h2>
-          <a href="/people">Find someone</a>
-        </div>
-        {
-          following.length === 0 ? (
-            <div class="empty-state">
-              <p>You are not following anyone yet.</p>
-            </div>
-          ) : (
-            <ul class="member-list">
-              {following.map((person) => (
-                <li class="member-row">
-                  <a href={`/u/${person.username}`}>
-                    <span class="folder-label">{person.displayName}</span>
-                    <span class="folder-meta">@{person.username}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
-      </section>
-    ) : null
-  }
 
   {
     isYou ? (

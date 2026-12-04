@@ -1,0 +1,43 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getFollowing, getUserByUsername } from '../../../lib/follows';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const username = Astro.params.username?.trim().toLowerCase() ?? '';
+const profile = username ? await getUserByUsername(username) : null;
+if (!profile || profile.id !== user.id) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const people = await getFollowing(user.id);
+---
+
+<Layout title="Following">
+  <section class="hero">
+    <h1>Following</h1>
+    <p>{people.length === 1 ? '1 person' : `${people.length} people`}</p>
+    <p><a href={`/u/${user.username}`}>← Your profile</a></p>
+    <p><a href="/people">Find someone</a></p>
+  </section>
+
+  {
+    people.length === 0 ? (
+      <div class="empty-state">
+        <p>You are not following anyone yet.</p>
+      </div>
+    ) : (
+      <ul class="member-list">
+        {people.map((person) => (
+          <li class="member-row">
+            <a href={`/u/${person.username}`}>
+              <span class="folder-label">{person.displayName}</span>
+              <span class="folder-meta">@{person.username}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Layout>

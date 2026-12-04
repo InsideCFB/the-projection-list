@@ -16,7 +16,7 @@ const user = Astro.locals.user;
 const profilePath = user ? `/u/${user.username}` : '';
 const onProfile =
   Boolean(profilePath) &&
-  (Astro.url.pathname === profilePath || Astro.url.pathname === `${profilePath}/streaming`);
+  (Astro.url.pathname === profilePath || Astro.url.pathname.startsWith(`${profilePath}/`));
 ---
 
 <!doctype html>
@@ -356,6 +356,19 @@ const onProfile =
 
       document.querySelectorAll('[data-suggest]').forEach((form, index) => {
         if (form instanceof HTMLFormElement) setupSuggest(form, index);
+      });
+
+      document.querySelectorAll('details.seen-menu, details.options-menu, details.list-menu').forEach((menu) => {
+        if (!(menu instanceof HTMLDetailsElement)) return;
+        const panel = menu.querySelector(':scope > .seen-panel, :scope > .options-panel, :scope > .list-menu-panel');
+        if (!(panel instanceof HTMLElement)) return;
+        const syncMenu = () => {
+          panel.hidden = !menu.open;
+          if (menu.open) panel.style.removeProperty('display');
+          else panel.style.display = 'none';
+        };
+        menu.addEventListener('toggle', syncMenu);
+        syncMenu();
       });
     </script>
   </body>
