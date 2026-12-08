@@ -1,5 +1,4 @@
 ---
-import StatePill from './StatePill.astro';
 import type { User } from '../lib/db/schema';
 import type { MovieStatus } from '../lib/db/schema';
 
@@ -13,9 +12,16 @@ interface Props {
   user: User | null;
   status: MovieStatus | null;
   lists: ListOption[];
+  trailer: { name: string; url: string } | null;
 }
 
-const { movieId, user, status, lists } = Astro.props;
+const { movieId, user, status, lists, trailer } = Astro.props;
+const statusLabel = status === 'seen' ? 'Seen' : status === 'want' ? 'Watchlist' : 'Unseen';
+const choices = [
+  { value: 'want', label: 'Watchlist' },
+  { value: 'seen', label: 'Seen' },
+  ...(status ? [{ value: '', label: 'Not seen' }] : []),
+];
 ---
 
 <div class="movie-actions" data-movie-actions data-movie-id={movieId}>
@@ -24,21 +30,54 @@ const { movieId, user, status, lists } = Astro.props;
       <p class="movie-actions-note">
         <a href="/login">Sign in</a> to track seen status and save lists.
       </p>
-    ) : (
-      <>
-        <div class="movie-actions-row">
-          <StatePill on={status === 'seen'} reload />
-          <button
-            type="button"
-            class:list={['button button-secondary', status === 'want' && 'is-active']}
-            data-status-btn="want"
-          >
-            {status === 'want' ? 'On watchlist' : 'Want to watch'}
-          </button>
-          {
+    ) : null
+  }
+  {
+    user || trailer ? (
+      <div class="movie-actions-row">
+        {
+          trailer ? (
+            <a
+              class="button button-secondary button-small"
+              href={trailer.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Trailer: ${trailer.name}`}
+            >
+              Trailer
+            </a>
+          ) : null
+        }
+        {
+          user ? (
+            <div class="list-menu status-menu" data-popup>
+              <button
+                type="button"
+                class:list={['button', 'button-secondary', 'button-small', status === 'seen' && 'is-on']}
+                data-popup-button
+                aria-expanded="false"
+              >
+                {statusLabel}
+              </button>
+              <div class="list-menu-panel" data-popup-panel hidden>
+                {choices.map((choice) => (
+                  <button
+                    type="button"
+                    class:list={[choice.value === (status ?? '') && 'is-current']}
+                    data-status-choice={choice.value}
+                  >
+                    {choice.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null
+        }
+        {
+          user ? (
             lists.length > 0 ? (
-              <div class="list-menu" data-popup>
-                <button type="button" class="button button-secondary" data-popup-button aria-expanded="false">
+              <div class="list-menu align-end" data-popup>
+                <button type="button" class="button button-secondary button-small" data-popup-button aria-expanded="false">
                   Add to list
                 </button>
                 <div class="list-menu-panel" data-popup-panel hidden>
@@ -50,19 +89,13 @@ const { movieId, user, status, lists } = Astro.props;
                   ))}
                 </div>
               </div>
-            ) : null
-          }
-        </div>
-
-        {
-          lists.length === 0 ? (
-            <p class="movie-actions-note">
-              <a href="/lists">Create a list</a> to save this movie.
-            </p>
+            ) : (
+              <a class="button button-secondary button-small" href="/lists">Add to list</a>
+            )
           ) : null
         }
-      </>
-    )
+      </div>
+    ) : null
   }
 </div>
 
@@ -73,11 +106,10 @@ const { movieId, user, status, lists } = Astro.props;
   } else {
     const movieId = Number(root.getAttribute('data-movie-id'));
 
-    root.querySelectorAll('[data-status-btn]').forEach((button) => {
+    root.querySelectorAll('[data-status-choice]').forEach((button) => {
       button.addEventListener('click', async () => {
-        const target = button.getAttribute('data-status-btn');
-        const isActive = target === 'want' && button.classList.contains('is-active');
-        const nextStatus = isActive ? null : target;
+        const choice = button.getAttribute('data-status-choice');
+        const nextStatus = choice === 'seen' || choice === 'want' ? choice : null;
 
         document.dispatchEvent(new CustomEvent('app-loading'));
         try {

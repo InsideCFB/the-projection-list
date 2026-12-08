@@ -1,0 +1,115 @@
+---
+import { formatReleaseHeading, getWeekdayLabels, type CalendarDay } from '../lib/calendar';
+import { posterUrl } from '../lib/tmdb';
+
+interface WatchItem {
+  id: string;
+  title: string;
+  movieId: number;
+  posterPath: string | null;
+}
+
+interface Props {
+  days: CalendarDay[];
+  byDate: Map<string, WatchItem[]>;
+}
+
+const { days, byDate } = Astro.props;
+const weekdayLabels = getWeekdayLabels();
+---
+
+<div class="release-calendar" role="grid" aria-label="Watch calendar">
+  <div class="calendar-weekdays" role="row">
+    {weekdayLabels.map((label) => <div class="calendar-weekday" role="columnheader">{label}</div>)}
+  </div>
+  <div class="calendar-grid">
+    {
+      days.map((day) => {
+        const watches = byDate.get(day.iso) ?? [];
+        const hiddenCount = Math.max(0, watches.length - 2);
+        const visible = watches.slice(0, 2);
+        const headingId = `watch-day-${day.iso}`;
+        return (
+          <div
+            class:list={[
+              'calendar-day',
+              !day.inMonth && 'calendar-day--muted',
+              day.isToday && 'calendar-day--today',
+              watches.length > 0 && 'calendar-day--has-watches',
+            ]}
+            role="gridcell"
+          >
+            <div class="calendar-day-header">
+              <span class="calendar-day-number">{day.day}</span>
+              {watches.length > 0 ? <span class="calendar-day-count">{watches.length}</span> : null}
+            </div>
+            <div class="calendar-day-events">
+              {visible.map((watch) => (
+                <a href={`/movie/${watch.movieId}`} class="calendar-event" title={watch.title}>
+                  {watch.title}
+                </a>
+              ))}
+              {hiddenCount > 0 ? <span class="calendar-event calendar-event--more">+{hiddenCount} more</span> : null}
+            </div>
+            {
+              watches.length > 0 ? (
+                <button
+                  type="button"
+                  class="calendar-day-open"
+                  aria-haspopup="dialog"
+                  aria-label={`${formatReleaseHeading(day.iso)}, ${watches.length} ${watches.length === 1 ? 'movie' : 'movies'}`}
+                />
+              ) : null
+            }
+            {
+              watches.length > 0 ? (
+                <dialog class="calendar-day-dialog" aria-labelledby={headingId}>
+                  <div class="calendar-day-dialog-panel">
+                    <div class="calendar-day-dialog-head">
+                      <h2 id={headingId}>{formatReleaseHeading(day.iso)}</h2>
+                      <form method="dialog">
+                        <button type="submit" class="button button-secondary calendar-day-dialog-close">
+                          Close
+                        </button>
+                      </form>
+                    </div>
+                    <ul class="calendar-day-dialog-list">
+                      {watches.map((watch) => {
+                        const poster = posterUrl(watch.posterPath, 'w342');
+                        return (
+                          <li>
+                            <a href={`/movie/${watch.movieId}`} class="calendar-day-dialog-movie">
+                              <span class="calendar-day-dialog-poster">
+                                {poster ? <img src={poster} alt="" width="48" height="72" /> : null}
+                              </span>
+                              <span class="calendar-day-dialog-title">{watch.title}</span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </dialog>
+              ) : null
+            }
+          </div>
+        );
+      })
+    }
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.calendar-day-open').forEach((button) => {
+    button.addEventListener('click', () => {
+      const dialog = button.parentElement?.querySelector('.calendar-day-dialog');
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll('.calendar-day-dialog').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>

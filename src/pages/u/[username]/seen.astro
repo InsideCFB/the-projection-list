@@ -1,0 +1,63 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StatePill from '../../../components/StatePill.astro';
+import { getSeenMovies } from '../../../lib/activity';
+import { getUserByUsername } from '../../../lib/follows';
+import { posterUrl, yearFromDate } from '../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const username = Astro.params.username?.trim().toLowerCase() ?? '';
+const profile = username ? await getUserByUsername(username) : null;
+if (!profile || profile.id !== user.id) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const movies = await getSeenMovies(user.id);
+---
+
+<Layout title="Seen">
+  <section class="hero">
+    <h1>Seen</h1>
+    <p>
+      {movies.length === 1 ? '1 movie marked seen.' : `${movies.length} movies marked seen.`}
+    </p>
+    <p><a href={`/u/${user.username}`}>← Profile</a></p>
+  </section>
+
+  {
+    movies.length === 0 ? (
+      <div class="empty-state">
+        <p>No movies marked seen yet.</p>
+      </div>
+    ) : (
+      <ul class="filmography-list">
+        {movies.map((movie) => {
+          const poster = posterUrl(movie.posterPath, 'w342');
+          const year = yearFromDate(movie.releaseDate);
+          return (
+            <li class="filmography-item" data-movie-id={movie.id}>
+              <a href={`/movie/${movie.id}`} class="filmography-link">
+                <div class="filmography-poster">
+                  {poster ? (
+                    <img src={poster} alt="" loading="lazy" width="342" height="513" />
+                  ) : (
+                    <div class="poster-placeholder">No poster</div>
+                  )}
+                </div>
+                <div class="filmography-copy">
+                  <h3>{movie.title}</h3>
+                  <p>{year ?? 'TBA'}</p>
+                </div>
+              </a>
+              <div class="filmography-status">
+                <StatePill on reload />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</Layout>

@@ -1,0 +1,27 @@
+---
+import ActivityList from '../../../components/ActivityList.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { getReviewEntries } from '../../../lib/activity';
+import { getUserByUsername } from '../../../lib/follows';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const username = Astro.params.username?.trim().toLowerCase() ?? '';
+const profile = username ? await getUserByUsername(username) : null;
+if (!profile || profile.id !== user.id) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const entries = await getReviewEntries(user.id);
+---
+
+<Layout title="Reviews">
+  <section class="hero">
+    <h1>Reviews</h1>
+    <p>Movies you wrote about.</p>
+    <p><a href={`/u/${user.username}`}>← Profile</a></p>
+  </section>
+
+  <ActivityList entries={entries} emptyMessage="No reviews yet." />
+</Layout>

@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getActivityCounts } from '../../lib/activity';
 import { getFollowCounts, getUserByUsername, isFollowing } from '../../lib/follows';
-import { getProfileLists } from '../../lib/lists';
+import { getEditableLists, getProfileLists } from '../../lib/lists';
 import { getUserStreamingServiceIds } from '../../lib/user-streaming';
 
 const user = Astro.locals.user;
@@ -24,12 +25,21 @@ const profileError = isYou
         ? 'Use 3–20 letters, numbers, or underscores for the username.'
         : null
   : null;
-const [profileLists, followed, followCounts, streamingIds] = await Promise.all([
-  getProfileLists(profile.id, user.id, profile.displayName),
+const [profileLists, yourLists, followed, followCounts, streamingIds, activity] = await Promise.all([
+  isYou ? Promise.resolve([]) : getProfileLists(profile.id, user.id, profile.displayName),
+  isYou ? getEditableLists(user.id) : Promise.resolve([]),
   isYou ? Promise.resolve(false) : isFollowing(user.id, profile.id),
   isYou ? getFollowCounts(user.id) : Promise.resolve({ following: 0, followers: 0 }),
   isYou ? getUserStreamingServiceIds(user.id) : Promise.resolve(new Set<number>()),
+  isYou
+    ? getActivityCounts(user.id)
+    : Promise.resolve({ seen: 0, rated: 0, reviews: 0, watches: 0 }),
 ]);
+const listCount = yourLists.length;
+
+function tally(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
 ---
 
 <Layout title={profile.displayName}>
@@ -86,34 +96,18 @@ const [profileLists, followed, followCounts, streamingIds] = await Promise.all([
           <p>@{profile.username}</p>
           {
             isYou ? (
-              <div class="profile-stats">
-                <a class="profile-stat" href={`/u/${user.username}/following`}>
-                  <span class="profile-stat-count">{followCounts.following}</span>
-                  Following
-                </a>
-                <a class="profile-stat" href={`/u/${user.username}/followers`}>
-                  <span class="profile-stat-count">{followCounts.followers}</span>
-                  Followers
-                </a>
-              </div>
-            ) : null
-          }
-          {
-            isYou ? (
-              <dl class="profile-details">
-                <div>
-                  <dt>First name</dt>
-                  <dd>{profile.firstName || 'Not set'}</dd>
+              <>
+                <div class="profile-stats">
+                  <a class="profile-stat" href={`/u/${user.username}/following`}>
+                    <span class="profile-stat-count">{followCounts.following}</span>
+                    Following
+                  </a>
+                  <a class="profile-stat" href={`/u/${user.username}/followers`}>
+                    <span class="profile-stat-count">{followCounts.followers}</span>
+                    Followers
+                  </a>
                 </div>
-                <div>
-                  <dt>Last name</dt>
-                  <dd>{profile.lastName || 'Not set'}</dd>
-                </div>
-                <div>
-                  <dt>Email</dt>
-                  <dd>{user.email}</dd>
-                </div>
-              </dl>
+              </>
             ) : (
               <form method="post" action="/api/follows" class="inline-form">
                 <input type="hidden" name="userId" value={profile.id} />
@@ -124,56 +118,65 @@ const [profileLists, followed, followCounts, streamingIds] = await Promise.all([
               </form>
             )
           }
-          {
-            isYou ? (
-              <div class="inline-form">
-                <a class="button" href={`/u/${user.username}?edit=1`}>Edit profile</a>
-                {user.isAdmin ? <a class="button button-secondary" href="/admin">Admin</a> : null}
-              </div>
-            ) : null
-          }
-          {
-            isYou ? (
-              <form method="post" action="/api/auth/logout" class="inline-form">
-                <button class="button button-secondary" type="submit">Sign out</button>
-              </form>
-            ) : null
-          }
         </>
       )
     }
   </section>
 
-  <section class="list-section">
-    <div class="section-header">
-      <h2 class="section-title">Lists</h2>
-    </div>
-    {
-      profileLists.length === 0 ? (
-        <div class="empty-state">
-          <p>{isYou ? 'You have no lists yet.' : 'No public lists.'}</p>
+  {
+    !isYou ? (
+      <section class="list-section">
+        <div class="section-header">
+          <h2 class="section-title">Lists</h2>
         </div>
-      ) : (
-        <div class="folder-grid">
-          {profileLists.map((list) => (
-            <a href={`/lists/custom/${list.id}`} class="folder-card">
-              <span class="folder-label">{list.name}</span>
-              <span class="folder-meta">
-                {list.seen} / {list.total} seen
-                {list.visibility === 'public' ? ' · Public' : ' · Private'}
-                {list.collaborators.length > 0 ? ` · with ${list.collaborators.join(', ')}` : ''}
-              </span>
-            </a>
-          ))}
-        </div>
-      )
-    }
-  </section>
+        {
+          profileLists.length === 0 ? (
+            <div class="empty-state">
+              <p>No public lists.</p>
+            </div>
+          ) : (
+            <div class="folder-grid">
+              {profileLists.map((list) => (
+                <a href={`/lists/custom/${list.id}`} class="folder-card">
+                  <span class="folder-label">{list.name}</span>
+                  <span class="folder-meta">
+                    {list.seen} / {list.total} seen
+                    {list.visibility === 'public' ? ' · Public' : ' · Private'}
+                    {list.collaborators.length > 0 ? ` · with ${list.collaborators.join(', ')}` : ''}
+                  </span>
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </section>
+    ) : null
+  }
 
   {
     isYou ? (
       <section class="list-section">
-        <div class="folder-grid">
+        <div class="folder-grid profile-shortcuts">
+          <a href="/lists" class="folder-card">
+            <span class="folder-label">Lists</span>
+            <span class="folder-meta">{tally(listCount, 'list', 'lists')}</span>
+          </a>
+          <a href={`/u/${user.username}/seen`} class="folder-card">
+            <span class="folder-label">Seen</span>
+            <span class="folder-meta">{tally(activity.seen, 'movie', 'movies')}</span>
+          </a>
+          <a href={`/u/${user.username}/rated`} class="folder-card">
+            <span class="folder-label">Rated</span>
+            <span class="folder-meta">{tally(activity.rated, 'rating', 'ratings')}</span>
+          </a>
+          <a href={`/u/${user.username}/reviews`} class="folder-card">
+            <span class="folder-label">Reviews</span>
+            <span class="folder-meta">{tally(activity.reviews, 'review', 'reviews')}</span>
+          </a>
+          <a href={`/u/${user.username}/log`} class="folder-card">
+            <span class="folder-label">Log</span>
+            <span class="folder-meta">{tally(activity.watches, 'watch', 'watches')}</span>
+          </a>
           <a href={`/u/${user.username}/streaming`} class="folder-card">
             <span class="folder-label">Select streaming</span>
             <span class="folder-meta">
@@ -184,6 +187,18 @@ const [profileLists, followed, followCounts, streamingIds] = await Promise.all([
           </a>
         </div>
       </section>
+    ) : null
+  }
+
+  {
+    isYou && !editing ? (
+      <div class="profile-actions">
+        <a class="button" href={`/u/${user.username}?edit=1`}>Edit profile</a>
+        {user.isAdmin ? <a class="button button-secondary" href="/admin">Admin</a> : null}
+        <form method="post" action="/api/auth/logout">
+          <button class="button button-secondary" type="submit">Sign out</button>
+        </form>
+      </div>
     ) : null
   }
 </Layout>

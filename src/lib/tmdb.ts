@@ -111,11 +111,38 @@ export async function getMovie(id: number): Promise<MovieDetails> {
   return tmdbFetch<MovieDetails>(`/movie/${id}`);
 }
 
+export type MovieVideo = {
+  id: string;
+  name: string;
+  type: 'Trailer' | 'Teaser' | 'Clip';
+  url: string;
+  thumbnail: string;
+  publishedAt: string;
+};
+
 export type MoviePage = MovieDetails & {
   directors: { id: number; name: string }[];
   cast: { id: number; name: string; character: string }[];
   studios: string[];
   countries: string[];
+  /** Official YouTube trailer chosen for the top-of-page link. */
+  trailer: MovieVideo | null;
+  videos: {
+    trailers: MovieVideo[];
+    teasers: MovieVideo[];
+    clips: MovieVideo[];
+  };
+};
+
+type TmdbVideo = {
+  id?: string;
+  key?: string;
+  name?: string;
+  site?: string;
+  type?: string;
+  official?: boolean;
+  iso_639_1?: string | null;
+  published_at?: string;
 };
 
 type MoviePageResponse = MovieDetails & {
@@ -125,10 +152,112 @@ type MoviePageResponse = MovieDetails & {
     cast: { id: number; name: string; character?: string; order?: number }[];
     crew: { id: number; name: string; job: string }[];
   };
+  videos?: { results?: TmdbVideo[] };
 };
 
+function trailerScore(video: TmdbVideo): number {
+  const name = video.name?.trim() ?? '';
+  const lower = name.toLowerCase();
+  let score = 100;
+  if (video.official) score += 40;
+  const language = video.iso_639_1 ?? '';
+  if (language === 'en' || language === '') score += 20;
+  if (/review|interview|oscar|bafta|anniversary|4k|blu-ray|black\s*&?\s*white|\bb&w\b|tv spot|press conference/i.test(lower)) {
+    score -= 80;
+  }
+  if (/\bteaser\b/i.test(lower)) score -= 30;
+  if (/^official trailer$/i.test(name)) score += 80;
+  else if (/official trailer/i.test(lower)) score += 35;
+  if (/main trailer/i.test(lower)) score += 45;
+  if (/theatrical trailer/i.test(lower)) score += 25;
+  if (/^trailer$/i.test(name)) score += 20;
+  return score;
+}
+
+const REAL_TEASER_NAME = /\b(teaser|trailer|super bowl|big game|first look|reveal)\b/i;
+const PROMO_TEASER_NAME =
+  /\b(ticket|tickets|cinema|cinemas|theatre|theater|birthday|bestie|besties|promo|tv spot|short video|fancam|fan cam|video)\b|on sale|see it again|book your|don'?t forget|days to go|days away|now playing|^happy\b/i;
+
+/** TMDB files ticket reminders and social clips as teasers. Keep titled teasers, plus the earliest plain ones. */
+function keptTeasers(videos: MovieVideo[]): MovieVideo[] {
+  const named: MovieVideo[] = [];
+  const plain: MovieVideo[] = [];
+  for (const video of videos) {
+    if (REAL_TEASER_NAME.test(video.name)) {
+      named.push(video);
+      continue;
+    }
+    const promo = /[.!?…]/.test(video.name) || PROMO_TEASER_NAME.test(video.name) || video.name.trim().split(/\s+/).length > 5;
+    if (!promo) plain.push(video);
+  }
+  plain.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+  const seen = new Set<string>();
+  return [...named, ...plain.slice(0, 2)]
+    .filter((video) => (seen.has(video.url) ? false : seen.add(video.url)))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+function toMovieVideo(video: TmdbVideo, type: MovieVideo['type']): MovieVideo | null {
+  const key = video.key?.trim();
+  if (!key || video.site !== 'YouTube') return null;
+  const id = encodeURIComponent(key);
+  return {
+    id: video.id || key,
+    name: video.name?.trim() || type,
+    type,
+    url: `https://www.youtube.com/watch?v=${id}`,
+    thumbnail: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
+    publishedAt: video.published_at ?? '',
+  };
+}
+
+function chooseMovieVideos(results: TmdbVideo[] | undefined): Pick<MoviePage, 'trailer' | 'videos'> {
+  const seen = new Set<string>();
+  const items: { raw: TmdbVideo; video: MovieVideo }[] = [];
+  for (const raw of results ?? []) {
+    if (raw.type !== 'Trailer' && raw.type !== 'Teaser' && raw.type !== 'Clip') continue;
+    const video = toMovieVideo(raw, raw.type);
+    if (!video || seen.has(video.url)) continue;
+    seen.add(video.url);
+    items.push({ raw, video });
+  }
+
+  let main: { raw: TmdbVideo; video: MovieVideo } | null = null;
+  for (const item of items) {
+    if (item.video.type !== 'Trailer') continue;
+    if (!main) {
+      main = item;
+      continue;
+    }
+    const score = trailerScore(item.raw);
+    const best = trailerScore(main.raw);
+    const published = item.video.publishedAt || '9999';
+    const bestPublished = main.video.publishedAt || '9999';
+    if (score > best || (score === best && published < bestPublished)) main = item;
+  }
+
+  const byNewest = (a: MovieVideo, b: MovieVideo) => b.publishedAt.localeCompare(a.publishedAt);
+  const rest = (type: MovieVideo['type']) =>
+    items
+      .filter((item) => item.video.type === type && item.video.url !== main?.video.url)
+      .map((item) => item.video)
+      .sort(byNewest);
+
+  return {
+    trailer: main?.video ?? null,
+    videos: {
+      trailers: rest('Trailer'),
+      teasers: keptTeasers(rest('Teaser')),
+      clips: rest('Clip'),
+    },
+  };
+}
+
 export async function getMoviePage(id: number): Promise<MoviePage> {
-  const movie = await tmdbFetch<MoviePageResponse>(`/movie/${id}`, { append_to_response: 'credits' });
+  const movie = await tmdbFetch<MoviePageResponse>(`/movie/${id}`, {
+    append_to_response: 'credits,videos',
+    include_video_language: 'en,null',
+  });
   const directors = new Map<number, string>();
   for (const member of movie.credits?.crew ?? []) {
     if (member.job === 'Director' && !directors.has(member.id)) directors.set(member.id, member.name);
@@ -150,6 +279,7 @@ export async function getMoviePage(id: number): Promise<MoviePage> {
     cast,
     studios: (movie.production_companies ?? []).map((company) => company.name).filter(Boolean),
     countries: (movie.production_countries ?? []).map((country) => country.name).filter(Boolean),
+    ...chooseMovieVideos(movie.videos?.results),
   };
 }
 

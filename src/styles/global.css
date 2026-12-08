@@ -1037,6 +1037,10 @@ main {
   gap: 0.85rem;
 }
 
+.profile-shortcuts {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .folder-card {
   display: flex;
   flex-direction: column;
@@ -1164,41 +1168,42 @@ a.button {
 
 .profile-stats {
   display: flex;
-  gap: 1.25rem;
-  margin-top: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
 }
 
 .profile-stat {
-  display: flex;
-  align-items: baseline;
+  display: inline-flex;
+  align-items: center;
   gap: 0.4rem;
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.profile-stat:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: var(--accent-soft);
 }
 
 .profile-stat-count {
-  color: var(--text);
-  font-size: 1.05rem;
   font-weight: 700;
 }
 
-.profile-details {
-  display: grid;
-  gap: 0.7rem;
-  margin: 1rem 0 0;
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
 }
 
-.profile-details div {
-  display: grid;
-  gap: 0.1rem;
-}
-
-.profile-details dt {
-  color: var(--text-muted);
-  font-size: 0.82rem;
-}
-
-.profile-details dd {
+.profile-actions form {
   margin: 0;
 }
 
@@ -1278,9 +1283,96 @@ a.button {
 
 .movie-actions-row {
   display: flex;
+  align-items: stretch;
   gap: 0.5rem;
-  flex-wrap: wrap;
+  width: 100%;
+}
+
+.movie-actions-row > .list-menu,
+.movie-actions-row > a.button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.movie-actions-row .list-menu > .button {
+  width: 100%;
+}
+
+.movie-actions-row .list-menu > .button,
+.movie-actions-row > a.button {
+  min-height: 2.5rem;
+  white-space: nowrap;
+}
+
+.movie-actions-row .button.is-on {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.movie-actions-row .align-end .list-menu-panel {
+  left: auto;
+  right: 0;
+}
+
+.detail-videos {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  max-width: 40rem;
+}
+
+.detail-videos h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.detail-videos h3 {
+  margin: 0 0 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.detail-videos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.detail-videos a {
+  display: flex;
   align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.detail-videos a img {
+  width: 7.5rem;
+  height: 4.2rem;
+  object-fit: cover;
+  border-radius: 4px;
+  flex: none;
+  background: #111;
+}
+
+.detail-videos a span {
+  min-width: 0;
+}
+
+.status-menu {
+  align-self: stretch;
+}
+
+.list-menu-panel button.is-current {
+  font-weight: 700;
 }
 
 .person-actions {
@@ -1584,6 +1676,25 @@ button.star-slot {
   margin: 0.2rem 0 0;
   color: var(--text-muted);
   font-size: 0.85rem;
+}
+
+.activity-stars {
+  margin-top: 0.4rem;
+}
+
+.filmography-copy .activity-review {
+  color: var(--text);
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+
+.log-day {
+  margin-top: 1.6rem;
+}
+
+.log-day h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
 }
 
 .rewatch-dates {
@@ -1912,10 +2023,6 @@ button.star-slot {
   color: #000;
 }
 
-.movie-actions-row .state-pill {
-  justify-self: start;
-  align-self: center;
-}
 
 .status-badge {
   font-size: 0.72rem;
@@ -2151,21 +2258,16 @@ button.star-slot {
   }
 
   .movie-actions-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    gap: 0.4rem;
   }
 
-  .movie-actions-row .button,
-  .movie-actions-row .search-input,
-  .list-menu,
-  .list-menu > summary {
+  .movie-actions-row .list-menu > .button,
+  .movie-actions-row > a.button {
     width: 100%;
-    min-height: 44px;
-  }
-
-  .movie-actions-row .state-pill {
-    width: auto;
-    min-height: 0;
+    min-height: 2.5rem;
+    padding-inline: 0.35rem;
+    font-size: 0.78rem;
   }
 
   .person-actions {
@@ -2336,7 +2438,8 @@ button.star-slot {
     cursor: pointer;
   }
 
-  .calendar-day--has-releases:active {
+  .calendar-day--has-releases:active,
+  .calendar-day--has-watches:active {
     background: rgba(255, 255, 255, 0.08);
   }
 

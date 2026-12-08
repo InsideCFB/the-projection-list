@@ -6,6 +6,7 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
 
   const movieId = Number(params.id);
   const fallback = Number.isFinite(movieId) ? `/movie/${movieId}` : '/';
+  const logPage = Number.isFinite(movieId) ? `/movie/${movieId}?tab=log` : '/';
   if (!Number.isFinite(movieId)) return redirect(fallback);
 
   const form = await request.formData();
@@ -14,7 +15,7 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   if (action === 'delete') {
     const entryId = String(form.get('entryId') ?? '');
     if (entryId) await deleteMovieLog(locals.user.id, movieId, entryId);
-    return redirect(fallback);
+    return redirect(logPage);
   }
 
   const watchedRaw = String(form.get('watchedOn') ?? '').trim();
@@ -23,10 +24,10 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   const watchedOn = watchedRaw ? parseWatchDate(watchedRaw) : null;
   const rating = ratingRaw ? parseRating(ratingRaw) : null;
 
-  if (watchedRaw && !watchedOn) return redirect(`${fallback}?diary=date`);
-  if (ratingRaw && rating === null) return redirect(`${fallback}?diary=rating`);
-  if (!watchedOn && rating === null && !body.trim()) return redirect(`${fallback}?diary=empty`);
+  if (watchedRaw && !watchedOn) return redirect(`${logPage}&diary=date`);
+  if (ratingRaw && rating === null) return redirect(`${logPage}&diary=rating`);
+  if (!watchedOn && rating === null && !body.trim()) return redirect(`${logPage}&diary=empty`);
 
   await addMovieLog(locals.user.id, movieId, { watchedOn, rating, body });
-  return redirect(fallback);
+  return redirect(logPage);
 };

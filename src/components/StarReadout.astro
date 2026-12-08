@@ -1,0 +1,31 @@
+---
+interface Props {
+  rating: number;
+}
+
+const { rating } = Astro.props;
+
+function fill(index: number): string {
+  const full = (index + 1) * 2;
+  if (rating >= full) return '100%';
+  if (rating >= full - 1) return '50%';
+  return '0%';
+}
+---
+
+<div class="star-row star-row-static activity-stars" aria-label={`${rating / 2} out of 5 stars`}>
+  {
+    Array.from({ length: 5 }, (_, index) => (
+      <span class="star-slot">
+        <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+        </svg>
+        <span class="star-fill" style={`width: ${fill(index)}`}>
+          <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+          </svg>
+        </span>
+      </span>
+    ))
+  }
+</div>

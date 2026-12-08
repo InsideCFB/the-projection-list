@@ -1,0 +1,121 @@
+---
+import ActivityList from '../../../components/ActivityList.astro';
+import Layout from '../../../layouts/Layout.astro';
+import WatchCalendar from '../../../components/WatchCalendar.astro';
+import { getWatchEntries } from '../../../lib/activity';
+import {
+  buildCalendarGrid,
+  formatMonthLabel,
+  formatMonthParam,
+  formatReleaseHeading,
+  getMonthRange,
+  parseMonthParam,
+  shiftMonth,
+} from '../../../lib/calendar';
+import { getUserByUsername } from '../../../lib/follows';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const username = Astro.params.username?.trim().toLowerCase() ?? '';
+const profile = username ? await getUserByUsername(username) : null;
+if (!profile || profile.id !== user.id) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const view = Astro.url.searchParams.get('view') === 'calendar' ? 'calendar' : 'list';
+const { year, month } = parseMonthParam(Astro.url.searchParams.get('month'));
+const { start, end } = getMonthRange(year, month);
+const prev = shiftMonth(year, month, -1);
+const next = shiftMonth(year, month, 1);
+const entries = await getWatchEntries(user.id);
+
+function logHref(nextView: 'list' | 'calendar', nextYear = year, nextMonth = month): string {
+  if (nextView === 'list') return `/u/${user.username}/log`;
+  return `/u/${user.username}/log?view=calendar&month=${formatMonthParam(nextYear, nextMonth)}`;
+}
+
+const groups = new Map<string, typeof entries>();
+for (const entry of entries) {
+  if (!entry.watchedOn) continue;
+  const bucket = groups.get(entry.watchedOn) ?? [];
+  bucket.push(entry);
+  groups.set(entry.watchedOn, bucket);
+}
+const dates = [...groups.keys()];
+
+const monthEntries = entries.filter(
+  (entry) => entry.watchedOn && entry.watchedOn >= start && entry.watchedOn <= end,
+);
+const byDate = new Map<string, { id: string; title: string; movieId: number; posterPath: string | null }[]>();
+for (const entry of monthEntries) {
+  if (!entry.watchedOn) continue;
+  const bucket = byDate.get(entry.watchedOn) ?? [];
+  bucket.push({
+    id: entry.id,
+    title: entry.movie.title,
+    movieId: entry.movie.id,
+    posterPath: entry.movie.posterPath,
+  });
+  byDate.set(entry.watchedOn, bucket);
+}
+---
+
+<Layout title="Log">
+  <section class="hero">
+    <h1>Log</h1>
+    <p>Movies you gave a watch date.</p>
+    <p><a href={`/u/${user.username}`}>← Profile</a></p>
+  </section>
+
+  <div class="calendar-toolbar">
+    <div class="view-toggle" role="tablist" aria-label="Log view">
+      <a
+        class:list={['view-toggle-btn', view === 'list' && 'is-active']}
+        href={logHref('list')}
+        role="tab"
+        aria-selected={view === 'list'}
+      >
+        List
+      </a>
+      <a
+        class:list={['view-toggle-btn', view === 'calendar' && 'is-active']}
+        href={logHref('calendar')}
+        role="tab"
+        aria-selected={view === 'calendar'}
+      >
+        Calendar
+      </a>
+    </div>
+    {
+      view === 'calendar' ? (
+        <div class="calendar-nav">
+          <a class="button button-secondary" href={logHref('calendar', prev.year, prev.month)}>
+            ← Previous
+          </a>
+          <h2 class="calendar-month-label">{formatMonthLabel(year, month)}</h2>
+          <a class="button button-secondary" href={logHref('calendar', next.year, next.month)}>
+            Next →
+          </a>
+        </div>
+      ) : null
+    }
+  </div>
+
+  {
+    view === 'calendar' ? (
+      <WatchCalendar days={buildCalendarGrid(year, month)} byDate={byDate} />
+    ) : dates.length === 0 ? (
+      <div class="empty-state">
+        <p>No watch dates yet. Add a date on a movie and it will show up here.</p>
+      </div>
+    ) : (
+      dates.map((date) => (
+        <section class="log-day">
+          <h2>{formatReleaseHeading(date)}</h2>
+          <ActivityList entries={groups.get(date) ?? []} emptyMessage="" />
+        </section>
+      ))
+    )
+  }
+</Layout>

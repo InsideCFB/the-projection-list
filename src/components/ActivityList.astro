@@ -1,0 +1,58 @@
+---
+import StarReadout from './StarReadout.astro';
+import type { ActivityEntry } from '../lib/activity';
+import { posterUrl, yearFromDate } from '../lib/tmdb';
+
+interface Props {
+  entries: ActivityEntry[];
+  emptyMessage: string;
+}
+
+const { entries, emptyMessage } = Astro.props;
+
+function formatDay(iso: string): string {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+---
+
+{
+  entries.length === 0 ? (
+    <div class="empty-state">
+      <p>{emptyMessage}</p>
+    </div>
+  ) : (
+    <ul class="filmography-list">
+      {entries.map((entry) => {
+        const poster = posterUrl(entry.movie.posterPath, 'w342');
+        const year = yearFromDate(entry.movie.releaseDate);
+        return (
+          <li class="filmography-item">
+            <a href={`/movie/${entry.movie.id}`} class="filmography-link">
+              <div class="filmography-poster">
+                {poster ? (
+                  <img src={poster} alt="" loading="lazy" width="342" height="513" />
+                ) : (
+                  <div class="poster-placeholder">No poster</div>
+                )}
+              </div>
+              <div class="filmography-copy">
+                <h3>{entry.movie.title}</h3>
+                <p>
+                  {year ?? 'TBA'}
+                  {entry.watchedOn ? ` · ${formatDay(entry.watchedOn)}` : ''}
+                </p>
+                {entry.rating ? <StarReadout rating={entry.rating} /> : null}
+                {entry.body.trim() ? <p class="activity-review">{entry.body}</p> : null}
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
