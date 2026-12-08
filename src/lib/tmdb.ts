@@ -71,7 +71,7 @@ export function formatRuntime(minutes: number | null): string | null {
 }
 
 export async function getNowPlayingMovies(page = '1'): Promise<PaginatedMovies> {
-  return tmdbFetch<PaginatedMovies>('/movie/now_playing', { page });
+  return tmdbFetch<PaginatedMovies>('/movie/now_playing', { page, region: 'US' });
 }
 
 function isoDate(date: Date): string {
@@ -98,7 +98,7 @@ export async function getUpcomingTheatricalMovies(limit = 8): Promise<MovieSumma
   });
 
   return data.results
-    .filter((movie) => movie.release_date >= today && (movie.vote_count >= 20 || movie.popularity >= 25))
+    .filter((movie) => movie.release_date >= today && (movie.vote_count >= 20 || movie.popularity >= 10))
     .sort((a, b) => a.release_date.localeCompare(b.release_date))
     .slice(0, limit);
 }
@@ -239,7 +239,7 @@ function chooseMovieVideos(results: TmdbVideo[] | undefined): Pick<MoviePage, 't
   const byNewest = (a: MovieVideo, b: MovieVideo) => b.publishedAt.localeCompare(a.publishedAt);
   const rest = (type: MovieVideo['type']) =>
     items
-      .filter((item) => item.video.type === type && item.video.url !== main?.video.url)
+      .filter((item) => item.video.type === type)
       .map((item) => item.video)
       .sort(byNewest);
 
