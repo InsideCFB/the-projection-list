@@ -299,6 +299,33 @@ main {
   font-size: 1.02rem;
 }
 
+.person-hero-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.person-hero-heading h1 {
+  margin-bottom: 0.35rem;
+}
+
+.person-hero-photo {
+  width: 7.25rem;
+  height: 7.25rem;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.person-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
 .section {
   margin-bottom: 2.75rem;
 }
@@ -435,16 +462,17 @@ main {
 }
 
 .detail-tagline {
+  max-width: 62ch;
   color: var(--text-muted);
   font-style: italic;
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
 }
 
 .detail-facts {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 .fact-pill {
@@ -463,6 +491,92 @@ main {
 
 .detail-tabs {
   margin: 0.25rem 0 1rem;
+}
+
+.detail-subtabs {
+  margin: 0 0 1.15rem;
+}
+
+.detail-panel {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.detail-panel[hidden] {
+  display: none !important;
+}
+
+.detail-empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.credit-group {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.credit-group h3 {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.credit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+  gap: 1.15rem 0.65rem;
+}
+
+.credit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.credit-photo {
+  width: 5.4rem;
+  height: 5.4rem;
+  margin-bottom: 0.25rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.credit-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.credit-name,
+.credit-role {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.credit-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.credit-role {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .detail-sheet {
@@ -495,24 +609,18 @@ main {
   text-underline-offset: 0.15em;
 }
 
-.detail-cast {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.35rem;
-}
-
-.detail-cast span {
-  color: var(--text-muted);
-}
-
 .watch-block {
   display: grid;
   gap: 0.9rem;
   margin-top: 1.35rem;
   padding-top: 1.15rem;
   border-top: 1px solid var(--border);
+}
+
+.watch-block--embedded {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .watch-block h2 {
@@ -1338,7 +1446,7 @@ a.button {
 }
 
 .movie-actions {
-  margin: 1.25rem 0;
+  margin: 0.7rem 0 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -1381,16 +1489,7 @@ a.button {
 .detail-videos {
   display: grid;
   gap: 1rem;
-  margin-top: 1.35rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--border);
   max-width: 40rem;
-}
-
-.detail-videos h2 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
 }
 
 .detail-videos h3 {
@@ -2323,6 +2422,15 @@ button.star-slot {
     font-size: 0.95rem;
   }
 
+  .person-hero-heading {
+    gap: 0.85rem;
+  }
+
+  .person-hero-photo {
+    width: 5.25rem;
+    height: 5.25rem;
+  }
+
   .header-inner {
     display: flex;
     justify-content: space-between;
@@ -2382,12 +2490,8 @@ button.star-slot {
     font-size: 0.92rem;
   }
 
-  .detail-facts {
-    margin-bottom: 0;
-  }
-
   .movie-actions {
-    margin-top: 0.15rem;
+    margin-top: 0.55rem;
   }
 
   .movie-actions-row {
@@ -2427,10 +2531,31 @@ button.star-slot {
     width: 100%;
   }
 
-  .detail-tabs .view-toggle-btn {
+  .detail-tabs .view-toggle-btn,
+  .detail-subtabs .view-toggle-btn {
     flex: 1;
     text-align: center;
-    padding: 0.65rem 0.5rem;
+    padding: 0.65rem 0.35rem;
+  }
+
+  .detail-subtabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .detail-subtabs .view-toggle-btn {
+    padding: 0.5rem 0.15rem;
+    font-size: 0.72rem;
+  }
+
+  .credit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 0.45rem;
+  }
+
+  .credit-photo {
+    width: 4.6rem;
+    height: 4.6rem;
   }
 
   .filmography-item {

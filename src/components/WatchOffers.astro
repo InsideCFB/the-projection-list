@@ -4,9 +4,10 @@ import type { WatchOffer, WatchOffers } from '../lib/tmdb';
 interface Props {
   offers: WatchOffers | null;
   yours?: Set<number>;
+  embedded?: boolean;
 }
 
-const { offers, yours = new Set<number>() } = Astro.props;
+const { offers, yours = new Set<number>(), embedded = false } = Astro.props;
 
 type MarkedOffer = WatchOffer & { yours: boolean };
 
@@ -31,8 +32,8 @@ if (offers) {
 const hasAnything = rows.some((row) => ('text' in row ? true : row.items.length > 0));
 ---
 
-<section class="watch-block" aria-label="Where to watch">
-  <h2>Where to watch</h2>
+<section class:list={['watch-block', embedded && 'watch-block--embedded']} aria-label="Where to watch">
+  {embedded ? null : <h2>Where to watch</h2>}
   {
     offers && hasAnything ? (
       rows.map((row) => (

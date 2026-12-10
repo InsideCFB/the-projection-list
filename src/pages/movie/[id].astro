@@ -9,7 +9,7 @@ import { formatRuntime, getMoviePage, posterUrl, yearFromDate } from '../../lib/
 import { streamingMatchIds } from '../../lib/streaming-services';
 import { getUserStreamingServiceIds } from '../../lib/user-streaming';
 import { getWatchOffers } from '../../lib/watch';
-import WatchOffers from '../../components/WatchOffers.astro';
+import MovieDetails from '../../components/MovieDetails.astro';
 
 const id = Number(Astro.params.id);
 
@@ -40,10 +40,6 @@ const tab = Astro.url.searchParams.get('tab');
 const showLog = tab === 'log' || Boolean(diaryError);
 const showDetails = tab === 'details' && !showLog;
 const logs = movie && user && showLog ? await getMovieLogs(user.id, movie.id) : [];
-const extraTrailers = movie?.videos.trailers ?? [];
-const extraTeasers = movie?.videos.teasers ?? [];
-const extraClips = movie?.videos.clips ?? [];
-const hasExtraVideos = extraTrailers.length + extraTeasers.length + extraClips.length > 0;
 let watch: Awaited<ReturnType<typeof getWatchOffers>> | null = null;
 let yours = new Set<number>();
 if (movie && showDetails) {
@@ -76,19 +72,12 @@ if (movie && showDetails) {
 
         <div class="movie-detail-heading">
           <h1 class="detail-title">{movie.title}</h1>
-          {movie.tagline ? <p class="detail-tagline">{movie.tagline}</p> : null}
 
           <div class="detail-facts">
             {year ? <span class="fact-pill">{year}</span> : null}
             {runtime ? <span class="fact-pill">{runtime}</span> : null}
             {movie.vote_average > 0 ? <span class="fact-pill">★ {movie.vote_average.toFixed(1)}</span> : null}
-            {movie.genres.map((genre) => (
-              <span class="fact-pill">{genre.name}</span>
-            ))}
           </div>
-        </div>
-
-        <div class="movie-detail-main">
           <MovieActions
             movieId={movie.id}
             user={user}
@@ -96,7 +85,9 @@ if (movie && showDetails) {
             lists={userLists.map((list) => ({ id: list.id, name: list.name }))}
             trailer={movie.trailer}
           />
+        </div>
 
+        <div class="movie-detail-main">
           <div class="view-toggle detail-tabs" role="tablist" aria-label="Movie sections">
             <a
               class:list={['view-toggle-btn', !showDetails && !showLog && 'is-active']}
@@ -126,109 +117,7 @@ if (movie && showDetails) {
 
           {
             showDetails ? (
-              <>
-              <dl class="detail-sheet">
-                {movie.directors.length > 0 && (
-                  <div>
-                    <dt>Director</dt>
-                    <dd>
-                      {movie.directors.map((person, index) => (
-                        <>
-                          {index > 0 ? ', ' : null}
-                          <a href={`/lists/directors/${person.id}`}>{person.name}</a>
-                        </>
-                      ))}
-                    </dd>
-                  </div>
-                )}
-                {movie.cast.length > 0 && (
-                  <div>
-                    <dt>Cast</dt>
-                    <dd>
-                      <ul class="detail-cast">
-                        {movie.cast.map((person) => (
-                          <li>
-                            <a href={`/lists/actors/${person.id}`}>{person.name}</a>
-                            {person.character ? <span> · {person.character}</span> : null}
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                )}
-                {movie.studios.length > 0 && (
-                  <div>
-                    <dt>Studio</dt>
-                    <dd>{movie.studios.join(', ')}</dd>
-                  </div>
-                )}
-                {movie.countries.length > 0 && (
-                  <div>
-                    <dt>Country</dt>
-                    <dd>{movie.countries.join(', ')}</dd>
-                  </div>
-                )}
-              </dl>
-              {
-                hasExtraVideos ? (
-                  <section class="detail-videos">
-                    <h2>Videos</h2>
-                    {
-                      extraTrailers.length > 0 ? (
-                        <div>
-                          <h3>Trailers</h3>
-                          <ul>
-                            {extraTrailers.map((video) => (
-                              <li>
-                                <a href={video.url} target="_blank" rel="noreferrer">
-                                  <img src={video.thumbnail} alt="" width="320" height="180" />
-                                  <span>{video.name}</span>
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null
-                    }
-                    {
-                      extraTeasers.length > 0 ? (
-                        <div>
-                          <h3>Teasers</h3>
-                          <ul>
-                            {extraTeasers.map((video) => (
-                              <li>
-                                <a href={video.url} target="_blank" rel="noreferrer">
-                                  <img src={video.thumbnail} alt="" width="320" height="180" />
-                                  <span>{video.name}</span>
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null
-                    }
-                    {
-                      extraClips.length > 0 ? (
-                        <div>
-                          <h3>Clips</h3>
-                          <ul>
-                            {extraClips.map((video) => (
-                              <li>
-                                <a href={video.url} target="_blank" rel="noreferrer">
-                                  <img src={video.thumbnail} alt="" width="320" height="180" />
-                                  <span>{video.name}</span>
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null
-                    }
-                  </section>
-                ) : null
-              }
-              <WatchOffers offers={watch} yours={yours} />
-              </>
+              <MovieDetails movie={movie} watch={watch} yours={yours} />
             ) : showLog ? (
               <MovieDiary
                 movieId={movie.id}
@@ -238,7 +127,10 @@ if (movie && showDetails) {
                 error={diaryError}
               />
             ) : (
-              movie.overview ? <p class="detail-overview">{movie.overview}</p> : null
+              <>
+                {movie.tagline ? <p class="detail-tagline">{movie.tagline}</p> : null}
+                {movie.overview ? <p class="detail-overview">{movie.overview}</p> : null}
+              </>
             )
           }
 

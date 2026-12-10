@@ -51,7 +51,7 @@ async function tmdbFetch<T>(path: string, params: Record<string, string> = {}): 
 
 export function posterUrl(
   path: string | null,
-  size: 'w92' | 'w342' | 'w500' | 'w780' | 'w1280' | 'original' = 'w500',
+  size: 'w92' | 'w185' | 'w342' | 'w500' | 'w780' | 'w1280' | 'original' = 'w500',
 ): string | null {
   if (!path) return null;
   return `${IMAGE_BASE}/${size}${path}`;
@@ -122,9 +122,22 @@ export type MovieVideo = {
   publishedAt: string;
 };
 
+export type MovieCredit = {
+  id: number;
+  name: string;
+  role: string;
+  profilePath: string | null;
+  link: 'director' | 'actor' | null;
+};
+
+export type MovieCrewGroup = {
+  label: string;
+  people: MovieCredit[];
+};
+
 export type MoviePage = MovieDetails & {
-  directors: { id: number; name: string }[];
-  cast: { id: number; name: string; character: string }[];
+  crew: MovieCrewGroup[];
+  cast: MovieCredit[];
   studios: string[];
   countries: string[];
   /** Official YouTube trailer chosen for the top-of-page link. */
@@ -151,8 +164,8 @@ type MoviePageResponse = MovieDetails & {
   production_companies?: { name: string }[];
   production_countries?: { name: string }[];
   credits?: {
-    cast: { id: number; name: string; character?: string; order?: number }[];
-    crew: { id: number; name: string; job: string }[];
+    cast: { id: number; name: string; character?: string; order?: number; profile_path?: string | null }[];
+    crew: { id: number; name: string; job: string; profile_path?: string | null }[];
   };
   videos?: { results?: TmdbVideo[] };
 };
@@ -255,29 +268,82 @@ function chooseMovieVideos(results: TmdbVideo[] | undefined): Pick<MoviePage, 't
   };
 }
 
+const CREW_SECTIONS: { label: string; jobs: string[]; limit: number }[] = [
+  { label: 'Directed by', jobs: ['Director', 'Co-Director'], limit: 8 },
+  {
+    label: 'Writing',
+    jobs: ['Writer', 'Screenplay', 'Story', 'Novel', 'Characters', 'Adaptation', 'Book', 'Theatre Play', 'Comic Book', 'Graphic Novel', 'Author', 'Original Story'],
+    limit: 12,
+  },
+  { label: 'Produced by', jobs: ['Producer', 'Executive Producer'], limit: 12 },
+  { label: 'Cinematography', jobs: ['Director of Photography'], limit: 6 },
+  { label: 'Editing', jobs: ['Editor'], limit: 6 },
+  { label: 'Music', jobs: ['Original Music Composer'], limit: 6 },
+  { label: 'Production Design', jobs: ['Production Design'], limit: 6 },
+  { label: 'Costume Design', jobs: ['Costume Design'], limit: 6 },
+  { label: 'Casting', jobs: ['Casting'], limit: 6 },
+];
+
+function crewGroups(crew: NonNullable<MoviePageResponse['credits']>['crew']): MovieCrewGroup[] {
+  const groups: MovieCrewGroup[] = [];
+  for (const section of CREW_SECTIONS) {
+    const people = new Map<number, MovieCredit & { jobs: string[] }>();
+    for (const job of section.jobs) {
+      for (const member of crew) {
+        if (member.job !== job || !member.name) continue;
+        const existing = people.get(member.id);
+        if (existing) {
+          if (!existing.jobs.includes(job)) existing.jobs.push(job);
+          if (!existing.profilePath && member.profile_path) existing.profilePath = member.profile_path;
+          continue;
+        }
+        people.set(member.id, {
+          id: member.id,
+          name: member.name,
+          role: job,
+          profilePath: member.profile_path ?? null,
+          link: section.label === 'Directed by' ? 'director' : null,
+          jobs: [job],
+        });
+      }
+    }
+    const list = [...people.values()].slice(0, section.limit);
+    if (list.length === 0) continue;
+    groups.push({
+      label: section.label,
+      people: list.map((person) => ({
+        id: person.id,
+        name: person.name,
+        role: person.jobs.join(', '),
+        profilePath: person.profilePath,
+        link: person.link,
+      })),
+    });
+  }
+  return groups;
+}
+
 export async function getMoviePage(id: number): Promise<MoviePage> {
   const movie = await tmdbFetch<MoviePageResponse>(`/movie/${id}`, {
     append_to_response: 'credits,videos',
     include_video_language: 'en,null',
   });
-  const directors = new Map<number, string>();
-  for (const member of movie.credits?.crew ?? []) {
-    if (member.job === 'Director' && !directors.has(member.id)) directors.set(member.id, member.name);
-  }
 
   const cast = (movie.credits?.cast ?? [])
     .filter((member) => member.name && !/^(self|himself|herself)\b/i.test(member.character ?? ''))
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .slice(0, 8)
+    .slice(0, 24)
     .map((member) => ({
       id: member.id,
       name: member.name,
-      character: member.character?.trim() ?? '',
+      role: member.character?.trim() ?? '',
+      profilePath: member.profile_path ?? null,
+      link: 'actor' as const,
     }));
 
   return {
     ...movie,
-    directors: [...directors].map(([id, name]) => ({ id, name })),
+    crew: crewGroups(movie.credits?.crew ?? []),
     cast,
     studios: (movie.production_companies ?? []).map((company) => company.name).filter(Boolean),
     countries: (movie.production_countries ?? []).map((country) => country.name).filter(Boolean),

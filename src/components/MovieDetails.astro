@@ -1,0 +1,173 @@
+---
+import CreditCard from './CreditCard.astro';
+import WatchOffers from './WatchOffers.astro';
+import type { MoviePage, WatchOffers as WatchOfferSet } from '../lib/tmdb';
+
+interface Props {
+  movie: MoviePage;
+  watch: WatchOfferSet | null;
+  yours: Set<number>;
+}
+
+const { movie, watch, yours } = Astro.props;
+const sections = [
+  { id: 'crew', label: 'Crew' },
+  { id: 'cast', label: 'Cast' },
+  { id: 'videos', label: 'Videos' },
+  { id: 'availability', label: 'Availability' },
+] as const;
+const videoGroups = [
+  { label: 'Trailers', items: movie.videos.trailers },
+  { label: 'Teasers', items: movie.videos.teasers },
+  { label: 'Clips', items: movie.videos.clips },
+].filter((group) => group.items.length > 0);
+---
+
+<div data-detail-switch>
+  <div class="view-toggle detail-subtabs" role="tablist" aria-label="Detail sections">
+    {
+      sections.map((section, index) => (
+        <button
+          class:list={['view-toggle-btn', index === 0 && 'is-active']}
+          type="button"
+          role="tab"
+          id={`detail-tab-${section.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls={`detail-panel-${section.id}`}
+          data-detail-tab={section.id}
+        >
+          {section.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div
+    class="detail-panel"
+    role="tabpanel"
+    id="detail-panel-crew"
+    aria-labelledby="detail-tab-crew"
+    data-detail-panel="crew"
+  >
+    {
+      movie.crew.length > 0 ? (
+        movie.crew.map((group) => (
+          <section class="credit-group">
+            <h3>{group.label}</h3>
+            <div class="credit-grid">
+              {group.people.map((person) => (
+                <CreditCard person={person} />
+              ))}
+            </div>
+          </section>
+        ))
+      ) : (
+        <p class="detail-empty">No crew listed.</p>
+      )
+    }
+    {
+      movie.studios.length > 0 || movie.countries.length > 0 ? (
+        <dl class="detail-sheet">
+          {movie.studios.length > 0 && (
+            <div>
+              <dt>Studio</dt>
+              <dd>{movie.studios.join(', ')}</dd>
+            </div>
+          )}
+          {movie.countries.length > 0 && (
+            <div>
+              <dt>Country</dt>
+              <dd>{movie.countries.join(', ')}</dd>
+            </div>
+          )}
+        </dl>
+      ) : null
+    }
+  </div>
+
+  <div
+    class="detail-panel"
+    role="tabpanel"
+    id="detail-panel-cast"
+    aria-labelledby="detail-tab-cast"
+    data-detail-panel="cast"
+    hidden
+  >
+    {
+      movie.cast.length > 0 ? (
+        <div class="credit-grid">
+          {movie.cast.map((person) => (
+            <CreditCard person={person} />
+          ))}
+        </div>
+      ) : (
+        <p class="detail-empty">No cast listed.</p>
+      )
+    }
+  </div>
+
+  <div
+    class="detail-panel"
+    role="tabpanel"
+    id="detail-panel-videos"
+    aria-labelledby="detail-tab-videos"
+    data-detail-panel="videos"
+    hidden
+  >
+    {
+      videoGroups.length > 0 ? (
+        <section class="detail-videos">
+          {videoGroups.map((group) => (
+            <div>
+              <h3>{group.label}</h3>
+              <ul>
+                {group.items.map((video) => (
+                  <li>
+                    <a href={video.url} target="_blank" rel="noreferrer">
+                      <img src={video.thumbnail} alt="" width="320" height="180" />
+                      <span>{video.name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ) : (
+        <p class="detail-empty">No trailers or clips listed.</p>
+      )
+    }
+  </div>
+
+  <div
+    class="detail-panel"
+    role="tabpanel"
+    id="detail-panel-availability"
+    aria-labelledby="detail-tab-availability"
+    data-detail-panel="availability"
+    hidden
+  >
+    <WatchOffers offers={watch} yours={yours} embedded />
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector('[data-detail-switch]');
+  if (root) {
+    const buttons = [...root.querySelectorAll('[data-detail-tab]')];
+    const panels = [...root.querySelectorAll('[data-detail-panel]')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const name = button.getAttribute('data-detail-tab');
+        for (const item of buttons) {
+          const on = item === button;
+          item.classList.toggle('is-active', on);
+          item.setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        for (const panel of panels) {
+          panel.toggleAttribute('hidden', panel.getAttribute('data-detail-panel') !== name);
+        }
+      });
+    }
+  }
+</script>

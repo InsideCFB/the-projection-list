@@ -5,7 +5,7 @@ import ListOptions from '../../../components/ListOptions.astro';
 import { arrangeListMovies, listEmptyMessage, parseListView } from '../../../lib/list-view';
 import { getPinnedActors, getPinnedDirectors } from '../../../lib/lists';
 import { getMovieStatusesForUser } from '../../../lib/movie-status';
-import { getPerson, getPersonActingMovies, getPersonDirectedMovies, yearFromDate } from '../../../lib/tmdb';
+import { getPerson, getPersonActingMovies, getPersonDirectedMovies, posterUrl, yearFromDate } from '../../../lib/tmdb';
 import { movieIdsOnUserServices } from '../../../lib/user-streaming';
 
 const user = Astro.locals.user;
@@ -20,6 +20,7 @@ const [pinnedDirectors, pinnedActors] = await Promise.all([
 ]);
 
 let personName = pinnedActors.find((row) => row.personId === personId)?.personName ?? 'Actor';
+let profileSrc: string | null = null;
 let movies: Awaited<ReturnType<typeof getPersonActingMovies>> = [];
 let hasDirectedFilms = false;
 
@@ -30,6 +31,7 @@ try {
     getPersonDirectedMovies(personId),
   ]);
   personName = person.name;
+  profileSrc = posterUrl(person.profile_path, 'w342');
   movies = acting;
   hasDirectedFilms = directed.length > 0;
 } catch {
@@ -57,12 +59,18 @@ const optionsExtra = Astro.url.searchParams.get('from') === 'list' ? { from: 'li
 ---
 
 <Layout title={personName}>
-  <section class="hero">
-    <h1>{personName}</h1>
-    <p>
-      {seenCount} of {movies.length} films marked seen.
-      <a href="/lists/actors">← Actors</a>
-    </p>
+  <section class="hero person-hero">
+    <div class="person-hero-heading">
+      <span class="person-hero-photo">
+        {profileSrc ? <img src={profileSrc} alt="" width="342" height="342" /> : null}
+      </span>
+      <div>
+        <h1>{personName}</h1>
+        <p>
+          {seenCount} of {movies.length} films marked seen.
+        </p>
+      </div>
+    </div>
     <ListOptions path={`/lists/actors/${personId}`} view={view} extra={optionsExtra}>
       <form method="post" action="/api/actors/pin">
         <input type="hidden" name="personId" value={personId} />

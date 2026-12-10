@@ -1,0 +1,37 @@
+---
+import { posterUrl } from '../lib/tmdb';
+import type { MovieCredit } from '../lib/tmdb';
+
+interface Props {
+  person: MovieCredit;
+}
+
+const { person } = Astro.props;
+const src = posterUrl(person.profilePath, 'w185');
+const href =
+  person.link === 'director'
+    ? `/lists/directors/${person.id}`
+    : person.link === 'actor'
+      ? `/lists/actors/${person.id}`
+      : null;
+---
+
+{
+  href ? (
+    <a class="credit-card" href={href}>
+      <span class="credit-photo">
+        {src ? <img src={src} alt="" width="185" height="185" loading="lazy" /> : null}
+      </span>
+      <span class="credit-name">{person.name}</span>
+      {person.role ? <span class="credit-role">{person.role}</span> : null}
+    </a>
+  ) : (
+    <div class="credit-card">
+      <span class="credit-photo">
+        {src ? <img src={src} alt="" width="185" height="185" loading="lazy" /> : null}
+      </span>
+      <span class="credit-name">{person.name}</span>
+      {person.role ? <span class="credit-role">{person.role}</span> : null}
+    </div>
+  )
+}
