@@ -87,6 +87,37 @@ export async function addMovieLog(
   });
 }
 
+export async function updateMovieLog(
+  userId: string,
+  movieId: number,
+  entryId: string,
+  input: {
+    watchedOn: string | null;
+    rating: number | null;
+    body: string;
+    rewatch?: boolean;
+  },
+): Promise<void> {
+  const body = input.body.trim().slice(0, MAX_REVIEW_LENGTH);
+  if (!input.watchedOn && input.rating === null && !body) return;
+  await ensureDatabase();
+  await db
+    .update(userMovieEntries)
+    .set({
+      watchedOn: input.watchedOn,
+      rating: input.rating,
+      body,
+      rewatch: input.rewatch === true,
+    })
+    .where(
+      and(
+        eq(userMovieEntries.id, entryId),
+        eq(userMovieEntries.userId, userId),
+        eq(userMovieEntries.movieId, movieId),
+      ),
+    );
+}
+
 export async function deleteMovieLog(userId: string, movieId: number, entryId: string): Promise<void> {
   await ensureDatabase();
   await db

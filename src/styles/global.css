@@ -1483,12 +1483,59 @@ a.button {
   font-size: 0.9rem;
 }
 
+.diary-add {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .diary-add {
+    display: block;
+    width: 100%;
+  }
+}
+
+.diary-edit-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.diary-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.diary-more svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.diary-more-menu .list-menu-panel {
+  left: auto;
+  right: 0;
+  min-width: 8.5rem;
+}
+
 .diary-form {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
   max-width: 32rem;
   margin-top: 0.85rem;
+}
+
+.diary-form[hidden],
+.diary [hidden] {
+  display: none !important;
 }
 
 .diary-form label.rewatch-choice {

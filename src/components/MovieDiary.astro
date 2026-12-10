@@ -12,6 +12,8 @@ interface Props {
 
 const { movieId, signedIn, seen = false, logs, error = null } = Astro.props;
 const rewatchByDefault = seen || logs.length > 0;
+const editingId = Astro.url.searchParams.get('entry');
+const showAddForm = Boolean(error) && !editingId;
 
 function localDay(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -50,9 +52,23 @@ const errorMessage =
   {
     signedIn ? (
       <>
-        <p class="diary-note">Save a watch date, a rating, a written review, or any mix. Saving marks the movie seen. Check the box if you've seen it before.</p>
-        {errorMessage ? <p class="auth-error">{errorMessage}</p> : null}
-        <form method="post" action={`/api/movies/${movieId}/diary`} class="diary-form">
+        <button
+          class="button diary-add"
+          type="button"
+          data-add-log
+          aria-expanded={showAddForm ? 'true' : 'false'}
+        >
+          Add Log
+        </button>
+        {errorMessage && showAddForm ? <p class="auth-error">{errorMessage}</p> : null}
+        <form
+          method="post"
+          action={`/api/movies/${movieId}/diary`}
+          class="diary-form"
+          data-add-form
+          hidden={!showAddForm}
+        >
+          <p class="diary-note">Save a watch date, a rating, a written review, or any mix. Saving marks the movie seen. Check the box if you've seen it before.</p>
           <label>
             Watched on
             <input class="search-input" type="date" name="watchedOn" />
@@ -96,43 +112,114 @@ const errorMessage =
 
   {
     logs.length === 0 ? (
-      signedIn ? <p class="diary-note">No logs yet.</p> : null
+      signedIn && !showAddForm ? <p class="diary-note">No logs yet.</p> : null
     ) : (
       <ul class="diary-list">
-        {logs.map((log) => (
-          <li class="diary-entry">
-            <div class="diary-entry-head">
-              <p>
-                {log.watchedOn ? `Watched ${formatDay(log.watchedOn)}` : `Logged ${formatDay(localDay(log.createdAt))}`}
-                {log.rewatch ? <RewatchBadge /> : null}
-              </p>
+        {logs.map((log) => {
+          const editing = log.id === editingId;
+          return (
+            <li class="diary-entry">
+              <div class="diary-entry-head">
+                <p>
+                  {log.watchedOn ? `Watched ${formatDay(log.watchedOn)}` : `Logged ${formatDay(localDay(log.createdAt))}`}
+                  {log.rewatch ? <RewatchBadge /> : null}
+                </p>
+                {signedIn ? (
+                  <div class="list-menu diary-more-menu" data-popup>
+                    <button
+                      type="button"
+                      class="diary-more"
+                      data-popup-button
+                      aria-label="Log options"
+                      aria-expanded="false"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="5" r="1.7" />
+                        <circle cx="12" cy="12" r="1.7" />
+                        <circle cx="12" cy="19" r="1.7" />
+                      </svg>
+                    </button>
+                    <div class="list-menu-panel" data-popup-panel hidden>
+                      <button type="button" data-edit-log>Edit</button>
+                      <form method="post" action={`/api/movies/${movieId}/diary`}>
+                        <input type="hidden" name="action" value="delete" />
+                        <input type="hidden" name="entryId" value={log.id} />
+                        <button type="submit">Delete</button>
+                      </form>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+              {errorMessage && editing ? <p class="auth-error">{errorMessage}</p> : null}
+              <div data-log-view hidden={editing}>
+                {log.rating ? (
+                  <div class="star-row star-row-static" aria-label={`${log.rating / 2} out of 5 stars`}>
+                    {Array.from({ length: 5 }, (_, index) => (
+                      <span class="star-slot">
+                        <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+                        </svg>
+                        <span class="star-fill" style={`width: ${starFill(log.rating!, index)}`}>
+                          <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+                          </svg>
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+                {log.body ? <p class="diary-body">{log.body}</p> : null}
+              </div>
               {signedIn ? (
-                <form method="post" action={`/api/movies/${movieId}/diary`}>
-                  <input type="hidden" name="action" value="delete" />
+                <form
+                  method="post"
+                  action={`/api/movies/${movieId}/diary`}
+                  class="diary-form"
+                  data-log-edit
+                  hidden={!editing}
+                >
+                  <input type="hidden" name="action" value="update" />
                   <input type="hidden" name="entryId" value={log.id} />
-                  <button class="button button-secondary button-small" type="submit">Remove</button>
+                  <label>
+                    Watched on
+                    <input class="search-input" type="date" name="watchedOn" value={log.watchedOn ?? ''} />
+                  </label>
+                  <label class="rewatch-choice">
+                    <input type="checkbox" name="rewatch" checked={log.rewatch} />
+                    <span>I've seen this before</span>
+                  </label>
+                  <fieldset class="star-picker" data-star-picker data-rating={String(log.rating ?? 0)}>
+                    <legend>Rating</legend>
+                    <input type="hidden" name="rating" value={log.rating ? String(log.rating) : ''} data-rating-input />
+                    <div class="star-row" role="group" aria-label={log.rating ? `${log.rating / 2} out of 5 stars` : 'No rating'}>
+                      {Array.from({ length: 5 }, (_, index) => (
+                        <button type="button" class="star-slot" data-star={index} aria-label={`${index + 1} stars`}>
+                          <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+                          </svg>
+                          <span class="star-fill" style={log.rating ? `width: ${starFill(log.rating, index)}` : undefined}>
+                            <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
+                            </svg>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                    <button type="button" class="star-clear" data-star-clear>Clear rating</button>
+                  </fieldset>
+                  <label>
+                    Review
+                    <textarea class="search-input diary-review" name="body" rows="4" maxlength="4000">{log.body}</textarea>
+                  </label>
+                  <div class="diary-edit-actions">
+                    <button class="button" type="submit">Save</button>
+                    <button class="button button-secondary" type="button" data-edit-cancel>Cancel</button>
+                  </div>
                 </form>
               ) : null}
-            </div>
-            {log.rating ? (
-              <div class="star-row star-row-static" aria-label={`${log.rating / 2} out of 5 stars`}>
-                {Array.from({ length: 5 }, (_, index) => (
-                  <span class="star-slot">
-                    <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
-                    </svg>
-                    <span class="star-fill" style={`width: ${starFill(log.rating!, index)}`}>
-                      <svg class="star-shape" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 2.2 14.8 8.6 21.8 9.3 16.6 14l1.5 6.8L12 17.8 5.9 20.8 7.4 14 2.2 9.3l7-.7L12 2.2z" />
-                      </svg>
-                    </span>
-                  </span>
-                ))}
-              </div>
-            ) : null}
-            {log.body ? <p class="diary-body">{log.body}</p> : null}
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     )
   }
@@ -182,5 +269,47 @@ const errorMessage =
       paintStars(picker);
     });
     paintStars(picker);
+  });
+
+  const addButton = document.querySelector('[data-add-log]');
+  const addForm = document.querySelector('[data-add-form]');
+  addButton?.addEventListener('click', () => {
+    if (!(addButton instanceof HTMLButtonElement) || !(addForm instanceof HTMLElement)) return;
+    const open = addForm.hidden;
+    addForm.hidden = !open;
+    addButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  function closeLogMenu(button: Element) {
+    const menu = button.closest('[data-popup]');
+    if (!(menu instanceof HTMLElement)) return;
+    menu.classList.remove('is-open');
+    const panel = menu.querySelector('[data-popup-panel]');
+    if (panel instanceof HTMLElement) panel.hidden = true;
+    const popupButton = menu.querySelector('[data-popup-button]');
+    if (popupButton instanceof HTMLButtonElement) popupButton.setAttribute('aria-expanded', 'false');
+  }
+
+  document.querySelectorAll('[data-edit-log]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const entry = button.closest('.diary-entry');
+      if (!(entry instanceof HTMLElement)) return;
+      const view = entry.querySelector('[data-log-view]');
+      const form = entry.querySelector('[data-log-edit]');
+      if (view instanceof HTMLElement) view.hidden = true;
+      if (form instanceof HTMLElement) form.hidden = false;
+      closeLogMenu(button);
+    });
+  });
+
+  document.querySelectorAll('[data-edit-cancel]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const entry = button.closest('.diary-entry');
+      if (!(entry instanceof HTMLElement)) return;
+      const view = entry.querySelector('[data-log-view]');
+      const form = entry.querySelector('[data-log-edit]');
+      if (form instanceof HTMLElement) form.hidden = true;
+      if (view instanceof HTMLElement) view.hidden = false;
+    });
   });
 </script>
