@@ -10,6 +10,8 @@ export const users = sqliteTable('users', {
   displayName: text('display_name').notNull(),
   emailVerifiedAt: integer('email_verified_at', { mode: 'timestamp' }),
   isAdmin: integer('is_admin', { mode: 'boolean' }).notNull().default(false),
+  /** Comma-separated lists-page order: watchlist, mine, directors, actors, site. */
+  listOrder: text('list_order'),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
 });
 
@@ -75,6 +77,7 @@ export const lists = sqliteTable('lists', {
   name: text('name').notNull(),
   description: text('description').notNull().default(''),
   visibility: text('visibility', { enum: ['private', 'public'] }).notNull().default('private'),
+  image: text('image'),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
 });
 
@@ -102,9 +105,24 @@ export const listMembers = sqliteTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     status: text('status', { enum: ['invited', 'active'] }).notNull(),
+    role: text('role', { enum: ['member', 'co-owner'] }).notNull().default('member'),
     createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
   },
   (table) => [primaryKey({ columns: [table.listId, table.userId] })],
+);
+
+export const listFollows = sqliteTable(
+  'list_follows',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    listId: text('list_id')
+      .notNull()
+      .references(() => lists.id, { onDelete: 'cascade' }),
+    createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.listId] })],
 );
 
 export const listMovies = sqliteTable(
@@ -115,6 +133,7 @@ export const listMovies = sqliteTable(
       .references(() => lists.id, { onDelete: 'cascade' }),
     movieId: integer('movie_id').notNull(),
     addedAt: integer('added_at', { mode: 'timestamp' }).notNull(),
+    addedBy: text('added_by'),
     sortOrder: integer('sort_order').notNull().default(0),
   },
   (table) => [primaryKey({ columns: [table.listId, table.movieId] })],

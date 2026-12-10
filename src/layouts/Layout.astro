@@ -345,8 +345,10 @@ const onProfile =
             return;
           }
           if (row.href && SAFE_HREF.test(row.href)) {
+            const extra = form.dataset.suggestQuery ?? '';
+            const suffix = /^add=[\w-]+$/.test(extra) ? `?${extra}` : '';
             showPageLoading();
-            window.location.assign(row.href);
+            window.location.assign(`${row.href}${suffix}`);
           }
         }
 

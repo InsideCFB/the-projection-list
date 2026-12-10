@@ -1,18 +1,13 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import PersonSearch from '../../../components/PersonSearch.astro';
 import PinnedPersonCards from '../../../components/PinnedPersonCards.astro';
 import { getPinnedActors, seenCountsForPinned } from '../../../lib/lists';
-import { getPersonActingMovies, getProfilePaths, searchPeople } from '../../../lib/tmdb';
+import { getPersonActingMovies, getProfilePaths } from '../../../lib/tmdb';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
 
-const query = Astro.url.searchParams.get('q')?.trim() ?? '';
-const [pinned, results] = await Promise.all([
-  getPinnedActors(user.id),
-  query ? searchPeople(query) : Promise.resolve([]),
-]);
+const pinned = await getPinnedActors(user.id);
 const [counts, profilePaths] = await Promise.all([
   seenCountsForPinned(user.id, pinned, getPersonActingMovies),
   getProfilePaths(pinned.map((person) => person.personId)),
@@ -20,28 +15,16 @@ const [counts, profilePaths] = await Promise.all([
 ---
 
 <Layout title="Actors">
-  <section class="hero">
-    <h1>Actors</h1>
-    <p>Search for an actor or actress and pin them. Open a card to see the feature films they appeared in.</p>
-    <p><a href="/lists">← All lists</a></p>
+  <section class="hero lists-hero">
+    <div class="lists-heading">
+      <h1>Actors</h1>
+      <a class="button button-small" href="/lists/actors/add">Add</a>
+    </div>
   </section>
-
-  <PersonSearch
-    query={query}
-    pagePath="/lists/actors"
-    pinAction="/api/actors/pin"
-    pinnedIds={pinned.map((row) => row.personId)}
-    results={results}
-    title="Add an actor"
-    placeholder="Search for an actor…"
-    suggest="actors"
-  />
 
   {
     pinned.length > 0 ? (
-      <section class="list-section">
-        <h2 class="section-title">Your actors</h2>
-        <PinnedPersonCards
+      <PinnedPersonCards
           people={pinned.map((person) => ({
             ...person,
             profilePath: profilePaths.get(person.personId) ?? null,
@@ -49,10 +32,9 @@ const [counts, profilePaths] = await Promise.all([
           counts={counts}
           hrefBase="/lists/actors"
         />
-      </section>
     ) : (
       <div class="empty-state">
-        <p>Nobody pinned yet. Search above to add an actor.</p>
+        <p>Nobody pinned yet.</p>
       </div>
     )
   }

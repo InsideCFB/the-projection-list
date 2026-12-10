@@ -1,0 +1,29 @@
+---
+interface Props {
+  list: {
+    id: string;
+    name: string;
+    seen: number;
+    total: number;
+    visibility: 'private' | 'public';
+    collaborators: string[];
+    image: string | null;
+  };
+  following?: boolean;
+}
+
+const { list, following = false } = Astro.props;
+---
+
+<a href={`/lists/custom/${list.id}`} class="folder-card">
+  {list.image ? <img class="folder-thumb" src={`/api/lists/${list.id}/photo`} alt="" /> : null}
+  <span class="folder-card-copy">
+    <span class="folder-label">{list.name}</span>
+    <span class="folder-meta">
+      {list.seen} / {list.total} seen
+      {list.visibility === 'public' ? ' · Public' : ' · Private'}
+      {list.collaborators.length > 0 ? ' · Shared' : ''}
+      {following ? ' · Following' : ''}
+    </span>
+  </span>
+</a>

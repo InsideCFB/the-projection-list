@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS lists (
   name TEXT NOT NULL,
   description TEXT NOT NULL DEFAULT '',
   visibility TEXT NOT NULL DEFAULT 'private' CHECK (visibility IN ('private', 'public')),
+  image TEXT,
   created_at INTEGER NOT NULL
 );
 
@@ -68,6 +69,7 @@ CREATE TABLE IF NOT EXISTS list_movies (
   list_id TEXT NOT NULL REFERENCES lists(id) ON DELETE CASCADE,
   movie_id INTEGER NOT NULL,
   added_at INTEGER NOT NULL,
+  added_by TEXT,
   sort_order INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (list_id, movie_id)
 );
@@ -83,8 +85,16 @@ CREATE TABLE IF NOT EXISTS list_members (
   list_id TEXT NOT NULL REFERENCES lists(id) ON DELETE CASCADE,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   status TEXT NOT NULL CHECK (status IN ('invited', 'active')),
+  role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('member', 'co-owner')),
   created_at INTEGER NOT NULL,
   PRIMARY KEY (list_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS list_follows (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  list_id TEXT NOT NULL REFERENCES lists(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, list_id)
 );
 
 CREATE TABLE IF NOT EXISTS user_pinned_directors (
@@ -237,6 +247,9 @@ export async function ensureDatabase(): Promise<void> {
       if (!namedColumns.some((column) => column.name === 'is_admin')) {
         sqlite.exec('ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0');
       }
+      if (!namedColumns.some((column) => column.name === 'list_order')) {
+        sqlite.exec('ALTER TABLE users ADD COLUMN list_order TEXT');
+      }
       sqlite.prepare('UPDATE users SET is_admin = 1 WHERE username = ?').run('will_lancaster');
 
       const entryColumns = sqlite.prepare('PRAGMA table_info(user_movie_entries)').all() as { name: string }[];
@@ -258,6 +271,20 @@ export async function ensureDatabase(): Promise<void> {
       }
       if (!listColumns.some((column) => column.name === 'description')) {
         sqlite.exec("ALTER TABLE lists ADD COLUMN description TEXT NOT NULL DEFAULT ''");
+      }
+
+      const listMovieColumns = sqlite.prepare('PRAGMA table_info(list_movies)').all() as { name: string }[];
+      if (!listMovieColumns.some((column) => column.name === 'added_by')) {
+        sqlite.exec('ALTER TABLE list_movies ADD COLUMN added_by TEXT');
+      }
+
+      if (!listColumns.some((column) => column.name === 'image')) {
+        sqlite.exec('ALTER TABLE lists ADD COLUMN image TEXT');
+      }
+
+      const memberColumns = sqlite.prepare('PRAGMA table_info(list_members)').all() as { name: string }[];
+      if (!memberColumns.some((column) => column.name === 'role')) {
+        sqlite.exec("ALTER TABLE list_members ADD COLUMN role TEXT NOT NULL DEFAULT 'member'");
       }
 
       // Episode dates moved back one day when the feed's UTC stamp was still the

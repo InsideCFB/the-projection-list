@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ListFolderCard from '../../components/ListFolderCard.astro';
+import { getCustomListSummaries } from '../../lib/lists';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const customLists = await getCustomListSummaries(user.id);
+const byName = (left: { name: string }, right: { name: string }) =>
+  left.name.localeCompare(right.name, undefined, { sensitivity: 'base' });
+const personalLists = customLists.filter((list) => list.collaborators.length === 0).sort(byName);
+const sharedLists = customLists.filter((list) => list.collaborators.length > 0).sort(byName);
+const tab = Astro.url.searchParams.get('tab') === 'shared' ? 'shared' : 'personal';
+const lists = tab === 'shared' ? sharedLists : personalLists;
+---
+
+<Layout title="My Lists">
+  <section class="hero lists-hero">
+    <div class="lists-heading">
+      <h1>My Lists</h1>
+      <a class="button button-small" href="/lists/new">New List</a>
+    </div>
+  </section>
+
+  <div class="list-stack">
+    <div class="view-toggle detail-tabs" role="tablist" aria-label="Your lists">
+      <a class:list={['view-toggle-btn', tab === 'personal' && 'is-active']} href="/lists/mine">Personal</a>
+      <a class:list={['view-toggle-btn', tab === 'shared' && 'is-active']} href="/lists/mine?tab=shared">Shared</a>
+    </div>
+    {
+      lists.length === 0 ? (
+        <p class="folder-meta">{tab === 'shared' ? 'No shared lists yet.' : 'No personal lists yet.'}</p>
+      ) : (
+        <div class="folder-grid">
+          {lists.map((list) => (
+            <ListFolderCard list={list} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <script>
+    document.querySelectorAll('.detail-tabs a').forEach((anchor) => {
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      anchor.addEventListener('click', (event) => {
+        if (event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const url = new URL(anchor.href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+        document.dispatchEvent(new CustomEvent('app-loading'));
+        window.location.replace(anchor.href);
+      });
+    });
+  </script>
+</Layout>

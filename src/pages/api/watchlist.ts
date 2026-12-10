@@ -13,6 +13,8 @@ export const POST: APIRoute = async ({ locals, request, redirect }) => {
     await setMovieStatus(locals.user.id, movieId, 'want');
   }
 
+  const watchPath = '/lists/watchlist';
+  if (String(form.get('returnTo') ?? '') === watchPath) return redirect(watchPath);
   const referer = request.headers.get('referer');
-  return redirect(referer ?? '/lists/watchlist');
+  return redirect(referer ?? watchPath);
 };

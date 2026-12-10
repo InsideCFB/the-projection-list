@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import MovieActions from '../../components/MovieActions.astro';
-import { getEditableLists } from '../../lib/lists';
+import { canEditList, getAccessibleList, getEditableLists, getListMovieIds, getWatchlistMovieIds } from '../../lib/lists';
 import MovieDiary from '../../components/MovieDiary.astro';
 import { getMovieLogs } from '../../lib/diary';
 import { getMovieStatus } from '../../lib/movie-status';
@@ -27,9 +27,32 @@ try {
 }
 
 const user = Astro.locals.user;
+const addKey = Astro.url.searchParams.get('add');
 const [statusRow, userLists] = movie && user
   ? await Promise.all([getMovieStatus(user.id, movie.id), getEditableLists(user.id)])
   : [null, []];
+
+let addTo: { name: string; action: string; returnTo: string; already: boolean } | null = null;
+if (movie && user && addKey === 'watchlist') {
+  const ids = await getWatchlistMovieIds(user.id);
+  addTo = {
+    name: 'Watchlist',
+    action: '/api/watchlist',
+    returnTo: '/lists/watchlist',
+    already: ids.includes(movie.id),
+  };
+} else if (movie && user && addKey) {
+  const access = await getAccessibleList(user.id, addKey);
+  if (access && canEditList(access.role)) {
+    const ids = await getListMovieIds(access.list.id);
+    addTo = {
+      name: access.list.name,
+      action: `/api/lists/${access.list.id}/movies`,
+      returnTo: `/lists/custom/${access.list.id}`,
+      already: ids.includes(movie.id),
+    };
+  }
+}
 
 const poster = movie ? posterUrl(movie.poster_path, 'w780') : null;
 const backdrop = movie ? posterUrl(movie.backdrop_path, 'w1280') : null;
@@ -84,6 +107,7 @@ if (movie && showDetails) {
             status={statusRow?.status ?? null}
             lists={userLists.map((list) => ({ id: list.id, name: list.name }))}
             trailer={movie.trailer}
+            addTo={addTo}
           />
         </div>
 
@@ -192,14 +216,15 @@ if (movie && showDetails) {
           body: new FormData(form),
           credentials: 'same-origin',
         });
-        if (response.url && (response.ok || response.redirected) && sameMovie(response.url)) {
+        if (!response.url || (!response.ok && !response.redirected)) {
+          hideLoading();
+          return;
+        }
+        if (form.hasAttribute('data-return-replace') || sameMovie(response.url)) {
           window.location.replace(response.url);
           return;
         }
-        if (response.url && (response.ok || response.redirected)) {
-          window.location.assign(response.url);
-          return;
-        }
+        window.location.assign(response.url);
         hideLoading();
       } catch {
         hideLoading();

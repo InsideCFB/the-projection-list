@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
-import { updateListDescription } from '../../../../lib/lists';
-import { sameOriginPath } from '../../../../lib/redirect';
+import { updateListDetails } from '../../../../lib/lists';
 
 export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   if (!locals.user) return redirect('/login');
@@ -9,6 +8,11 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   if (!listId) return new Response('Bad request', { status: 400 });
 
   const form = await request.formData();
-  await updateListDescription(locals.user.id, listId, String(form.get('description') ?? ''));
-  return redirect(sameOriginPath(request, `/lists/custom/${listId}?tab=details`));
+  await updateListDetails(
+    locals.user.id,
+    listId,
+    String(form.get('name') ?? ''),
+    String(form.get('description') ?? ''),
+  );
+  return redirect(`/lists/custom/${listId}?tab=details`);
 };

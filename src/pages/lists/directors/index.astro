@@ -1,19 +1,14 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import PersonFace from '../../../components/PersonFace.astro';
-import PersonSearch from '../../../components/PersonSearch.astro';
 import PinnedPersonCards from '../../../components/PinnedPersonCards.astro';
 import { FEATURED_DIRECTORS, getPinnedDirectors, seenCountsForPinned } from '../../../lib/lists';
-import { getPersonDirectedMovies, getProfilePaths, searchPeople } from '../../../lib/tmdb';
+import { getPersonDirectedMovies, getProfilePaths } from '../../../lib/tmdb';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
 
-const query = Astro.url.searchParams.get('q')?.trim() ?? '';
-const [pinned, results] = await Promise.all([
-  getPinnedDirectors(user.id),
-  query ? searchPeople(query) : Promise.resolve([]),
-]);
+const pinned = await getPinnedDirectors(user.id);
 const pinnedIds = new Set(pinned.map((row) => row.personId));
 const unpinnedFeatured = FEATURED_DIRECTORS.filter((director) => !pinnedIds.has(director.id));
 const [counts, profilePaths] = await Promise.all([
@@ -26,22 +21,12 @@ const [counts, profilePaths] = await Promise.all([
 ---
 
 <Layout title="Directors">
-  <section class="hero">
-    <h1>Directors</h1>
-    <p>Search for a director and pin them. Open a card to see the feature films they directed.</p>
-    <p><a href="/lists">← All lists</a></p>
+  <section class="hero lists-hero">
+    <div class="lists-heading">
+      <h1>Directors</h1>
+      <a class="button button-small" href="/lists/directors/add">Add</a>
+    </div>
   </section>
-
-  <PersonSearch
-    query={query}
-    pagePath="/lists/directors"
-    pinAction="/api/directors/pin"
-    pinnedIds={pinned.map((row) => row.personId)}
-    results={results}
-    title="Add a director"
-    placeholder="Search for a director…"
-    suggest="directors"
-  />
 
   {
     unpinnedFeatured.length > 0 && (
@@ -68,9 +53,7 @@ const [counts, profilePaths] = await Promise.all([
 
   {
     pinned.length > 0 ? (
-      <section class="list-section">
-        <h2 class="section-title">Your directors</h2>
-        <PinnedPersonCards
+      <PinnedPersonCards
           people={pinned.map((person) => ({
             ...person,
             profilePath: profilePaths.get(person.personId) ?? null,
@@ -78,10 +61,9 @@ const [counts, profilePaths] = await Promise.all([
           counts={counts}
           hrefBase="/lists/directors"
         />
-      </section>
     ) : (
       <div class="empty-state">
-        <p>Nobody pinned yet. Search above to add a director.</p>
+        <p>Nobody pinned yet.</p>
       </div>
     )
   }

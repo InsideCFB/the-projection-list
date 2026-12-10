@@ -1,0 +1,105 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StatePill from '../../../components/StatePill.astro';
+import { getWatchlistMovieIds } from '../../../lib/lists';
+import { getMovie, posterUrl, yearFromDate } from '../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const movieIds = await getWatchlistMovieIds(user.id);
+const view = Astro.url.searchParams.get('view') === 'grid' ? 'grid' : 'list';
+
+const movies = await Promise.all(
+  movieIds.map(async (id) => {
+    try {
+      return await getMovie(id);
+    } catch {
+      return null;
+    }
+  }),
+);
+
+const visible = movies.filter((movie) => movie !== null);
+---
+
+<Layout title="Watchlist">
+  <section class="hero lists-hero">
+    <div class="lists-heading">
+      <h1>Watchlist</h1>
+      <a class="button button-small" href="/lists/watchlist/add">Add movie</a>
+    </div>
+  </section>
+
+  <div class="list-stack">
+    <div class="view-toggle detail-tabs" role="tablist" aria-label="Watchlist layout">
+      <a class:list={['view-toggle-btn', view === 'list' && 'is-active']} href="/lists/watchlist">List</a>
+      <a class:list={['view-toggle-btn', view === 'grid' && 'is-active']} href="/lists/watchlist?view=grid">Grid</a>
+    </div>
+
+    {
+      visible.length === 0 ? (
+        <div class="empty-state">
+          <p>Nothing to watch yet.</p>
+        </div>
+      ) : view === 'grid' ? (
+        <div class="movie-grid poster-grid">
+          {visible.map((movie) => {
+            const poster = posterUrl(movie.poster_path, 'w342');
+            return (
+              <a class="poster-frame" href={`/movie/${movie.id}`} aria-label={movie.title}>
+                {poster ? (
+                  <img src={poster} alt="" loading="lazy" width="342" height="513" />
+                ) : (
+                  <div class="poster-placeholder">No poster</div>
+                )}
+              </a>
+            );
+          })}
+        </div>
+      ) : (
+        <ul class="filmography-list">
+          {visible.map((movie) => {
+            const poster = posterUrl(movie.poster_path, 'w342');
+            const year = yearFromDate(movie.release_date);
+            return (
+              <li class="filmography-item" data-movie-status-root data-movie-id={movie.id}>
+                <a href={`/movie/${movie.id}`} class="filmography-link">
+                  <div class="filmography-poster">
+                    {poster ? (
+                      <img src={poster} alt="" loading="lazy" width="342" height="513" />
+                    ) : (
+                      <div class="poster-placeholder">No poster</div>
+                    )}
+                  </div>
+                  <div class="filmography-copy">
+                    <h3>{movie.title}</h3>
+                    <p>{year ?? 'TBA'}</p>
+                  </div>
+                </a>
+                <div class="filmography-status">
+                  <StatePill on={false} reload />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+  </div>
+  <script>
+    document.querySelectorAll('.detail-tabs a').forEach((anchor) => {
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      anchor.addEventListener('click', (event) => {
+        if (event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const url = new URL(anchor.href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+        document.dispatchEvent(new CustomEvent('app-loading'));
+        window.location.replace(anchor.href);
+      });
+    });
+  </script>
+</Layout>

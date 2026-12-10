@@ -1,0 +1,24 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import AddMovieSearch from '../../../components/AddMovieSearch.astro';
+import { getWatchlistMovieIds } from '../../../lib/lists';
+import { searchMovies } from '../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+const [movieIds, search] = await Promise.all([
+  getWatchlistMovieIds(user.id),
+  query ? searchMovies(query).catch(() => null) : Promise.resolve(null),
+]);
+const results = search?.results.slice(0, 12) ?? [];
+---
+
+<Layout title="Add to watchlist">
+  <section class="hero">
+    <h1>Add a movie</h1>
+    <p>Watchlist</p>
+  </section>
+  <AddMovieSearch query={query} movies={results} includedIds={movieIds} addQuery="add=watchlist" />
+</Layout>

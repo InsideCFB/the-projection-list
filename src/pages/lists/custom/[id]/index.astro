@@ -1,0 +1,682 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import ListOptions from '../../../../components/ListOptions.astro';
+import StatePill from '../../../../components/StatePill.astro';
+import { searchUsers } from '../../../../lib/follows';
+import { arrangeListMovies, listEmptyMessage, listViewSearch, parseListView } from '../../../../lib/list-view';
+import { canEditList, canManageList, getAccessibleList, getListMovieAddedBy, getListMovieIds, getListParticipants } from '../../../../lib/lists';
+import { movieIdsOnUserServices } from '../../../../lib/user-streaming';
+import { getMovieStatusesForUser, getSeenUserIdsByMovie } from '../../../../lib/movie-status';
+import { getMovie, posterUrl, yearFromDate } from '../../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const listId = Astro.params.id;
+if (!listId) return Astro.redirect('/lists');
+
+const access = await getAccessibleList(user.id, listId);
+if (!access) return Astro.redirect('/lists');
+
+const { list, role } = access;
+const canEdit = canEditList(role);
+const canManage = canManageList(role);
+const tab = Astro.url.searchParams.get('tab') === 'details' ? 'details' : 'movies';
+const editing =
+  tab === 'details' &&
+  Astro.url.searchParams.get('edit') === '1' &&
+  (canManage || role === 'member');
+const inviteQuery = editing && canManage ? (Astro.url.searchParams.get('invite')?.trim() ?? '') : '';
+
+const [movieIds, participants, inviteResults] = await Promise.all([
+  getListMovieIds(listId),
+  getListParticipants(list.id, list.userId),
+  canManage && inviteQuery ? searchUsers(user.id, inviteQuery) : Promise.resolve([]),
+]);
+
+const activePeople = [
+  ...participants.filter((person) => person.status === 'active' && person.userId === user.id),
+  ...participants.filter((person) => person.status === 'active' && person.userId !== user.id),
+];
+const showOthers = activePeople.some((person) => person.userId !== user.id);
+const shared = activePeople.length > 1;
+const ownersShown = participants.filter(
+  (person) => person.status === 'active' && (person.role === 'owner' || person.role === 'co-owner'),
+);
+const membersShown = participants.filter(
+  (person) =>
+    (person.role === 'member' && person.status === 'active') ||
+    (editing && canManage && person.status === 'invited'),
+);
+
+function roleLabel(person: { role: string; status: string }): string {
+  if (person.status === 'invited') return 'Invited';
+  if (person.role === 'owner') return 'Owner';
+  if (person.role === 'co-owner') return 'Co-owner';
+  return 'Member';
+}
+const membership = new Map(participants.map((person) => [person.userId, person.status]));
+
+const emptySeen = new Map();
+const [statuses, seenByMovie, addedByMovie, movies] = await Promise.all([
+  getMovieStatusesForUser(user.id, movieIds),
+  showOthers
+    ? getSeenUserIdsByMovie(
+        activePeople.map((person) => person.userId),
+        movieIds,
+      )
+    : Promise.resolve(emptySeen),
+  showOthers ? getListMovieAddedBy(listId) : Promise.resolve(new Map<number, string | null>()),
+  Promise.all(
+    movieIds.map(async (id) => {
+      try {
+        return await getMovie(id);
+      } catch {
+        return null;
+      }
+    }),
+  ),
+]);
+
+const visibleMovies = movies.filter((movie) => movie !== null);
+const inviteRows = inviteResults.map((person) => ({
+  id: person.id,
+  username: person.username,
+  displayName: person.displayName,
+  state: membership.get(person.id) ?? null,
+}));
+const view = parseListView(Astro.url.searchParams);
+const seenIds = new Set(
+  visibleMovies.filter((movie) => statuses.get(movie.id) === 'seen').map((movie) => movie.id),
+);
+const onServices =
+  tab === 'movies' && view.stream === 'mine'
+    ? await movieIdsOnUserServices(user.id, visibleMovies.map((movie) => movie.id))
+    : null;
+const emptyMessage = listEmptyMessage(view, onServices === null);
+const movieRows = visibleMovies.map((movie) => {
+  const seenBy = seenByMovie.get(movie.id) ?? new Set<string>();
+  return {
+    id: movie.id,
+    title: movie.title,
+    poster: posterUrl(movie.poster_path, 'w342'),
+    year: yearFromDate(movie.release_date),
+    status: statuses.get(movie.id) ?? null,
+    addedBy: addedByMovie.get(movie.id) ?? null,
+    people: activePeople.map((person) => ({
+      id: person.userId,
+      label: person.displayName,
+      hasSeen: seenBy.has(person.userId),
+      you: person.userId === user.id,
+    })),
+  };
+});
+const arrangedMovies = arrangeListMovies(movieRows, seenIds, view, onServices);
+---
+
+<Layout title={list.name}>
+  <section class="hero">
+    <div class="list-hero-top">
+      {list.image ? <img class="list-hero-photo" src={`/api/lists/${list.id}/photo`} alt="" /> : null}
+      <div>
+        <h1>{list.name}</h1>
+        <p><a href="/lists">← All lists</a></p>
+        {list.description ? <p class="list-description">{list.description}</p> : null}
+      </div>
+    </div>
+    {
+      role === 'viewer' || role === 'follower' ? (
+        <form method="post" action={`/api/lists/${list.id}/follow`} class="inline-form">
+          <input type="hidden" name="action" value={role === 'follower' ? 'unfollow' : 'follow'} />
+          <button class="button" type="submit">{role === 'follower' ? 'Unfollow' : 'Follow'}</button>
+        </form>
+      ) : null
+    }
+    {
+      tab === 'movies' ? (
+        <ListOptions path={`/lists/custom/${list.id}`} view={view} />
+      ) : null
+    }
+    {tab === 'movies' && view.stream === 'mine' && onServices === null ? <p class="streaming-count"><a href={`/u/${user.username}/streaming`}>Select streaming</a></p> : null}
+    {
+      role === 'invited' ? (
+        <p>
+          <a href={`/lists/custom/${list.id}?tab=details`}>You're invited. Open Details to accept.</a>
+        </p>
+      ) : null
+    }
+  </section>
+
+  <div class="view-toggle detail-tabs" role="tablist" aria-label="List sections">
+    <a
+      class:list={['view-toggle-btn', tab === 'movies' && 'is-active']}
+      href={`/lists/custom/${list.id}${listViewSearch(view, {})}`}
+      role="tab"
+      aria-selected={tab === 'movies'}
+    >
+      Movies
+    </a>
+    <a
+      class:list={['view-toggle-btn', tab === 'details' && 'is-active']}
+      href={`/lists/custom/${list.id}?tab=details`}
+      role="tab"
+      aria-selected={tab === 'details'}
+    >
+      Details
+    </a>
+  </div>
+
+  {
+    tab === 'details' ? (
+      <>
+      <section class="list-section">
+        {
+          role === 'invited' ? (
+            <div class="invite-actions">
+              <form method="post" action={`/api/lists/${list.id}/members`}>
+                <input type="hidden" name="action" value="accept" />
+                <button class="button" type="submit">Accept</button>
+              </form>
+              <form method="post" action={`/api/lists/${list.id}/members`}>
+                <input type="hidden" name="action" value="decline" />
+                <button class="button button-secondary" type="submit">Decline</button>
+              </form>
+            </div>
+          ) : null
+        }
+
+        {
+          editing && canManage ? (
+            <>
+              <form method="post" action={`/api/lists/${list.id}/description`} class="auth-form">
+                <label>
+                  Name
+                  <input class="search-input" type="text" name="name" value={list.name} maxlength="80" required />
+                </label>
+                <label>
+                  Description
+                  <textarea
+                    class="search-input list-description-input"
+                    name="description"
+                    maxlength="500"
+                    rows="4"
+                    placeholder="What is this list for?"
+                  >{list.description}</textarea>
+                </label>
+                <button class="button" type="submit">Save</button>
+              </form>
+              <form method="post" action={`/api/lists/${list.id}/visibility`} class="view-toggle visibility-toggle">
+                <button
+                  class:list={['view-toggle-btn', list.visibility !== 'public' && 'is-active']}
+                  type="submit"
+                  name="visibility"
+                  value="private"
+                >
+                  Private
+                </button>
+                <button
+                  class:list={['view-toggle-btn', list.visibility === 'public' && 'is-active']}
+                  type="submit"
+                  name="visibility"
+                  value="public"
+                >
+                  Public
+                </button>
+              </form>
+              <form method="post" action={`/api/lists/${list.id}/photo`} class="auth-form" enctype="multipart/form-data" data-photo-form>
+                <label>
+                  Photo
+                  <input class="search-input" type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-photo-input />
+                </label>
+                <div class="photo-crop" data-photo-crop hidden>
+                  <div class="photo-crop-frame" data-photo-frame>
+                    <img alt="" data-photo-preview draggable="false" />
+                  </div>
+                  <p class="folder-meta">Drag the photo. This square is the thumbnail.</p>
+                  <label>
+                    Zoom
+                    <input type="range" min="1" max="3" step="0.01" value="1" data-photo-zoom />
+                  </label>
+                </div>
+                <button class="button" type="submit">Save photo</button>
+              </form>
+              {
+                list.image ? (
+                  <form method="post" action={`/api/lists/${list.id}/photo`}>
+                    <input type="hidden" name="action" value="remove" />
+                    <button class="button button-secondary button-small" type="submit">Remove photo</button>
+                  </form>
+                ) : null
+              }
+            </>
+          ) : (
+            <>
+              <p class="folder-meta list-visibility">
+                {list.visibility === 'public' ? 'Public' : 'Private'}
+                {shared ? ' · Shared' : ''}
+              </p>
+              {list.description ? <p class="list-description">{list.description}</p> : null}
+            </>
+          )
+        }
+
+        {
+          ownersShown.length > 0 ? (
+            <>
+              <h2 class="section-title">Owners</h2>
+              <ul class="member-list">
+                {ownersShown.map((person) => (
+                  <li class="member-row">
+                    <a href={`/u/${person.username}`}>
+                      <span class="folder-label">{person.displayName}</span>
+                      <span class="folder-meta">@{person.username} · {roleLabel(person)}</span>
+                    </a>
+                    {
+                      editing && canManage && person.role !== 'owner' && person.userId !== user.id ? (
+                        <div class="member-actions">
+                          <form method="post" action={`/api/lists/${list.id}/members`}>
+                            <input type="hidden" name="action" value="role" />
+                            <input type="hidden" name="role" value="member" />
+                            <input type="hidden" name="userId" value={person.userId} />
+                            <button class="button button-secondary button-small" type="submit">Make member</button>
+                          </form>
+                          <form method="post" action={`/api/lists/${list.id}/members`}>
+                            <input type="hidden" name="action" value="remove" />
+                            <input type="hidden" name="userId" value={person.userId} />
+                            <button class="button button-secondary button-small" type="submit">Remove</button>
+                          </form>
+                        </div>
+                      ) : null
+                    }
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null
+        }
+
+        {
+          membersShown.length > 0 ? (
+            <>
+              <h2 class="section-title">Members</h2>
+              <ul class="member-list">
+                {membersShown.map((person) => (
+                  <li class="member-row">
+                    <a href={`/u/${person.username}`}>
+                      <span class="folder-label">{person.displayName}</span>
+                      <span class="folder-meta">@{person.username} · {roleLabel(person)}</span>
+                    </a>
+                    {
+                      editing && canManage && person.userId !== user.id ? (
+                        <div class="member-actions">
+                          {
+                            person.status === 'active' ? (
+                              <form method="post" action={`/api/lists/${list.id}/members`}>
+                                <input type="hidden" name="action" value="role" />
+                                <input type="hidden" name="role" value="co-owner" />
+                                <input type="hidden" name="userId" value={person.userId} />
+                                <button class="button button-secondary button-small" type="submit">Make co-owner</button>
+                              </form>
+                            ) : null
+                          }
+                          <form method="post" action={`/api/lists/${list.id}/members`}>
+                            <input type="hidden" name="action" value="remove" />
+                            <input type="hidden" name="userId" value={person.userId} />
+                            <button class="button button-secondary button-small" type="submit">
+                              {person.status === 'invited' ? 'Cancel' : 'Remove'}
+                            </button>
+                          </form>
+                        </div>
+                      ) : null
+                    }
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null
+        }
+
+        {
+          editing && canManage ? (
+            <>
+              <h2 class="section-title">Add someone</h2>
+              <form class="inline-form" method="get">
+                <input type="hidden" name="tab" value="details" />
+                <input type="hidden" name="edit" value="1" />
+                <input
+                  class="search-input"
+                  type="search"
+                  name="invite"
+                  value={inviteQuery}
+                  placeholder="Name or username"
+                  aria-label="Search for someone to add to this list"
+                />
+                <button class="button" type="submit">Search</button>
+              </form>
+              {
+                inviteQuery && inviteResults.length === 0 ? (
+                  <p class="empty-state">No one named “{inviteQuery}”.</p>
+                ) : inviteResults.length > 0 ? (
+                  <ul class="member-list">
+                    {inviteRows.map((person) => (
+                      <li class="member-row">
+                        <span>
+                          <span class="folder-label">{person.displayName}</span>
+                          <span class="folder-meta">@{person.username}</span>
+                        </span>
+                        {
+                          person.state ? (
+                            <span class="folder-meta">{person.state === 'active' ? 'In this list' : 'Invited'}</span>
+                          ) : (
+                            <form method="post" action={`/api/lists/${list.id}/members`}>
+                              <input type="hidden" name="action" value="invite" />
+                              <input type="hidden" name="userId" value={person.id} />
+                              <button class="button button-small" type="submit">Add to list</button>
+                            </form>
+                          )
+                        }
+                      </li>
+                    ))}
+                  </ul>
+                ) : null
+              }
+            </>
+          ) : null
+        }
+
+        {
+          editing && (role === 'member' || role === 'co-owner') ? (
+            <div class="list-confirm" data-confirm>
+                <button class="button button-secondary list-detail-action" type="button" data-confirm-open>
+                  Leave list
+                </button>
+                <div class="confirm-box" data-confirm-panel hidden>
+                  <p>Are you sure you want to leave this list?</p>
+                  <form method="post" action={`/api/lists/${list.id}`}>
+                    <input type="hidden" name="action" value="leave" />
+                    <button class="button" type="submit">Leave list</button>
+                  </form>
+                  <button class="button button-secondary" type="button" data-confirm-cancel>Cancel</button>
+                </div>
+              </div>
+          ) : editing && role === 'owner' && !shared ? (
+              <div class="list-confirm" data-confirm>
+                <button class="button button-secondary list-detail-action" type="button" data-confirm-open>
+                  Delete list
+                </button>
+                <div class="confirm-box" data-confirm-panel hidden>
+                  <p>Are you sure you want to delete this list?</p>
+                  <form method="post" action={`/api/lists/${list.id}`}>
+                    <input type="hidden" name="action" value="delete" />
+                    <button class="button" type="submit">Delete list</button>
+                  </form>
+                  <button class="button button-secondary" type="button" data-confirm-cancel>Cancel</button>
+                </div>
+              </div>
+          ) : null
+        }
+
+        {
+          editing ? (
+            <a class="button list-detail-action" href={`/lists/custom/${list.id}?tab=details`}>Done</a>
+          ) : canManage || role === 'member' ? (
+            <a class="button list-detail-action" href={`/lists/custom/${list.id}?tab=details&edit=1`}>Edit</a>
+          ) : null
+        }
+      </section>
+      </>
+    ) : (
+      <>
+        {
+          canEdit ? (
+            <a class="button list-add" href={`/lists/custom/${list.id}/add`}>Add movie</a>
+          ) : null
+        }
+        {arrangedMovies.length === 0 ? (
+      <div class="empty-state">
+        <p>{visibleMovies.length === 0 ? 'Nothing in this list yet.' : emptyMessage}</p>
+      </div>
+    ) : (
+      <ul class="filmography-list">
+        {arrangedMovies.map((movie) => (
+          <li
+            class:list={['filmography-item', movie.status === 'seen' && canEdit && 'filmography-item--seen']}
+            data-movie-status-root
+            data-movie-id={movie.id}
+          >
+            <a href={`/movie/${movie.id}`} class="filmography-link">
+              <div class="filmography-poster">
+                {movie.poster ? <img src={movie.poster} alt="" loading="lazy" /> : <div class="poster-placeholder">No poster</div>}
+              </div>
+              <div class="filmography-copy">
+                <h3>{movie.title}</h3>
+                <p>{movie.year ?? 'TBA'}</p>
+              </div>
+            </a>
+            {
+              canEdit || shared ? (
+                <div class="filmography-status">
+                  {canEdit && <StatePill on={movie.status === 'seen'} removeWhenOn={view.filter === 'unseen'} />}
+                  {
+                    shared || canManage ? (
+                      <div class="seen-menu" data-popup>
+                        <button type="button" class="movie-more" data-popup-button aria-label="List details" aria-expanded="false">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="1.7" />
+                            <circle cx="12" cy="12" r="1.7" />
+                            <circle cx="19" cy="12" r="1.7" />
+                          </svg>
+                        </button>
+                        <div class="seen-panel seen-by" data-popup-panel hidden>
+                          {shared ? <p class="seen-added">Added by {movie.addedBy ?? 'Unknown'}</p> : null}
+                          {
+                            shared
+                              ? movie.people.map((person) => (
+                                  <div class="seen-panel-row">
+                                    <span>{person.label}</span>
+                                    <span
+                                      class:list={['status-badge', person.hasSeen ? 'status-badge--seen' : 'status-badge--unseen']}
+                                      data-you-badge={person.you ? '' : undefined}
+                                    >
+                                      {person.hasSeen ? 'Seen' : 'Not seen'}
+                                    </span>
+                                  </div>
+                                ))
+                              : null
+                          }
+                          {
+                            canManage ? (
+                              <div data-confirm>
+                                <button class="button button-secondary button-small" type="button" data-confirm-open>
+                                  Remove
+                                </button>
+                                <div class="confirm-box" data-confirm-panel hidden>
+                                  <p>Are you sure you want to remove this movie?</p>
+                                  <form method="post" action={`/api/lists/${list.id}/movies`}>
+                                    <input type="hidden" name="action" value="remove" />
+                                    <input type="hidden" name="movieId" value={movie.id} />
+                                    <button class="button button-small" type="submit">Remove</button>
+                                  </form>
+                                  <button class="button button-secondary button-small" type="button" data-confirm-cancel>
+                                    Cancel
+                                  </button>
+                                </div>
+                              </div>
+                            ) : null
+                          }
+                        </div>
+                      </div>
+                    ) : null
+                  }
+                </div>
+              ) : null
+            }
+          </li>
+        ))}
+      </ul>
+        )}
+      </>
+    )
+  }
+  <script>
+    const photoForm = document.querySelector('[data-photo-form]');
+    if (photoForm instanceof HTMLFormElement) {
+      const input = photoForm.querySelector('[data-photo-input]');
+      const crop = photoForm.querySelector('[data-photo-crop]');
+      const frame = photoForm.querySelector('[data-photo-frame]');
+      const preview = photoForm.querySelector('[data-photo-preview]');
+      const zoomInput = photoForm.querySelector('[data-photo-zoom]');
+      if (
+        input instanceof HTMLInputElement &&
+        crop instanceof HTMLElement &&
+        frame instanceof HTMLElement &&
+        preview instanceof HTMLImageElement &&
+        zoomInput instanceof HTMLInputElement
+      ) {
+        const source = new Image();
+        let zoom = 1;
+        let offsetX = 0;
+        let offsetY = 0;
+        let ready = false;
+        let dragging = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+        let objectUrl = '';
+        let applyingCrop = false;
+
+        const frameSize = () => frame.clientWidth;
+        const coverScale = () => {
+          const size = frameSize();
+          return Math.max(size / source.naturalWidth, size / source.naturalHeight);
+        };
+        const clampOffsets = () => {
+          const size = frameSize();
+          const scale = coverScale() * zoom;
+          offsetX = Math.min(0, Math.max(size - source.naturalWidth * scale, offsetX));
+          offsetY = Math.min(0, Math.max(size - source.naturalHeight * scale, offsetY));
+        };
+        const paint = () => {
+          const scale = coverScale() * zoom;
+          preview.style.width = `${source.naturalWidth * scale}px`;
+          preview.style.height = `${source.naturalHeight * scale}px`;
+          preview.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        };
+        const centerImage = () => {
+          const size = frameSize();
+          const scale = coverScale() * zoom;
+          offsetX = (size - source.naturalWidth * scale) / 2;
+          offsetY = (size - source.naturalHeight * scale) / 2;
+          clampOffsets();
+          paint();
+        };
+
+        input.addEventListener('change', () => {
+          if (applyingCrop) return;
+          const file = input.files?.[0];
+          ready = false;
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          if (!file) {
+            crop.hidden = true;
+            return;
+          }
+          objectUrl = URL.createObjectURL(file);
+          source.onload = () => {
+            preview.src = objectUrl;
+            zoom = 1;
+            zoomInput.value = '1';
+            crop.hidden = false;
+            ready = true;
+            centerImage();
+          };
+          source.onerror = () => {
+            crop.hidden = true;
+            ready = false;
+          };
+          source.src = objectUrl;
+        });
+
+        zoomInput.addEventListener('input', () => {
+          if (!ready) return;
+          const next = Number(zoomInput.value);
+          const size = frameSize();
+          const oldScale = coverScale() * zoom;
+          const newScale = coverScale() * next;
+          const center = size / 2;
+          const imageX = (center - offsetX) / oldScale;
+          const imageY = (center - offsetY) / oldScale;
+          zoom = next;
+          offsetX = center - imageX * newScale;
+          offsetY = center - imageY * newScale;
+          clampOffsets();
+          paint();
+        });
+
+        frame.addEventListener('pointerdown', (event) => {
+          if (!ready) return;
+          dragging = true;
+          lastPointerX = event.clientX;
+          lastPointerY = event.clientY;
+          frame.setPointerCapture(event.pointerId);
+        });
+        frame.addEventListener('pointermove', (event) => {
+          if (!dragging) return;
+          offsetX += event.clientX - lastPointerX;
+          offsetY += event.clientY - lastPointerY;
+          lastPointerX = event.clientX;
+          lastPointerY = event.clientY;
+          clampOffsets();
+          paint();
+        });
+        const stopDrag = () => {
+          dragging = false;
+        };
+        frame.addEventListener('pointerup', stopDrag);
+        frame.addEventListener('pointercancel', stopDrag);
+
+        photoForm.addEventListener('submit', (event) => {
+          if (!ready) return;
+          event.preventDefault();
+          const output = 640;
+          const canvas = document.createElement('canvas');
+          canvas.width = output;
+          canvas.height = output;
+          const context = canvas.getContext('2d');
+          if (!context) {
+            photoForm.submit();
+            return;
+          }
+          const size = frameSize();
+          const scale = coverScale() * zoom;
+          context.drawImage(source, -offsetX / scale, -offsetY / scale, size / scale, size / scale, 0, 0, output, output);
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              photoForm.submit();
+              return;
+            }
+            const cropped = new File([blob], 'photo.jpg', { type: 'image/jpeg' });
+            const data = new DataTransfer();
+            data.items.add(cropped);
+            applyingCrop = true;
+            input.files = data.files;
+            photoForm.submit();
+          }, 'image/jpeg', 0.92);
+        });
+      }
+    }
+
+    document.querySelectorAll('[data-confirm]').forEach((root) => {
+      const open = root.querySelector('[data-confirm-open]');
+      const panel = root.querySelector('[data-confirm-panel]');
+      const cancel = root.querySelector('[data-confirm-cancel]');
+      if (!(open instanceof HTMLElement) || !(panel instanceof HTMLElement)) return;
+      open.addEventListener('click', () => {
+        open.hidden = true;
+        panel.hidden = false;
+      });
+      cancel?.addEventListener('click', () => {
+        panel.hidden = true;
+        open.hidden = false;
+      });
+    });
+  </script>
+</Layout>

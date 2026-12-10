@@ -338,6 +338,14 @@ main {
   margin-bottom: 1rem;
 }
 
+.list-add {
+  margin: 0 0 1rem;
+}
+
+.add-movie-results {
+  margin-top: 1rem;
+}
+
 .section-title {
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -370,6 +378,7 @@ main {
 }
 
 .poster-frame {
+  display: block;
   aspect-ratio: 2 / 3;
   border-radius: var(--radius);
   overflow: hidden;
@@ -800,6 +809,41 @@ main {
   white-space: pre-wrap;
 }
 
+.list-visibility {
+  margin: 0;
+}
+
+.list-detail-action {
+  margin-top: 1.25rem;
+}
+
+.list-detail-action[hidden] {
+  display: none;
+}
+
+.list-section > .section-title {
+  margin-top: 1.25rem;
+}
+
+.confirm-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.confirm-box[hidden] {
+  display: none;
+}
+
+.confirm-box p {
+  margin: 0;
+}
+
+.confirm-box form {
+  margin: 0;
+}
+
 .list-description-input {
   width: 100%;
   min-height: 7rem;
@@ -1169,6 +1213,88 @@ main {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
+.folder-card:has(.folder-thumb) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  justify-content: flex-start;
+}
+
+.folder-card-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0;
+}
+
+.folder-thumb {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.photo-crop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.photo-crop-frame {
+  position: relative;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #111;
+  touch-action: none;
+  cursor: grab;
+}
+
+.photo-crop-frame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.photo-crop input[type='range'] {
+  width: 100%;
+}
+
+.list-hero-top {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.list-hero-photo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.member-actions form {
+  margin: 0;
+}
+
 .folder-card--static {
   gap: 0.75rem;
 }
@@ -1181,6 +1307,15 @@ main {
   align-items: center;
   justify-content: start;
   min-height: 0;
+  padding: 0.55rem 0.85rem;
+}
+
+.person-hit-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  min-width: 0;
 }
 
 .person-hit img,
@@ -1220,6 +1355,65 @@ main {
 .folder-meta {
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+.lists-hero {
+  margin-bottom: 1.25rem;
+}
+
+.lists-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lists-heading h1 {
+  margin: 0;
+}
+
+.lists-heading .button {
+  flex-shrink: 0;
+}
+
+.arrange-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.arrange-panel[hidden] {
+  display: none;
+}
+
+.arrange-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.arrange-moves {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.arrange-moves .button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
 }
 
 .simple-list,
@@ -1460,9 +1654,19 @@ a.button {
 }
 
 .movie-actions-row > .list-menu,
-.movie-actions-row > a.button {
+.movie-actions-row > a.button,
+.movie-actions-row > form {
   flex: 1 1 0;
   min-width: 0;
+}
+
+.movie-actions-row > form {
+  display: flex;
+}
+
+.movie-actions-row > form .button {
+  width: 100%;
+  min-height: 2.5rem;
 }
 
 .movie-actions-row .list-menu > .button {
@@ -1858,7 +2062,8 @@ button.star-slot {
   border-color: rgba(255, 255, 255, 0.72);
 }
 
-.filmography-item--seen {
+.filmography-item--seen .filmography-link,
+.filmography-item--seen .state-pill {
   opacity: 0.72;
 }
 
@@ -2182,11 +2387,26 @@ button.star-slot {
 .seen-menu > button {
   position: relative;
   z-index: 7;
-  width: auto;
-  min-height: 0;
-  padding: 0.28rem 0.6rem;
-  font-size: 0.78rem;
-  line-height: 1.2;
+}
+
+.movie-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.movie-more svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
 }
 
 .seen-panel,
@@ -2215,13 +2435,21 @@ button.star-slot {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  min-width: 12rem;
-  max-width: 16rem;
+  min-width: 15.5rem;
+  max-width: 18rem;
   padding: 0.7rem;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius);
-  background: var(--bg-card);
+  background-color: #161616;
   box-shadow: var(--shadow);
+}
+
+.seen-added {
+  margin: 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.78rem;
 }
 
 .seen-panel-row {
@@ -2230,6 +2458,27 @@ button.star-slot {
   justify-content: space-between;
   gap: 0.75rem;
   font-size: 0.82rem;
+}
+
+.seen-panel-row > span:first-child {
+  min-width: 0;
+}
+
+.seen-panel .status-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.seen-panel .confirm-box {
+  margin-top: 0.35rem;
+}
+
+.seen-panel form {
+  margin: 0.2rem 0 0;
+}
+
+.seen-panel form .button {
+  width: 100%;
 }
 
 .state-pill {
@@ -2461,6 +2710,11 @@ button.star-slot {
     gap: 0.7rem 0.55rem;
   }
 
+  .poster-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
   .movie-card {
     gap: 0.4rem;
   }
@@ -2500,7 +2754,8 @@ button.star-slot {
   }
 
   .movie-actions-row .list-menu > .button,
-  .movie-actions-row > a.button {
+  .movie-actions-row > a.button,
+  .movie-actions-row > form .button {
     width: 100%;
     min-height: 2.5rem;
     padding-inline: 0.35rem;
@@ -2524,6 +2779,14 @@ button.star-slot {
   .list-menu {
     grid-column: 1 / -1;
     align-self: stretch;
+  }
+
+  .list-add,
+  .list-detail-action,
+  .confirm-box .button {
+    display: flex;
+    width: 100%;
+    justify-content: center;
   }
 
   .detail-tabs {

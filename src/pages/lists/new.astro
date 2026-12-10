@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+---
+
+<Layout title="New list">
+  <section class="hero lists-hero">
+    <h1>New list</h1>
+  </section>
+  <form method="post" action="/api/lists" class="auth-form">
+    <label>
+      Name
+      <input class="search-input" type="text" name="name" maxlength="80" required />
+    </label>
+    <button class="button" type="submit">Create list</button>
+  </form>
+</Layout>

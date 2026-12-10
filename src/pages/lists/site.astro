@@ -1,35 +1,33 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import SiteListFollow from '../../components/SiteListFollow.astro';
-import { getFollowedSiteListSlugs, SITE_LISTS } from '../../lib/site-lists';
+import { getFollowedSiteListCards } from '../../lib/site-lists';
 
 const user = Astro.locals.user;
 if (!user) return Astro.redirect('/login');
 
-const followed = await getFollowedSiteListSlugs(user.id);
+const siteLists = await getFollowedSiteListCards(user.id);
 ---
 
-<Layout title="Site lists">
-  <section class="hero">
-    <h1>Site lists</h1>
-    <p>
-      These are made by Film Stax, not by you. Follow one and it shows up on your lists page. Your
-      watchlist, your own lists, and the directors and actors you pin stay separate.
-    </p>
-    <p><a href="/lists">← Your lists</a></p>
+<Layout title="Site Lists">
+  <section class="hero lists-hero">
+    <div class="lists-heading">
+      <h1>Site Lists</h1>
+      <a class="button button-small" href="/lists/site/find">Find Lists</a>
+    </div>
   </section>
 
-  <div class="folder-grid">
-    {
-      SITE_LISTS.map((list) => (
-        <div class="folder-card folder-card--static">
-          <a class="folder-label" href={list.href}>
-            {list.name}
+  {
+    siteLists.length === 0 ? (
+      <p class="folder-meta">You are not following any site lists yet.</p>
+    ) : (
+      <div class="folder-grid">
+        {siteLists.map((list) => (
+          <a href={list.href} class="folder-card">
+            <span class="folder-label">{list.name}</span>
+            <span class="folder-meta">{list.meta}</span>
           </a>
-          <span class="folder-meta">{list.description}</span>
-          <SiteListFollow slug={list.slug} following={followed.has(list.slug)} />
-        </div>
-      ))
-    }
-  </div>
+        ))}
+      </div>
+    )
+  }
 </Layout>

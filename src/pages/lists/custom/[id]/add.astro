@@ -1,0 +1,35 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import AddMovieSearch from '../../../../components/AddMovieSearch.astro';
+import { canEditList, getAccessibleList, getListMovieIds } from '../../../../lib/lists';
+import { searchMovies } from '../../../../lib/tmdb';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const listId = Astro.params.id;
+if (!listId) return Astro.redirect('/lists');
+
+const access = await getAccessibleList(user.id, listId);
+if (!access || !canEditList(access.role)) return Astro.redirect('/lists');
+
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+const [movieIds, search] = await Promise.all([
+  getListMovieIds(listId),
+  query ? searchMovies(query).catch(() => null) : Promise.resolve(null),
+]);
+const results = search?.results.slice(0, 12) ?? [];
+---
+
+<Layout title={`Add to ${access.list.name}`}>
+  <section class="hero">
+    <h1>Add a movie</h1>
+    <p>{access.list.name}</p>
+  </section>
+  <AddMovieSearch
+    query={query}
+    movies={results}
+    includedIds={movieIds}
+    addQuery={`add=${encodeURIComponent(listId)}`}
+  />
+</Layout>

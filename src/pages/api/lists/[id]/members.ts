@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { inviteToList, removeListMember, respondToInvite } from '../../../../lib/lists';
+import { inviteToList, removeListMember, respondToInvite, setListMemberRole } from '../../../../lib/lists';
 import { sameOriginPath } from '../../../../lib/redirect';
 
 export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
@@ -15,6 +15,11 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
 
   if (action === 'invite') {
     await inviteToList(locals.user.id, listId, userId);
+  } else if (action === 'role') {
+    const role = String(form.get('role') ?? '');
+    if (role === 'member' || role === 'co-owner') {
+      await setListMemberRole(locals.user.id, listId, userId, role);
+    }
   } else if (action === 'accept') {
     await respondToInvite(locals.user.id, listId, true);
   } else if (action === 'decline') {

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ListFolderCard from '../../components/ListFolderCard.astro';
 import { getActivityCounts } from '../../lib/activity';
 import { getFollowCounts, getUserByUsername, isFollowing } from '../../lib/follows';
 import { getEditableLists, getProfileLists } from '../../lib/lists';
@@ -138,14 +139,7 @@ function tally(count: number, singular: string, plural: string): string {
           ) : (
             <div class="folder-grid">
               {profileLists.map((list) => (
-                <a href={`/lists/custom/${list.id}`} class="folder-card">
-                  <span class="folder-label">{list.name}</span>
-                  <span class="folder-meta">
-                    {list.seen} / {list.total} seen
-                    {list.visibility === 'public' ? ' · Public' : ' · Private'}
-                    {list.collaborators.length > 0 ? ` · with ${list.collaborators.join(', ')}` : ''}
-                  </span>
-                </a>
+                <ListFolderCard list={list} />
               ))}
             </div>
           )

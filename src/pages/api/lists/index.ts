@@ -6,7 +6,7 @@ export const POST: APIRoute = async ({ locals, request, redirect }) => {
 
   const form = await request.formData();
   const name = String(form.get('name') ?? '').trim();
-  if (!name) return redirect('/lists?error=name');
+  if (!name) return redirect('/lists/new');
 
   const list = await createUserList(locals.user.id, name);
   return redirect(`/lists/custom/${list.id}`);

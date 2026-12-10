@@ -7,15 +7,23 @@ interface ListOption {
   name: string;
 }
 
+interface AddTarget {
+  name: string;
+  action: string;
+  returnTo: string;
+  already: boolean;
+}
+
 interface Props {
   movieId: number;
   user: User | null;
   status: MovieStatus | null;
   lists: ListOption[];
   trailer: { name: string; url: string } | null;
+  addTo?: AddTarget | null;
 }
 
-const { movieId, user, status, lists, trailer } = Astro.props;
+const { movieId, user, status, lists, trailer, addTo = null } = Astro.props;
 const statusLabel = status === 'seen' ? 'Seen' : status === 'want' ? 'Watchlist' : 'Unseen';
 const choices = [
   { value: 'want', label: 'Watchlist' },
@@ -74,7 +82,15 @@ const choices = [
           ) : null
         }
         {
-          user ? (
+          user && addTo ? (
+            <form method="post" action={addTo.action} data-return-replace>
+              <input type="hidden" name="movieId" value={movieId} />
+              <input type="hidden" name="returnTo" value={addTo.returnTo} />
+              <button class="button button-small" type="submit" aria-label={`Add to ${addTo.name}`}>
+                {addTo.already ? 'Added' : 'Add'}
+              </button>
+            </form>
+          ) : user ? (
             lists.length > 0 ? (
               <div class="list-menu align-end" data-popup>
                 <button type="button" class="button button-secondary button-small" data-popup-button aria-expanded="false">

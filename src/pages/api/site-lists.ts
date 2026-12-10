@@ -8,10 +8,10 @@ export const POST: APIRoute = async ({ locals, request, redirect }) => {
   const form = await request.formData();
   const slug = String(form.get('slug') ?? '');
   const action = String(form.get('action') ?? '');
-  if (!isSiteListSlug(slug)) return redirect('/lists/site');
+  if (!isSiteListSlug(slug)) return redirect('/lists/site/find');
 
   if (action === 'unfollow') await unfollowSiteList(locals.user.id, slug);
   else await followSiteList(locals.user.id, slug);
 
-  return redirect(sameOriginPath(request, '/lists/site'));
+  return redirect(sameOriginPath(request, '/lists/site/find'));
 };

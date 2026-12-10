@@ -1,0 +1,32 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SiteListFollow from '../../../components/SiteListFollow.astro';
+import { getFollowedSiteListSlugs, SITE_LISTS } from '../../../lib/site-lists';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const followed = await getFollowedSiteListSlugs(user.id);
+---
+
+<Layout title="Find lists">
+  <section class="hero">
+    <h1>Find lists</h1>
+    <p>These are made by Film Stax. Follow one and it shows up under Site Lists.</p>
+    <p><a href="/lists/site">← Site lists</a></p>
+  </section>
+
+  <div class="folder-grid">
+    {
+      SITE_LISTS.map((list) => (
+        <div class="folder-card folder-card--static">
+          <a class="folder-label" href={list.href}>
+            {list.name}
+          </a>
+          <span class="folder-meta">{list.description}</span>
+          <SiteListFollow slug={list.slug} following={followed.has(list.slug)} />
+        </div>
+      ))
+    }
+  </div>
+</Layout>

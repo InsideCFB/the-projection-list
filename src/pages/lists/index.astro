@@ -2,146 +2,178 @@
 import Layout from '../../layouts/Layout.astro';
 import {
   getCustomListSummaries,
+  getListSectionOrder,
   getPendingInvites,
   getPinnedActors,
   getPinnedDirectors,
   getWatchlistMovieIds,
+  type ListSectionKey,
 } from '../../lib/lists';
-import { getFollowedSiteListCards } from '../../lib/site-lists';
+import { getFollowedSiteListSlugs } from '../../lib/site-lists';
 
 const user = Astro.locals.user;
 if (!user) {
   return Astro.redirect('/login');
 }
 
-const [customLists, pinnedDirectors, pinnedActors, watchlistIds, invites, siteLists] =
+const [customLists, pinnedDirectors, pinnedActors, watchlistIds, invites, followedSiteLists, order] =
   await Promise.all([
     getCustomListSummaries(user.id),
     getPinnedDirectors(user.id),
     getPinnedActors(user.id),
     getWatchlistMovieIds(user.id),
     getPendingInvites(user.id),
-    getFollowedSiteListCards(user.id),
+    getFollowedSiteListSlugs(user.id),
+    getListSectionOrder(user.id),
   ]);
+
+const personalLists = customLists.filter((list) => list.collaborators.length === 0);
+const sharedLists = customLists.filter((list) => list.collaborators.length > 0);
+const arranging = Astro.url.searchParams.get('arrange') === '1';
+
+const sectionLabels: Record<ListSectionKey, string> = {
+  watchlist: 'Watchlist',
+  mine: 'My Lists',
+  directors: 'Directors',
+  actors: 'Actors',
+  site: 'Site Lists',
+};
+
+const shown: Record<ListSectionKey, boolean> = {
+  watchlist: watchlistIds.length > 0,
+  mine: true,
+  directors: pinnedDirectors.length > 0,
+  actors: pinnedActors.length > 0,
+  site: true,
+};
 ---
 
-<Layout title="My Lists">
-  <section class="hero">
-    <h1>Lists</h1>
-    <p>
-      Your watchlist, your own lists, and the directors and actors you pin are yours. Site lists are
-      made by Film Stax. Follow one and it shows up here. Seen status stays global either way.
-    </p>
-  </section>
-
-  <section class="list-section">
-    <div class="section-header">
-      <h2 class="section-title">Watchlist</h2>
+<Layout title="Lists">
+  <section class="hero lists-hero">
+    <div class="lists-heading">
+      <h1>Lists</h1>
+      <button
+        type="button"
+        class="movie-more"
+        data-arrange-button
+        aria-label="Arrange lists"
+        aria-expanded={arranging ? 'true' : 'false'}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="5" cy="12" r="1.7" />
+          <circle cx="12" cy="12" r="1.7" />
+          <circle cx="19" cy="12" r="1.7" />
+        </svg>
+      </button>
     </div>
-    <div class="folder-grid">
-      <a href="/lists/watchlist" class="folder-card">
-        <span class="folder-label">Watchlist</span>
-        <span class="folder-meta">{watchlistIds.length} to watch</span>
-      </a>
+    <div class="arrange-panel" data-arrange-panel hidden={!arranging}>
+      {
+        order.map((key, index) => (
+          <div class="arrange-row">
+            <span>{sectionLabels[key]}</span>
+            <form method="post" action="/api/lists/order" class="arrange-moves">
+              <input type="hidden" name="key" value={key} />
+              <button class="button button-secondary button-small" type="submit" name="direction" value="up" disabled={index === 0}>
+                Up
+              </button>
+              <button
+                class="button button-secondary button-small"
+                type="submit"
+                name="direction"
+                value="down"
+                disabled={index === order.length - 1}
+              >
+                Down
+              </button>
+            </form>
+          </div>
+        ))
+      }
+      <a class="button button-secondary button-small" href="/lists">Done</a>
     </div>
-  </section>
-
-  <section class="list-section">
-    <div class="section-header">
-      <h2 class="section-title">Directors and actors</h2>
-    </div>
-    <div class="folder-grid">
-      <a href="/lists/directors" class="folder-card">
-        <span class="folder-label">Directors</span>
-        <span class="folder-meta">{pinnedDirectors.length} pinned</span>
-      </a>
-      <a href="/lists/actors" class="folder-card">
-        <span class="folder-label">Actors</span>
-        <span class="folder-meta">{pinnedActors.length} pinned</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="list-section">
-    <div class="section-header">
-      <h2 class="section-title">Site lists</h2>
-      <a class="section-link" href="/lists/site">Find lists</a>
-    </div>
-    {
-      siteLists.length === 0 ? (
-        <div class="empty-state">
-          <p>You are not following any site lists yet.</p>
-        </div>
-      ) : (
-        <div class="folder-grid">
-          {siteLists.map((list) => (
-            <a href={list.href} class="folder-card">
-              <span class="folder-label">{list.name}</span>
-              <span class="folder-meta">{list.meta}</span>
-            </a>
-          ))}
-        </div>
-      )
-    }
   </section>
 
   {
     invites.length > 0 ? (
-      <section class="list-section">
-        <div class="section-header">
-          <h2 class="section-title">Invites</h2>
-        </div>
-        <div class="folder-grid">
-          {invites.map((invite) => (
-            <div class="folder-card">
-              <span class="folder-label">{invite.listName}</span>
-              <span class="folder-meta">From {invite.ownerName}</span>
-              <div class="invite-actions">
-                <form method="post" action={`/api/lists/${invite.listId}/members`}>
-                  <input type="hidden" name="action" value="accept" />
-                  <button class="button button-small" type="submit">Accept</button>
-                </form>
-                <form method="post" action={`/api/lists/${invite.listId}/members`}>
-                  <input type="hidden" name="action" value="decline" />
-                  <button class="button button-secondary button-small" type="submit">Decline</button>
-                </form>
-              </div>
+      <div class="list-stack">
+        {invites.map((invite) => (
+          <div class="folder-card">
+            <span class="folder-label">{invite.listName}</span>
+            <span class="folder-meta">From {invite.ownerName}</span>
+            <div class="invite-actions">
+              <form method="post" action={`/api/lists/${invite.listId}/members`}>
+                <input type="hidden" name="action" value="accept" />
+                <button class="button button-small" type="submit">Accept</button>
+              </form>
+              <form method="post" action={`/api/lists/${invite.listId}/members`}>
+                <input type="hidden" name="action" value="decline" />
+                <button class="button button-secondary button-small" type="submit">Decline</button>
+              </form>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        ))}
+      </div>
     ) : null
   }
 
-  <section class="list-section">
-    <div class="section-header">
-      <h2 class="section-title">Your lists</h2>
-    </div>
-
-    <form method="post" action="/api/lists" class="inline-form">
-      <input class="search-input" type="text" name="name" placeholder="New list name…" required />
-      <button class="button" type="submit">Create list</button>
-    </form>
-
+  <div class="list-stack">
     {
-      customLists.length === 0 ? (
-        <div class="empty-state" style="margin-top: 1rem;">
-          <p>No custom lists yet. Create one above.</p>
-        </div>
-      ) : (
-        <div class="folder-grid">
-          {customLists.map((list) => (
-            <a href={`/lists/custom/${list.id}`} class="folder-card">
-              <span class="folder-label">{list.name}</span>
+      order.map((key) => {
+        if (!shown[key]) return null;
+        if (key === 'watchlist') {
+          return (
+            <a href="/lists/watchlist" class="folder-card">
+              <span class="folder-label">Watchlist</span>
+              <span class="folder-meta">{watchlistIds.length} to watch</span>
+            </a>
+          );
+        }
+        if (key === 'directors') {
+          return (
+            <a href="/lists/directors" class="folder-card">
+              <span class="folder-label">Directors</span>
+              <span class="folder-meta">{pinnedDirectors.length} Followed</span>
+            </a>
+          );
+        }
+        if (key === 'actors') {
+          return (
+            <a href="/lists/actors" class="folder-card">
+              <span class="folder-label">Actors</span>
+              <span class="folder-meta">{pinnedActors.length} Followed</span>
+            </a>
+          );
+        }
+        if (key === 'mine') {
+          return (
+            <a href="/lists/mine" class="folder-card">
+              <span class="folder-label">My Lists</span>
               <span class="folder-meta">
-                {list.seen} / {list.total} seen
-                {list.visibility === 'public' ? ' · Public' : ' · Private'}
-                {list.collaborators.length > 0 ? ` · with ${list.collaborators.join(', ')}` : ''}
+                {personalLists.length} personal · {sharedLists.length} shared
               </span>
             </a>
-          ))}
-        </div>
-      )
+          );
+        }
+        return (
+          <a href="/lists/site" class="folder-card">
+            <span class="folder-label">Site Lists</span>
+            <span class="folder-meta">{followedSiteLists.size} lists</span>
+          </a>
+        );
+      })
     }
-  </section>
+  </div>
+
+  <script>
+    const arrangeButton = document.querySelector('[data-arrange-button]');
+    const arrangePanel = document.querySelector('[data-arrange-panel]');
+    if (arrangeButton instanceof HTMLButtonElement && arrangePanel instanceof HTMLElement) {
+      arrangeButton.addEventListener('click', () => {
+        const open = arrangePanel.hidden;
+        arrangePanel.hidden = !open;
+        arrangeButton.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+  </script>
 </Layout>

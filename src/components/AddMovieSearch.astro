@@ -1,0 +1,61 @@
+---
+import type { MovieSummary } from '../lib/tmdb';
+import { posterUrl, yearFromDate } from '../lib/tmdb';
+
+interface Props {
+  query: string;
+  movies: MovieSummary[];
+  includedIds: number[];
+  addQuery: string;
+}
+
+const { query, movies, includedIds, addQuery } = Astro.props;
+const included = new Set(includedIds);
+---
+
+<form class="inline-form" method="get" data-suggest="movies" data-suggest-query={addQuery}>
+  <div class="suggest">
+    <input
+      class="search-input"
+      type="search"
+      name="q"
+      value={query}
+      placeholder="Search"
+      aria-label="Search movies"
+      autocomplete="off"
+      autofocus
+    />
+    <div class="suggest-panel" hidden></div>
+  </div>
+</form>
+
+{
+  query && movies.length === 0 ? (
+    <p class="empty-state">No movies found for “{query}”.</p>
+  ) : movies.length > 0 ? (
+    <ul class="filmography-list add-movie-results">
+      {movies.map((movie) => {
+        const poster = posterUrl(movie.poster_path, 'w342');
+        const year = yearFromDate(movie.release_date);
+        return (
+          <li class="filmography-item">
+            <a class="filmography-link" href={`/movie/${movie.id}?${addQuery}`}>
+              <div class="filmography-poster">
+                {poster ? (
+                  <img src={poster} alt="" loading="lazy" width="342" height="513" />
+                ) : (
+                  <div class="poster-placeholder">No poster</div>
+                )}
+              </div>
+              <div class="filmography-copy">
+                <h3>{movie.title}</h3>
+                <p>{year ?? 'TBA'}</p>
+              </div>
+            </a>
+            {included.has(movie.id) ? <span class="status-badge status-badge--seen">Added</span> : null}
+          </li>
+        );
+      })}
+    </ul>
+  ) : null
+}

@@ -1,9 +1,11 @@
 import { and, asc, desc, eq, inArray, or } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import { db, ensureDatabase } from './db';
+import { deleteListPhoto } from './list-photo';
 import { getMovieStatusesForUser } from './movie-status';
 import {
   bestPictureNominees,
+  listFollows,
   listMembers,
   listMovies,
   lists,
@@ -110,6 +112,21 @@ export async function getCustomListSummaries(userId: string) {
   return summarizeListCards(userId, await getEditableLists(userId));
 }
 
+export async function getFollowedListSummaries(userId: string) {
+  await ensureDatabase();
+  const [followed, editable] = await Promise.all([
+    db
+      .select({ list: lists })
+      .from(listFollows)
+      .innerJoin(lists, eq(listFollows.listId, lists.id))
+      .where(and(eq(listFollows.userId, userId), eq(lists.visibility, 'public'))),
+    getEditableLists(userId),
+  ]);
+  const editing = new Set(editable.map((list) => list.id));
+  const visible = followed.map((row) => row.list).filter((list) => !editing.has(list.id));
+  return summarizeListCards(userId, visible);
+}
+
 export async function getProfileLists(profileUserId: string, viewerId: string, profileName: string) {
   await ensureDatabase();
   const editable = await getEditableLists(profileUserId);
@@ -142,10 +159,14 @@ export async function createUserList(userId: string, name: string) {
   return rows[0];
 }
 
-export type ListRole = 'owner' | 'member' | 'invited' | 'viewer';
+export type ListRole = 'owner' | 'co-owner' | 'member' | 'invited' | 'follower' | 'viewer';
 
 export function canEditList(role: ListRole): boolean {
-  return role === 'owner' || role === 'member';
+  return role === 'owner' || role === 'co-owner' || role === 'member';
+}
+
+export function canManageList(role: ListRole): boolean {
+  return role === 'owner' || role === 'co-owner';
 }
 
 export async function getAccessibleList(userId: string, listId: string) {
@@ -156,36 +177,60 @@ export async function getAccessibleList(userId: string, listId: string) {
   if (list.userId === userId) return { list, role: 'owner' as const };
 
   const members = await db
-    .select({ status: listMembers.status })
+    .select({ status: listMembers.status, role: listMembers.role })
     .from(listMembers)
     .where(and(eq(listMembers.listId, listId), eq(listMembers.userId, userId)))
     .limit(1);
-  if (members[0]?.status === 'active') return { list, role: 'member' as const };
+  if (members[0]?.status === 'active') {
+    return { list, role: members[0].role === 'co-owner' ? ('co-owner' as const) : ('member' as const) };
+  }
   if (members[0]?.status === 'invited') return { list, role: 'invited' as const };
-  if (list.visibility === 'public') return { list, role: 'viewer' as const };
+  if (list.visibility === 'public') {
+    const followed = await db
+      .select({ userId: listFollows.userId })
+      .from(listFollows)
+      .where(and(eq(listFollows.listId, listId), eq(listFollows.userId, userId)))
+      .limit(1);
+    return { list, role: followed[0] ? ('follower' as const) : ('viewer' as const) };
+  }
   return null;
 }
 
 export async function setListVisibility(
-  ownerId: string,
+  userId: string,
   listId: string,
   visibility: 'private' | 'public',
 ): Promise<boolean> {
   await ensureDatabase();
-  const list = await getUserList(ownerId, listId);
-  if (!list) return false;
+  const access = await getAccessibleList(userId, listId);
+  if (!access || !canManageList(access.role)) return false;
   await db.update(lists).set({ visibility }).where(eq(lists.id, listId));
   return true;
 }
 
-export async function updateListDescription(ownerId: string, listId: string, description: string): Promise<boolean> {
+export async function updateListDetails(
+  userId: string,
+  listId: string,
+  name: string,
+  description: string,
+): Promise<boolean> {
   await ensureDatabase();
-  const list = await getUserList(ownerId, listId);
-  if (!list) return false;
+  const access = await getAccessibleList(userId, listId);
+  if (!access || !canManageList(access.role)) return false;
+  const nextName = name.trim().slice(0, 80);
+  if (!nextName) return false;
   await db
     .update(lists)
-    .set({ description: description.trim().slice(0, 500) })
+    .set({ name: nextName, description: description.trim().slice(0, 500) })
     .where(eq(lists.id, listId));
+  return true;
+}
+
+export async function updateListImage(userId: string, listId: string, image: string | null): Promise<boolean> {
+  await ensureDatabase();
+  const access = await getAccessibleList(userId, listId);
+  if (!access || !canManageList(access.role)) return false;
+  await db.update(lists).set({ image }).where(eq(lists.id, listId));
   return true;
 }
 
@@ -193,7 +238,7 @@ export type ListParticipant = {
   userId: string;
   username: string;
   displayName: string;
-  role: 'owner' | 'member';
+  role: 'owner' | 'co-owner' | 'member';
   status: 'active' | 'invited';
 };
 
@@ -210,6 +255,7 @@ export async function getListParticipants(listId: string, ownerId: string): Prom
         userId: listMembers.userId,
         username: users.username,
         status: listMembers.status,
+        role: listMembers.role,
         displayName: users.displayName,
       })
       .from(listMembers)
@@ -235,7 +281,7 @@ export async function getListParticipants(listId: string, ownerId: string): Prom
       userId: member.userId,
       username: member.username,
       displayName: member.displayName,
-      role: 'member',
+      role: member.role === 'co-owner' ? 'co-owner' : 'member',
       status: member.status,
     });
   }
@@ -258,17 +304,17 @@ export async function getPendingInvites(userId: string) {
     .orderBy(asc(lists.name));
 }
 
-export async function inviteToList(ownerId: string, listId: string, inviteeId: string): Promise<boolean> {
+export async function inviteToList(actorId: string, listId: string, inviteeId: string): Promise<boolean> {
   await ensureDatabase();
-  const list = await getUserList(ownerId, listId);
-  if (!list || !inviteeId || inviteeId === ownerId) return false;
+  const access = await getAccessibleList(actorId, listId);
+  if (!access || !canManageList(access.role) || !inviteeId || inviteeId === access.list.userId) return false;
 
   const invitee = await db.select({ id: users.id }).from(users).where(eq(users.id, inviteeId)).limit(1);
   if (!invitee[0]) return false;
 
   await db
     .insert(listMembers)
-    .values({ listId, userId: inviteeId, status: 'invited', createdAt: new Date() })
+    .values({ listId, userId: inviteeId, status: 'invited', role: 'member', createdAt: new Date() })
     .onConflictDoNothing();
   return true;
 }
@@ -296,25 +342,76 @@ export async function respondToInvite(userId: string, listId: string, accept: bo
   return true;
 }
 
+export async function leaveSharedList(userId: string, listId: string): Promise<boolean> {
+  await ensureDatabase();
+  const access = await getAccessibleList(userId, listId);
+  if (!access || (access.role !== 'member' && access.role !== 'co-owner')) return false;
+  await db
+    .delete(listMembers)
+    .where(and(eq(listMembers.listId, listId), eq(listMembers.userId, userId)));
+  return true;
+}
+
+export async function setListMemberRole(
+  actorId: string,
+  listId: string,
+  memberId: string,
+  role: 'member' | 'co-owner',
+): Promise<boolean> {
+  await ensureDatabase();
+  const access = await getAccessibleList(actorId, listId);
+  if (!access || !canManageList(access.role) || !memberId || memberId === actorId) return false;
+  if (memberId === access.list.userId) return false;
+  const rows = await db
+    .select({ userId: listMembers.userId })
+    .from(listMembers)
+    .where(and(eq(listMembers.listId, listId), eq(listMembers.userId, memberId), eq(listMembers.status, 'active')))
+    .limit(1);
+  if (!rows[0]) return false;
+  await db
+    .update(listMembers)
+    .set({ role })
+    .where(and(eq(listMembers.listId, listId), eq(listMembers.userId, memberId)));
+  return true;
+}
+
 export async function removeListMember(actorId: string, listId: string, memberId: string): Promise<boolean> {
   await ensureDatabase();
   if (!memberId) return false;
+  const access = await getAccessibleList(actorId, listId);
+  if (!access) return false;
 
   if (memberId === actorId) {
-    const owned = await getUserList(actorId, listId);
-    if (owned) return false;
+    if (access.role !== 'member' && access.role !== 'co-owner') return false;
     await db
       .delete(listMembers)
       .where(and(eq(listMembers.listId, listId), eq(listMembers.userId, actorId)));
     return true;
   }
 
-  const owned = await getUserList(actorId, listId);
-  if (!owned || memberId === owned.userId) return false;
+  if (memberId === access.list.userId || !canManageList(access.role)) return false;
   await db
     .delete(listMembers)
     .where(and(eq(listMembers.listId, listId), eq(listMembers.userId, memberId)));
   return true;
+}
+
+export async function followList(userId: string, listId: string): Promise<boolean> {
+  await ensureDatabase();
+  const access = await getAccessibleList(userId, listId);
+  if (!access || access.list.visibility !== 'public' || canEditList(access.role)) return false;
+  await db
+    .insert(listFollows)
+    .values({ userId, listId, createdAt: new Date() })
+    .onConflictDoNothing();
+  return true;
+}
+
+export async function unfollowList(userId: string, listId: string): Promise<void> {
+  await ensureDatabase();
+  await db
+    .delete(listFollows)
+    .where(and(eq(listFollows.userId, userId), eq(listFollows.listId, listId)));
 }
 
 export async function getUserList(userId: string, listId: string) {
@@ -331,6 +428,12 @@ export async function deleteUserList(userId: string, listId: string): Promise<bo
   await ensureDatabase();
   const list = await getUserList(userId, listId);
   if (!list) return false;
+  const members = await db
+    .select({ status: listMembers.status })
+    .from(listMembers)
+    .where(eq(listMembers.listId, listId));
+  if (members.some((member) => member.status === 'active')) return false;
+  await deleteListPhoto(listId);
   await db.delete(lists).where(eq(lists.id, listId));
   return true;
 }
@@ -389,12 +492,25 @@ export async function getListMovieIds(listId: string): Promise<number[]> {
   return rows.map((row) => row.movieId);
 }
 
-export async function addMovieToList(listId: string, movieId: number): Promise<void> {
+export async function getListMovieAddedBy(listId: string): Promise<Map<number, string | null>> {
+  await ensureDatabase();
+  const rows = await db
+    .select({
+      movieId: listMovies.movieId,
+      displayName: users.displayName,
+    })
+    .from(listMovies)
+    .leftJoin(users, eq(listMovies.addedBy, users.id))
+    .where(eq(listMovies.listId, listId));
+  return new Map(rows.map((row) => [row.movieId, row.displayName]));
+}
+
+export async function addMovieToList(listId: string, movieId: number, addedBy: string): Promise<void> {
   await ensureDatabase();
   const now = new Date();
   await db
     .insert(listMovies)
-    .values({ listId, movieId, addedAt: now, sortOrder: 0 })
+    .values({ listId, movieId, addedAt: now, addedBy, sortOrder: 0 })
     .onConflictDoNothing();
 }
 
@@ -519,6 +635,46 @@ export async function getBestPictureNomineesForYear(year: number) {
     .from(bestPictureNominees)
     .where(eq(bestPictureNominees.year, year))
     .orderBy(desc(bestPictureNominees.won), asc(bestPictureNominees.sortOrder));
+}
+
+export const LIST_SECTION_KEYS = ['watchlist', 'mine', 'directors', 'actors', 'site'] as const;
+export type ListSectionKey = (typeof LIST_SECTION_KEYS)[number];
+
+const DEFAULT_LIST_ORDER: ListSectionKey[] = ['watchlist', 'mine', 'directors', 'actors', 'site'];
+
+export function parseListSectionOrder(value: string | null | undefined): ListSectionKey[] {
+  const picked = String(value ?? '')
+    .split(',')
+    .map((key) => key.trim())
+    .filter((key): key is ListSectionKey => (LIST_SECTION_KEYS as readonly string[]).includes(key));
+  const seen = new Set(picked);
+  return [...picked, ...DEFAULT_LIST_ORDER.filter((key) => !seen.has(key))];
+}
+
+export async function getListSectionOrder(userId: string): Promise<ListSectionKey[]> {
+  await ensureDatabase();
+  const rows = await db
+    .select({ listOrder: users.listOrder })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  return parseListSectionOrder(rows[0]?.listOrder);
+}
+
+export async function moveListSection(
+  userId: string,
+  key: ListSectionKey,
+  direction: 'up' | 'down',
+): Promise<void> {
+  const order = await getListSectionOrder(userId);
+  const index = order.indexOf(key);
+  const next = direction === 'up' ? index - 1 : index + 1;
+  if (index < 0 || next < 0 || next >= order.length) return;
+  const swapped = [...order];
+  const current = swapped[index];
+  swapped[index] = swapped[next];
+  swapped[next] = current;
+  await db.update(users).set({ listOrder: swapped.join(',') }).where(eq(users.id, userId));
 }
 
 /** Starter directors users can pin quickly. */
