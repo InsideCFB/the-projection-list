@@ -28,7 +28,7 @@ const hasResults = movies.length > 0 || directors.length > 0 || actors.length > 
   <section class="hero">
     <h1>Search</h1>
     <p>{query ? `Results for “${query}”` : 'Search for a movie, director, or actor.'}</p>
-    <form class="search-form home-search" action="/search" method="get" role="search" data-suggest="all">
+    <form class="search-form home-search" action="/search" method="get" role="search" data-suggest="all" data-suggest-nav="replace">
       <div class="suggest">
         <input
           class="search-input"
@@ -66,7 +66,7 @@ const hasResults = movies.length > 0 || directors.length > 0 || actors.length > 
             </div>
             <div class="folder-grid">
               {directors.map((person) => (
-                <a class="folder-card person-hit" href={`/lists/directors/${person.id}`}>
+                <a class="folder-card person-hit" href={`/lists/directors/${person.id}`} data-history="replace">
                   {posterUrl(person.profile_path, 'w342') ? (
                     <img src={posterUrl(person.profile_path, 'w342')!} alt="" loading="lazy" />
                   ) : (
@@ -88,7 +88,7 @@ const hasResults = movies.length > 0 || directors.length > 0 || actors.length > 
             </div>
             <div class="folder-grid">
               {actors.map((person) => (
-                <a class="folder-card person-hit" href={`/lists/actors/${person.id}`}>
+                <a class="folder-card person-hit" href={`/lists/actors/${person.id}`} data-history="replace">
                   {posterUrl(person.profile_path, 'w342') ? (
                     <img src={posterUrl(person.profile_path, 'w342')!} alt="" loading="lazy" />
                   ) : (

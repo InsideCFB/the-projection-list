@@ -27,18 +27,21 @@ export const SITE_LISTS: {
   name: string;
   description: string;
   href: string;
+  image: string;
 }[] = [
   {
     slug: 'best-picture',
     name: 'Best Picture nominees',
     description: 'Every Best Picture nominee, grouped by ceremony year.',
     href: '/lists/best-picture',
+    image: '/site-lists/best-picture.png',
   },
   {
     slug: 'rewatchables',
     name: 'The Rewatchables',
     description: 'Movies discussed on The Ringer’s Rewatchables podcast.',
     href: '/lists/rewatchables',
+    image: '/site-lists/rewatchables.jpg',
   },
 ];
 
@@ -85,7 +88,7 @@ export async function unfollowSiteList(userId: string, slug: SiteListSlug): Prom
 }
 
 export async function getFollowedSiteListCards(userId: string): Promise<
-  { slug: SiteListSlug; name: string; href: string; meta: string }[]
+  { slug: SiteListSlug; name: string; href: string; image: string; meta: string }[]
 > {
   const followed = await getFollowedSiteListSlugs(userId);
   const cards = [];
@@ -107,7 +110,7 @@ export async function getFollowedSiteListCards(userId: string): Promise<
       const seen = REWATCHABLES.filter((movie) => statuses.get(movie.movieId) === 'seen').length;
       meta = `${seen} / ${REWATCHABLES.length} seen`;
     }
-    cards.push({ slug: list.slug, name: list.name, href: list.href, meta });
+    cards.push({ slug: list.slug, name: list.name, href: list.href, image: list.image, meta });
   }
 
   return cards;

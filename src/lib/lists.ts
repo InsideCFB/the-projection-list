@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, or } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, or, sql } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import { db, ensureDatabase } from './db';
 import { deleteListPhoto } from './list-photo';
@@ -287,6 +287,15 @@ export async function getListParticipants(listId: string, ownerId: string): Prom
   }
 
   return participants;
+}
+
+export async function countPendingInvites(userId: string): Promise<number> {
+  await ensureDatabase();
+  const [row] = await db
+    .select({ total: sql<number>`count(*)` })
+    .from(listMembers)
+    .where(and(eq(listMembers.userId, userId), eq(listMembers.status, 'invited')));
+  return Number(row?.total ?? 0);
 }
 
 export async function getPendingInvites(userId: string) {

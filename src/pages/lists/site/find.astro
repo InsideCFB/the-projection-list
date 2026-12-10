@@ -20,10 +20,13 @@ const followed = await getFollowedSiteListSlugs(user.id);
     {
       SITE_LISTS.map((list) => (
         <div class="folder-card folder-card--static">
-          <a class="folder-label" href={list.href}>
-            {list.name}
+          <a class="site-list-main" href={list.href}>
+            <img class="folder-thumb" src={list.image} alt="" />
+            <span class="folder-card-copy">
+              <span class="folder-label">{list.name}</span>
+              <span class="folder-meta">{list.description}</span>
+            </span>
           </a>
-          <span class="folder-meta">{list.description}</span>
           <SiteListFollow slug={list.slug} following={followed.has(list.slug)} />
         </div>
       ))

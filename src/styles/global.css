@@ -1319,6 +1319,21 @@ main {
   gap: 0.75rem;
 }
 
+.folder-card--static:has(.folder-thumb) {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0.85rem;
+}
+
+.site-list-main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  color: inherit;
+}
+
 .person-hit {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
@@ -1496,6 +1511,7 @@ a.button {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
+  width: 100%;
   margin-top: 1rem;
 }
 
@@ -1520,6 +1536,64 @@ a.button {
 
 .profile-stat-count {
   font-weight: 700;
+}
+
+.profile-bell {
+  position: relative;
+  justify-content: center;
+  width: 2.4rem;
+  margin-left: auto;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.profile-bell svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profile-bell.has-note {
+  color: var(--text);
+}
+
+.nav-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #000;
+}
+
+.profile-bell .nav-dot {
+  position: absolute;
+  top: 0.28rem;
+  right: 0.28rem;
+}
+
+.site-nav-link .nav-dot {
+  display: inline-block;
+  margin-left: 0.35rem;
+  vertical-align: 0.05rem;
+  box-shadow: none;
+}
+
+.site-nav-link.is-active .nav-dot {
+  background: #000;
+}
+
+.dock-icon {
+  position: relative;
+}
+
+.dock-icon .nav-dot {
+  position: absolute;
+  top: 0.05rem;
+  right: 0.42rem;
 }
 
 .profile-actions {
@@ -2156,6 +2230,10 @@ button.star-slot {
 
 .rewatch-dates {
   font-size: 0.78rem;
+}
+
+.person-follow {
+  margin-top: 0.85rem;
 }
 
 .options-menu {

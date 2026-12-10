@@ -23,8 +23,11 @@ const siteLists = await getFollowedSiteListCards(user.id);
       <div class="folder-grid">
         {siteLists.map((list) => (
           <a href={list.href} class="folder-card">
-            <span class="folder-label">{list.name}</span>
-            <span class="folder-meta">{list.meta}</span>
+            <img class="folder-thumb" src={list.image} alt="" />
+            <span class="folder-card-copy">
+              <span class="folder-label">{list.name}</span>
+              <span class="folder-meta">{list.meta}</span>
+            </span>
           </a>
         ))}
       </div>

@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import ListFolderCard from '../../components/ListFolderCard.astro';
 import { getActivityCounts } from '../../lib/activity';
 import { getFollowCounts, getUserByUsername, isFollowing } from '../../lib/follows';
-import { getEditableLists, getProfileLists } from '../../lib/lists';
+import { countPendingInvites, getEditableLists, getProfileLists } from '../../lib/lists';
 import { getUserStreamingServiceIds } from '../../lib/user-streaming';
 
 const user = Astro.locals.user;
@@ -26,16 +26,18 @@ const profileError = isYou
         ? 'Use 3–20 letters, numbers, or underscores for the username.'
         : null
   : null;
-const [profileLists, yourLists, followed, followCounts, streamingIds, activity] = await Promise.all([
-  isYou ? Promise.resolve([]) : getProfileLists(profile.id, user.id, profile.displayName),
-  isYou ? getEditableLists(user.id) : Promise.resolve([]),
-  isYou ? Promise.resolve(false) : isFollowing(user.id, profile.id),
-  isYou ? getFollowCounts(user.id) : Promise.resolve({ following: 0, followers: 0 }),
-  isYou ? getUserStreamingServiceIds(user.id) : Promise.resolve(new Set<number>()),
-  isYou
-    ? getActivityCounts(user.id)
-    : Promise.resolve({ seen: 0, rated: 0, reviews: 0, watches: 0 }),
-]);
+const [profileLists, yourLists, followed, followCounts, streamingIds, activity, inviteCount] =
+  await Promise.all([
+    isYou ? Promise.resolve([]) : getProfileLists(profile.id, user.id, profile.displayName),
+    isYou ? getEditableLists(user.id) : Promise.resolve([]),
+    isYou ? Promise.resolve(false) : isFollowing(user.id, profile.id),
+    isYou ? getFollowCounts(user.id) : Promise.resolve({ following: 0, followers: 0 }),
+    isYou ? getUserStreamingServiceIds(user.id) : Promise.resolve(new Set<number>()),
+    isYou
+      ? getActivityCounts(user.id)
+      : Promise.resolve({ seen: 0, rated: 0, reviews: 0, watches: 0 }),
+    isYou ? countPendingInvites(user.id) : Promise.resolve(0),
+  ]);
 const listCount = yourLists.length;
 
 function tally(count: number, singular: string, plural: string): string {
@@ -107,6 +109,21 @@ function tally(count: number, singular: string, plural: string): string {
                   <a class="profile-stat" href={`/u/${user.username}/followers`}>
                     <span class="profile-stat-count">{followCounts.followers}</span>
                     Followers
+                  </a>
+                  <a
+                    class:list={['profile-stat', 'profile-bell', inviteCount > 0 && 'has-note']}
+                    href={`/u/${user.username}/notifications`}
+                    aria-label={
+                      inviteCount > 0
+                        ? `${inviteCount} list ${inviteCount === 1 ? 'invite' : 'invites'}`
+                        : 'Notifications'
+                    }
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6.2 9.2a5.8 5.8 0 0 1 11.6 0c0 4.6 1.5 6.3 1.5 6.3H4.7s1.5-1.7 1.5-6.3"></path>
+                      <path d="M10 18.2a2 2 0 0 0 4 0"></path>
+                    </svg>
+                    {inviteCount > 0 ? <span class="nav-dot" aria-hidden="true"></span> : null}
                   </a>
                 </div>
               </>

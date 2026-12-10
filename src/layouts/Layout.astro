@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { countPendingInvites } from '../lib/lists';
 
 interface Props {
   title?: string;
@@ -13,6 +14,7 @@ const {
 
 const pageTitle = title === 'Film Stax' ? title : `${title} · Film Stax`;
 const user = Astro.locals.user;
+const inviteCount = user ? await countPendingInvites(user.id) : 0;
 const profilePath = user ? `/u/${user.username}` : '';
 const onProfile =
   Boolean(profilePath) &&
@@ -63,6 +65,7 @@ const onProfile =
               profilePath ? (
                 <a href={profilePath} class:list={['site-nav-link', onProfile && 'is-active']}>
                   Profile
+                  {inviteCount > 0 ? <span class="nav-dot" aria-hidden="true"></span> : null}
                 </a>
               ) : null
             }
@@ -132,13 +135,20 @@ const onProfile =
         <a
           href={profilePath || '/login'}
           class:list={[onProfile && 'is-active']}
-          aria-label={profilePath ? 'Profile' : 'Sign in'}
+          aria-label={
+            profilePath
+              ? inviteCount > 0
+                ? `Profile, ${inviteCount} list ${inviteCount === 1 ? 'invite' : 'invites'}`
+                : 'Profile'
+              : 'Sign in'
+          }
         >
           <span class="dock-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="3.25"></circle>
               <path d="M6.2 19.2v-.4c0-2.7 2.6-4.6 5.8-4.6s5.8 1.9 5.8 4.6v.4"></path>
             </svg>
+            {inviteCount > 0 ? <span class="nav-dot" aria-hidden="true"></span> : null}
           </span>
         </a>
       </nav>
@@ -156,7 +166,28 @@ const onProfile =
 
       document.addEventListener('app-loading', showPageLoading);
       document.addEventListener('app-loading-done', hidePageLoading);
-      window.addEventListener('pageshow', hidePageLoading);
+      const clearHomeSearch: Array<() => void> = [];
+      const homeSearchClear = 'home-search-clear';
+
+      function discardHomeSearch() {
+        if (window.location.pathname !== '/') return;
+        clearHomeSearch.forEach((reset) => reset());
+      }
+
+      window.addEventListener('pagehide', () => {
+        if (sessionStorage.getItem(homeSearchClear) === '1') discardHomeSearch();
+      });
+      window.addEventListener('pageshow', () => {
+        hidePageLoading();
+        if (window.location.pathname === '/' && sessionStorage.getItem(homeSearchClear) === '1') {
+          sessionStorage.removeItem(homeSearchClear);
+          discardHomeSearch();
+        }
+        const next = sessionStorage.getItem('follow-return');
+        if (!next || !next.startsWith('/') || window.location.pathname !== next) return;
+        sessionStorage.removeItem('follow-return');
+        window.location.replace(next);
+      });
 
       document.addEventListener('click', (event) => {
         if (event.defaultPrevented || event.button !== 0) return;
@@ -177,6 +208,12 @@ const onProfile =
         }
         if (url.origin !== window.location.origin) return;
         if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+        if (anchor.dataset.history === 'replace') {
+          event.preventDefault();
+          showPageLoading();
+          window.location.replace(anchor.href);
+          return;
+        }
         showPageLoading();
       });
 
@@ -232,6 +269,17 @@ const onProfile =
           input.setAttribute('aria-expanded', 'false');
           setActive(-1);
         }
+
+        function resetSuggest() {
+          window.clearTimeout(timer);
+          request?.abort();
+          items = [];
+          input.value = '';
+          panel.replaceChildren();
+          close();
+        }
+
+        if (window.location.pathname === '/') clearHomeSearch.push(resetSuggest);
 
         function open() {
           panel.hidden = false;
@@ -347,8 +395,20 @@ const onProfile =
           if (row.href && SAFE_HREF.test(row.href)) {
             const extra = form.dataset.suggestQuery ?? '';
             const suffix = /^add=[\w-]+$/.test(extra) ? `?${extra}` : '';
+            const from = form.dataset.suggestFrom ?? '';
+            let next = `${row.href}${suffix}`;
+            if (/^[\w-]+$/.test(from)) {
+              const target = new URL(next, window.location.href);
+              target.searchParams.set('from', from);
+              next = `${target.pathname}${target.search}`;
+            }
             showPageLoading();
-            window.location.assign(`${row.href}${suffix}`);
+            if (window.location.pathname === '/') {
+              sessionStorage.setItem(homeSearchClear, '1');
+              resetSuggest();
+            }
+            if (form.dataset.suggestNav === 'replace') window.location.replace(next);
+            else window.location.assign(next);
           }
         }
 
@@ -405,10 +465,44 @@ const onProfile =
         document.addEventListener('click', (event) => {
           if (!form.contains(event.target as Node)) close();
         });
+
+        form.addEventListener('submit', (event) => {
+          if (window.location.pathname === '/') sessionStorage.setItem(homeSearchClear, '1');
+          if (form.dataset.suggestNav !== 'replace') return;
+          event.preventDefault();
+          const params = new URLSearchParams(new FormData(form));
+          const url = new URL(form.action, window.location.href);
+          url.search = params.toString();
+          showPageLoading();
+          window.location.replace(url.href);
+        });
       }
 
       document.querySelectorAll('[data-suggest]').forEach((form, index) => {
         if (form instanceof HTMLFormElement) setupSuggest(form, index);
+      });
+
+      document.querySelectorAll('form.person-follow').forEach((form) => {
+        if (!(form instanceof HTMLFormElement)) return;
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          showPageLoading();
+          try {
+            const response = await fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form) });
+            if (!response.ok) throw new Error('follow failed');
+            const next = form.dataset.followReturn;
+            if (next && next.startsWith('/') && window.history.length > 1) {
+              sessionStorage.setItem('follow-return', next);
+              window.history.back();
+            } else if (next && next.startsWith('/')) {
+              window.location.replace(next);
+            } else {
+              window.location.replace(window.location.pathname);
+            }
+          } catch {
+            hidePageLoading();
+          }
+        });
       });
 
       function popupPanel(menu: Element): HTMLElement | null {

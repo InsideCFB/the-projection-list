@@ -11,15 +11,25 @@ interface Props {
   title: string;
   placeholder: string;
   suggest: 'directors' | 'actors';
+  suggestNav?: 'replace';
+  suggestFrom?: string;
 }
 
-const { query, pagePath, pinAction, pinnedIds, results, title, placeholder, suggest } = Astro.props;
+const { query, pagePath, pinAction, pinnedIds, results, title, placeholder, suggest, suggestNav, suggestFrom } =
+  Astro.props;
 const pinned = new Set(pinnedIds);
 ---
 
 <section class="list-section">
   {title ? <h2 class="section-title">{title}</h2> : null}
-  <form class="inline-form person-search-form" method="get" action={pagePath} data-suggest={suggest}>
+  <form
+    class="inline-form person-search-form"
+    method="get"
+    action={pagePath}
+    data-suggest={suggest}
+    data-suggest-nav={suggestNav}
+    data-suggest-from={suggestFrom}
+  >
     <div class="suggest">
       <input
         class="search-input"

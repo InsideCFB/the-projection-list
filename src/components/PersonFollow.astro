@@ -1,0 +1,25 @@
+---
+interface Props {
+  pinned: boolean;
+  action: string;
+  personId: number;
+  personName: string;
+  /** Where Follow should land. Empty stays on this page. */
+  returnTo?: string | null;
+}
+
+const { pinned, action, personId, personName, returnTo = null } = Astro.props;
+---
+
+{
+  pinned ? (
+    <slot />
+  ) : (
+    <form class="person-follow" method="post" action={action} data-follow-return={returnTo}>
+      <input type="hidden" name="personId" value={personId} />
+      <input type="hidden" name="personName" value={personName} />
+      <input type="hidden" name="action" value="pin" />
+      <button class="button" type="submit">Follow</button>
+    </form>
+  )
+}
