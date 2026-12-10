@@ -90,6 +90,7 @@ function tally(count: number, singular: string, plural: string): string {
             <button class="button" type="submit">Save</button>
             <a class="button button-secondary" href={`/u/${user.username}`}>Cancel</a>
           </div>
+          <a class="button button-secondary" href={`/u/${user.username}/import`}>Import movie data</a>
         </form>
       ) : (
         <>

@@ -43,6 +43,10 @@ export const userMovieEntries = sqliteTable('user_movie_entries', {
   /** Half-stars from 1 (½) through 10 (5). Null when this log has no rating. */
   rating: integer('rating'),
   body: text('body').notNull().default(''),
+  /** This watch was not the first time they saw the movie. */
+  rewatch: integer('rewatch', { mode: 'boolean' }).notNull().default(false),
+  /** Set when a site import created this log. Empty for logs saved by hand. */
+  importSource: text('import_source'),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
 });
 
@@ -57,6 +61,8 @@ export const userMovieStates = sqliteTable(
     status: text('status', { enum: ['seen', 'want'] }).notNull(),
     watchedAt: integer('watched_at', { mode: 'timestamp' }),
     updatedAt: integer('updated_at', { mode: 'timestamp' }).notNull(),
+    /** Set when a site import created this seen or watchlist mark. */
+    importSource: text('import_source'),
   },
   (table) => [primaryKey({ columns: [table.userId, table.movieId] })],
 );
@@ -192,6 +198,13 @@ export const userSiteListFollows = sqliteTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.slug] })],
 );
+
+/** Letterboxd film page to the movie id used on this site. */
+export const letterboxdFilms = sqliteTable('letterboxd_films', {
+  uri: text('uri').primaryKey(),
+  movieId: integer('movie_id').notNull(),
+  resolvedAt: integer('resolved_at', { mode: 'timestamp' }).notNull(),
+});
 
 /** Curated system data — Best Picture nominees by year. */
 export const bestPictureNominees = sqliteTable(

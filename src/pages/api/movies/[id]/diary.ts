@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { addMovieLog, deleteMovieLog, parseRating, parseWatchDate } from '../../../../lib/diary';
+import { clearStatusImport, getMovieStatus, setMovieStatus } from '../../../../lib/movie-status';
 
 export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   if (!locals.user) return redirect('/login');
@@ -21,6 +22,7 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   const watchedRaw = String(form.get('watchedOn') ?? '').trim();
   const ratingRaw = String(form.get('rating') ?? '').trim();
   const body = String(form.get('body') ?? '');
+  const rewatch = form.get('rewatch') === 'on';
   const watchedOn = watchedRaw ? parseWatchDate(watchedRaw) : null;
   const rating = ratingRaw ? parseRating(ratingRaw) : null;
 
@@ -28,6 +30,9 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
   if (ratingRaw && rating === null) return redirect(`${logPage}&diary=rating`);
   if (!watchedOn && rating === null && !body.trim()) return redirect(`${logPage}&diary=empty`);
 
-  await addMovieLog(locals.user.id, movieId, { watchedOn, rating, body });
+  await addMovieLog(locals.user.id, movieId, { watchedOn, rating, body, rewatch });
+  const status = await getMovieStatus(locals.user.id, movieId);
+  if (status?.status !== 'seen') await setMovieStatus(locals.user.id, movieId, 'seen');
+  else await clearStatusImport(locals.user.id, movieId);
   return redirect(logPage);
 };

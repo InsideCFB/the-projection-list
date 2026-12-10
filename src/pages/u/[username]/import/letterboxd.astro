@@ -1,0 +1,266 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { getUserByUsername } from '../../../../lib/follows';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const username = Astro.params.username?.trim().toLowerCase() ?? '';
+const profile = username ? await getUserByUsername(username) : null;
+if (!profile || profile.id !== user.id) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+
+const parts = [
+  ['watched', 'Watched'],
+  ['watchlist', 'Watchlist'],
+  ['diary', 'Diary'],
+  ['ratings', 'Ratings'],
+  ['reviews', 'Reviews'],
+] as const;
+---
+
+<Layout title="Import from Letterboxd">
+  <section class="hero">
+    <h1>Letterboxd</h1>
+    <p>Drop the zip file Letterboxd downloaded. Leave it zipped.</p>
+    <p>A big history can take a few minutes. Leave this page open while it saves.</p>
+    <p><a href={`/u/${user.username}/import`}>Back</a></p>
+  </section>
+
+  <section class="list-section" data-letterboxd-import>
+    <div class="import-drop" data-import-drop>
+      <p>Drop the zip here, or choose the file.</p>
+      <label class="button button-secondary">
+        Choose zip
+        <input class="sr-only" type="file" accept=".zip,application/zip" data-import-file />
+      </label>
+    </div>
+
+    <p class="diary-note" data-import-status hidden></p>
+
+    <form class="import-parts" data-import-parts hidden>
+      {parts.map(([key, label]) => (
+        <label class="import-choice">
+          <input type="checkbox" name={key} data-part={key} />
+          <span>{label}</span>
+          <span class="folder-meta" data-count={key}></span>
+        </label>
+      ))}
+      <button class="button" type="submit">Import</button>
+    </form>
+
+    <div class="import-result" data-import-result hidden></div>
+
+    <div class="import-undo">
+      <p class="diary-note">
+        If an import needs to be undone, this removes the logs, seen marks, and watchlist marks that came from Letterboxd. Anything you saved yourself stays.
+      </p>
+      <button class="button button-secondary" type="button" data-import-remove>Remove imported data</button>
+      <p class="diary-note" data-import-remove-status hidden></p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const root = document.querySelector('[data-letterboxd-import]');
+  const drop = root?.querySelector('[data-import-drop]');
+  const fileInput = root?.querySelector('[data-import-file]');
+  const status = root?.querySelector('[data-import-status]');
+  const partsForm = root?.querySelector('[data-import-parts]');
+  const result = root?.querySelector('[data-import-result]');
+  const removeButton = root?.querySelector('[data-import-remove]');
+  const removeStatus = root?.querySelector('[data-import-remove-status]');
+
+  if (removeButton instanceof HTMLButtonElement && removeStatus instanceof HTMLElement) {
+    removeButton.addEventListener('click', async () => {
+      const confirmed = window.confirm(
+        'Remove the logs, seen marks, and watchlist marks that came from Letterboxd?',
+      );
+      if (!confirmed) return;
+      removeButton.disabled = true;
+      try {
+        const response = await fetch('/api/import/letterboxd/remove', { method: 'POST' });
+        const payload = (await response.json()) as { error?: string; logs?: number; marks?: number };
+        removeStatus.hidden = false;
+        if (!response.ok) {
+          removeStatus.textContent = payload.error || 'Could not remove the import.';
+          return;
+        }
+        const logs = payload.logs ?? 0;
+        const marks = payload.marks ?? 0;
+        removeStatus.textContent =
+          logs === 0 && marks === 0
+            ? 'Nothing imported from Letterboxd was found.'
+            : `Removed ${logs} ${logs === 1 ? 'log' : 'logs'} and ${marks} seen or watchlist ${marks === 1 ? 'mark' : 'marks'}.`;
+      } catch {
+        removeStatus.hidden = false;
+        removeStatus.textContent = 'Could not remove the import.';
+      } finally {
+        removeButton.disabled = false;
+      }
+    });
+  }
+
+  const partKeys = ['watched', 'watchlist', 'diary', 'ratings', 'reviews'] as const;
+  type PartKey = (typeof partKeys)[number];
+
+  const labels: Record<PartKey, [string, string]> = {
+    watched: ['film', 'films'],
+    watchlist: ['film', 'films'],
+    diary: ['entry', 'entries'],
+    ratings: ['film', 'films'],
+    reviews: ['review', 'reviews'],
+  };
+
+  type PreviewPayload = {
+    error?: string;
+    films?: number;
+    counts?: Partial<Record<PartKey, number>>;
+  };
+
+  type RunPayload = {
+    error?: string;
+    offset?: number;
+    total?: number;
+    done?: boolean;
+    retry?: boolean;
+    unmatched?: { name: string; year: string }[];
+  };
+
+  if (
+    drop instanceof HTMLElement &&
+    fileInput instanceof HTMLInputElement &&
+    status instanceof HTMLElement &&
+    partsForm instanceof HTMLFormElement &&
+    result instanceof HTMLElement
+  ) {
+    function showStatus(message: string) {
+      status.hidden = false;
+      status.textContent = message;
+    }
+
+    async function preview(file: File) {
+      if (!file.name.toLowerCase().endsWith('.zip')) {
+        showStatus('Choose the zip file Letterboxd downloaded.');
+        return;
+      }
+      showStatus('Reading the zip…');
+      partsForm.hidden = true;
+      result.hidden = true;
+      try {
+        const body = new FormData();
+        body.set('file', file);
+        const response = await fetch('/api/import/letterboxd/preview', { method: 'POST', body });
+        const payload = (await response.json()) as PreviewPayload;
+        if (!response.ok) {
+          showStatus(payload.error || 'Could not read that zip.');
+          return;
+        }
+        showCounts(payload);
+      } catch {
+        showStatus('Could not read that zip.');
+      }
+    }
+
+    function showCounts(payload: PreviewPayload) {
+      for (const key of partKeys) {
+        const count = Number(payload.counts?.[key] ?? 0);
+        const box = partsForm.querySelector(`[data-part="${key}"]`);
+        const note = partsForm.querySelector(`[data-count="${key}"]`);
+        if (box instanceof HTMLInputElement) {
+          box.checked = count > 0;
+          box.disabled = count === 0;
+        }
+        const pair = labels[key];
+        if (note) note.textContent = `${count} ${count === 1 ? pair[0] : pair[1]}`;
+      }
+      const found = payload.films ?? 0;
+      showStatus(found === 0 ? 'No movies found in that zip.' : `${found} movies found. Choose what to import.`);
+      partsForm.hidden = false;
+    }
+
+    drop.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      drop.classList.add('is-over');
+    });
+    drop.addEventListener('dragleave', () => drop.classList.remove('is-over'));
+    drop.addEventListener('drop', (event) => {
+      event.preventDefault();
+      drop.classList.remove('is-over');
+      const file = event.dataTransfer?.files?.[0];
+      if (file) void preview(file);
+    });
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (file) void preview(file);
+    });
+
+    partsForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const parts: Record<PartKey, boolean> = {
+        watched: false,
+        watchlist: false,
+        diary: false,
+        ratings: false,
+        reviews: false,
+      };
+      for (const key of partKeys) {
+        const box = partsForm.querySelector(`[data-part="${key}"]`);
+        parts[key] = box instanceof HTMLInputElement && box.checked;
+      }
+      if (!partKeys.some((key) => parts[key])) {
+        showStatus('Choose at least one part to import.');
+        return;
+      }
+      const button = partsForm.querySelector('button');
+      if (button instanceof HTMLButtonElement) button.disabled = true;
+      const missed: { name: string; year: string }[] = [];
+      let offset = 0;
+      let pauses = 0;
+      try {
+        while (true) {
+          const response = await fetch('/api/import/letterboxd/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ offset, parts }),
+          });
+          const payload = (await response.json()) as RunPayload;
+          if (!response.ok) {
+            showStatus(payload.error || 'Import failed.');
+            break;
+          }
+          offset = payload.offset ?? offset;
+          for (const film of payload.unmatched ?? []) missed.push(film);
+          if (payload.retry) {
+            pauses += 1;
+            if (pauses > 8) {
+              showStatus('Letterboxd is busy. Wait a minute, then press Import to continue.');
+              break;
+            }
+            showStatus('Letterboxd is busy. Waiting, then continuing…');
+            await new Promise((resolve) => setTimeout(resolve, 5000));
+            continue;
+          }
+          pauses = 0;
+          showStatus(payload.done ? 'Import finished.' : `Saving ${payload.offset ?? 0} of ${payload.total ?? 0}…`);
+          if (payload.done) {
+            result.hidden = false;
+            const lines = missed
+              .slice(0, 40)
+              .map((film) => `${film.name}${film.year ? ` (${film.year})` : ''}`);
+            result.textContent =
+              missed.length === 0
+                ? 'Every film matched.'
+                : `Could not match ${missed.length}: ${lines.join(', ')}${missed.length > 40 ? '…' : ''}`;
+            break;
+          }
+        }
+      } catch {
+        showStatus('Import failed. Press Import to try again.');
+      } finally {
+        if (button instanceof HTMLButtonElement) button.disabled = false;
+      }
+    });
+  }
+</script>

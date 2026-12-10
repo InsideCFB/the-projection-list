@@ -23,6 +23,7 @@ export type ActivityEntry = {
   watchedOn: string | null;
   rating: number | null;
   body: string;
+  rewatch: boolean;
   createdAt: Date;
 };
 
@@ -127,6 +128,7 @@ async function entriesFor(userId: string): Promise<ActivityEntry[]> {
     watchedOn: row.watchedOn,
     rating: row.rating,
     body: row.body,
+    rewatch: row.rewatch,
     createdAt: row.createdAt,
   }));
 }

@@ -1,4 +1,5 @@
 ---
+import RewatchBadge from './RewatchBadge.astro';
 import StarReadout from './StarReadout.astro';
 import type { ActivityEntry } from '../lib/activity';
 import { posterUrl, yearFromDate } from '../lib/tmdb';
@@ -45,6 +46,7 @@ function formatDay(iso: string): string {
                 <p>
                   {year ?? 'TBA'}
                   {entry.watchedOn ? ` · ${formatDay(entry.watchedOn)}` : ''}
+                  {entry.rewatch ? <RewatchBadge /> : null}
                 </p>
                 {entry.rating ? <StarReadout rating={entry.rating} /> : null}
                 {entry.body.trim() ? <p class="activity-review">{entry.body}</p> : null}

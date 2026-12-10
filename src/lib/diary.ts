@@ -9,6 +9,7 @@ export type MovieLog = {
   watchedOn: string | null;
   rating: number | null;
   body: string;
+  rewatch: boolean;
   createdAt: Date;
 };
 
@@ -49,6 +50,7 @@ export async function getMovieLogs(userId: string, movieId: number): Promise<Mov
       watchedOn: row.watchedOn,
       rating: row.rating,
       body: row.body,
+      rewatch: row.rewatch,
       createdAt: row.createdAt,
     }))
     .sort((a, b) => {
@@ -61,7 +63,13 @@ export async function getMovieLogs(userId: string, movieId: number): Promise<Mov
 export async function addMovieLog(
   userId: string,
   movieId: number,
-  input: { watchedOn: string | null; rating: number | null; body: string },
+  input: {
+    watchedOn: string | null;
+    rating: number | null;
+    body: string;
+    rewatch?: boolean;
+    importSource?: string | null;
+  },
 ): Promise<void> {
   const body = input.body.trim().slice(0, MAX_REVIEW_LENGTH);
   if (!input.watchedOn && input.rating === null && !body) return;
@@ -73,6 +81,8 @@ export async function addMovieLog(
     watchedOn: input.watchedOn,
     rating: input.rating,
     body,
+    rewatch: input.rewatch === true,
+    importSource: input.importSource ?? null,
     createdAt: new Date(),
   });
 }

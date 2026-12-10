@@ -103,8 +103,10 @@ export async function getUpcomingTheatricalMovies(limit = 8): Promise<MovieSumma
     .slice(0, limit);
 }
 
-export async function searchMovies(query: string, page = '1'): Promise<PaginatedMovies> {
-  return tmdbFetch<PaginatedMovies>('/search/movie', { query, page, include_adult: 'false' });
+export async function searchMovies(query: string, page = '1', year?: string): Promise<PaginatedMovies> {
+  const params: Record<string, string> = { query, page, include_adult: 'false' };
+  if (year) params.year = year;
+  return tmdbFetch<PaginatedMovies>('/search/movie', params);
 }
 
 export async function getMovie(id: number): Promise<MovieDetails> {

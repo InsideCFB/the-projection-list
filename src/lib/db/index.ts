@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS user_movie_states (
   status TEXT NOT NULL CHECK (status IN ('seen', 'want')),
   watched_at INTEGER,
   updated_at INTEGER NOT NULL,
+  import_source TEXT,
   PRIMARY KEY (user_id, movie_id)
 );
 
@@ -140,6 +141,8 @@ CREATE TABLE IF NOT EXISTS user_movie_entries (
   watched_on TEXT,
   rating INTEGER,
   body TEXT NOT NULL DEFAULT '',
+  rewatch INTEGER NOT NULL DEFAULT 0,
+  import_source TEXT,
   created_at INTEGER NOT NULL,
   CHECK (rating IS NULL OR (rating >= 1 AND rating <= 10)),
   CHECK (watched_on IS NOT NULL OR rating IS NOT NULL OR length(trim(body)) > 0)
@@ -147,6 +150,12 @@ CREATE TABLE IF NOT EXISTS user_movie_entries (
 
 CREATE INDEX IF NOT EXISTS user_movie_entries_user_movie
   ON user_movie_entries (user_id, movie_id);
+
+CREATE TABLE IF NOT EXISTS letterboxd_films (
+  uri TEXT PRIMARY KEY,
+  movie_id INTEGER NOT NULL,
+  resolved_at INTEGER NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS best_picture_nominees (
   year INTEGER NOT NULL,
@@ -229,6 +238,19 @@ export async function ensureDatabase(): Promise<void> {
         sqlite.exec('ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0');
       }
       sqlite.prepare('UPDATE users SET is_admin = 1 WHERE username = ?').run('will_lancaster');
+
+      const entryColumns = sqlite.prepare('PRAGMA table_info(user_movie_entries)').all() as { name: string }[];
+      if (!entryColumns.some((column) => column.name === 'rewatch')) {
+        sqlite.exec('ALTER TABLE user_movie_entries ADD COLUMN rewatch INTEGER NOT NULL DEFAULT 0');
+      }
+      if (!entryColumns.some((column) => column.name === 'import_source')) {
+        sqlite.exec('ALTER TABLE user_movie_entries ADD COLUMN import_source TEXT');
+      }
+
+      const stateColumns = sqlite.prepare('PRAGMA table_info(user_movie_states)').all() as { name: string }[];
+      if (!stateColumns.some((column) => column.name === 'import_source')) {
+        sqlite.exec('ALTER TABLE user_movie_states ADD COLUMN import_source TEXT');
+      }
 
       const listColumns = sqlite.prepare('PRAGMA table_info(lists)').all() as { name: string }[];
       if (!listColumns.some((column) => column.name === 'visibility')) {

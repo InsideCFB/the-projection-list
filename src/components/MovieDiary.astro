@@ -1,14 +1,17 @@
 ---
+import RewatchBadge from './RewatchBadge.astro';
 import type { MovieLog } from '../lib/diary';
 
 interface Props {
   movieId: number;
   signedIn: boolean;
+  seen?: boolean;
   logs: MovieLog[];
   error?: string | null;
 }
 
-const { movieId, signedIn, logs, error = null } = Astro.props;
+const { movieId, signedIn, seen = false, logs, error = null } = Astro.props;
+const rewatchByDefault = seen || logs.length > 0;
 
 function localDay(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -47,12 +50,16 @@ const errorMessage =
   {
     signedIn ? (
       <>
-        <p class="diary-note">Save a watch date, a rating, a written review, or any mix. Seen stays separate.</p>
+        <p class="diary-note">Save a watch date, a rating, a written review, or any mix. Saving marks the movie seen. Check the box if you've seen it before.</p>
         {errorMessage ? <p class="auth-error">{errorMessage}</p> : null}
         <form method="post" action={`/api/movies/${movieId}/diary`} class="diary-form">
           <label>
             Watched on
             <input class="search-input" type="date" name="watchedOn" />
+          </label>
+          <label class="rewatch-choice">
+            <input type="checkbox" name="rewatch" checked={rewatchByDefault} />
+            <span>I've seen this before</span>
           </label>
           <fieldset class="star-picker" data-star-picker data-rating="0">
             <legend>Rating</legend>
@@ -97,6 +104,7 @@ const errorMessage =
             <div class="diary-entry-head">
               <p>
                 {log.watchedOn ? `Watched ${formatDay(log.watchedOn)}` : `Logged ${formatDay(localDay(log.createdAt))}`}
+                {log.rewatch ? <RewatchBadge /> : null}
               </p>
               {signedIn ? (
                 <form method="post" action={`/api/movies/${movieId}/diary`}>

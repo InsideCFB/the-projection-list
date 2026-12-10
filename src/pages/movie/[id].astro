@@ -233,6 +233,7 @@ if (movie && showDetails) {
               <MovieDiary
                 movieId={movie.id}
                 signedIn={Boolean(user)}
+                seen={statusRow?.status === 'seen'}
                 logs={logs}
                 error={diaryError}
               />

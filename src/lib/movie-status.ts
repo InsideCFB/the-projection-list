@@ -65,6 +65,7 @@ export async function setMovieStatus(
   userId: string,
   movieId: number,
   status: MovieStatus | null,
+  importSource: string | null = null,
 ): Promise<void> {
   await ensureDatabase();
   const now = new Date();
@@ -84,6 +85,7 @@ export async function setMovieStatus(
       status,
       watchedAt: status === 'seen' ? now : null,
       updatedAt: now,
+      importSource,
     })
     .onConflictDoUpdate({
       target: [userMovieStates.userId, userMovieStates.movieId],
@@ -91,6 +93,16 @@ export async function setMovieStatus(
         status,
         watchedAt: status === 'seen' ? now : null,
         updatedAt: now,
+        importSource,
       },
     });
+}
+
+/** A hand-saved log keeps the seen mark even if an import created it. */
+export async function clearStatusImport(userId: string, movieId: number): Promise<void> {
+  await ensureDatabase();
+  await db
+    .update(userMovieStates)
+    .set({ importSource: null })
+    .where(and(eq(userMovieStates.userId, userId), eq(userMovieStates.movieId, movieId)));
 }

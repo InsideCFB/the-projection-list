@@ -1,0 +1,30 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getUserByUsername } from '../../../lib/follows';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const username = Astro.params.username?.trim().toLowerCase() ?? '';
+const profile = username ? await getUserByUsername(username) : null;
+if (!profile || profile.id !== user.id) {
+  return new Response(null, { status: 404, statusText: 'Not found' });
+}
+---
+
+<Layout title="Import movie data">
+  <section class="hero">
+    <h1>Import movie data</h1>
+    <p>Bring in films you already tracked on another site.</p>
+    <p><a href={`/u/${user.username}?edit=1`}>Back to edit profile</a></p>
+  </section>
+
+  <section class="list-section">
+    <div class="folder-grid profile-shortcuts">
+      <a href={`/u/${user.username}/import/letterboxd`} class="folder-card">
+        <span class="folder-label">Letterboxd</span>
+        <span class="folder-meta">Watched, watchlist, diary, ratings, and reviews</span>
+      </a>
+    </div>
+  </section>
+</Layout>

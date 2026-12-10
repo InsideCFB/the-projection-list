@@ -1,4 +1,5 @@
 ---
+import RewatchBadge from './RewatchBadge.astro';
 import { formatReleaseHeading, getWeekdayLabels, type CalendarDay } from '../lib/calendar';
 import { posterUrl } from '../lib/tmdb';
 
@@ -7,6 +8,7 @@ interface WatchItem {
   title: string;
   movieId: number;
   posterPath: string | null;
+  rewatch: boolean;
 }
 
 interface Props {
@@ -82,7 +84,10 @@ const weekdayLabels = getWeekdayLabels();
                               <span class="calendar-day-dialog-poster">
                                 {poster ? <img src={poster} alt="" width="48" height="72" /> : null}
                               </span>
-                              <span class="calendar-day-dialog-title">{watch.title}</span>
+                              <span class="calendar-day-dialog-title">
+                                {watch.title}
+                                {watch.rewatch ? <RewatchBadge /> : null}
+                              </span>
                             </a>
                           </li>
                         );
