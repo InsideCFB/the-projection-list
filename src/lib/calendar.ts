@@ -58,10 +58,16 @@ export function shiftMonth(year: number, month: number, delta: number): { year: 
   return { year: date.getFullYear(), month: date.getMonth() + 1 };
 }
 
+const SHORT_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
 export function formatMonthLabel(year: number, month: number): string {
   return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(
     new Date(year, month - 1, 1),
   );
+}
+
+export function formatCompactMonthLabel(year: number, month: number): string {
+  return `${SHORT_MONTHS[month - 1]} ${year}`;
 }
 
 export function getMonthRange(year: number, month: number): { start: string; end: string } {

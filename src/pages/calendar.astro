@@ -5,6 +5,7 @@ import ReleaseList from '../components/ReleaseList.astro';
 import {
   buildCalendarGrid,
   calendarPageUrl,
+  formatCompactMonthLabel,
   formatMonthLabel,
   getMonthRange,
   groupMoviesByDate,
@@ -24,14 +25,19 @@ const { start, end } = getMonthRange(year, month);
 const prev = shiftMonth(year, month, -1);
 const next = shiftMonth(year, month, 1);
 const monthLabel = formatMonthLabel(year, month);
+const compactMonthLabel = formatCompactMonthLabel(year, month);
 const calendarDays = buildCalendarGrid(year, month);
 
 let movies: Awaited<ReturnType<typeof getUsTheatricalReleases>> = [];
+let majorCount = 0;
+let allCount = 0;
 let errorMessage: string | null = null;
 
 try {
   const fetched = await getUsTheatricalReleases(start, end);
   const inMonth = fetched.filter((movie) => movie.release_date >= start && movie.release_date <= end);
+  allCount = inMonth.length;
+  majorCount = inMonth.filter(isMajorRelease).length;
   movies = scope === 'major' ? inMonth.filter(isMajorRelease) : inMonth;
 } catch (error) {
   errorMessage = error instanceof Error ? error.message : 'Could not load release calendar.';
@@ -40,10 +46,6 @@ try {
 const moviesByDate = groupMoviesByDate(movies);
 const releaseDates = sortedReleaseDates(moviesByDate);
 const totalReleases = movies.length;
-const scopeSummary =
-  scope === 'major'
-    ? 'Major releases — wide US openings, including films that have not been reviewed yet.'
-    : 'All releases — every US theatrical date, including limited openings.';
 ---
 
 <Layout
@@ -52,21 +54,16 @@ const scopeSummary =
 >
   <section class="hero calendar-hero">
     <h1>Release calendar</h1>
-    <p>
-      Every US theatrical date for this month is loaded, including films that have not been reviewed yet.
-      Toggle <strong>Major</strong> for the bigger wide openings, or <strong>All</strong> for the full list.
-      Later months only include titles studios have already dated.
-    </p>
   </section>
 
   <section class="calendar-toolbar">
-    <div class="calendar-nav">
+    <div class="calendar-nav calendar-page-nav">
       <a class="button button-secondary" href={calendarPageUrl(prev.year, prev.month, view, scope)}>
-        ← Previous
+        Prev
       </a>
-      <h2 class="calendar-month-label">{monthLabel}</h2>
+      <h2 class="calendar-month-label">{compactMonthLabel}</h2>
       <a class="button button-secondary" href={calendarPageUrl(next.year, next.month, view, scope)}>
-        Next →
+        Next
       </a>
     </div>
 
@@ -78,7 +75,7 @@ const scopeSummary =
           role="tab"
           aria-selected={scope === 'major'}
         >
-          Major
+          Major{errorMessage ? '' : ` (${majorCount})`}
         </a>
         <a
           class:list={['view-toggle-btn', scope === 'all' && 'is-active']}
@@ -86,7 +83,7 @@ const scopeSummary =
           role="tab"
           aria-selected={scope === 'all'}
         >
-          All
+          All{errorMessage ? '' : ` (${allCount})`}
         </a>
       </div>
 
@@ -110,10 +107,6 @@ const scopeSummary =
       </div>
     </div>
   </section>
-
-  <p class="calendar-summary">
-    {totalReleases} release{totalReleases === 1 ? '' : 's'} in {monthLabel}. {scopeSummary}
-  </p>
 
   {
     errorMessage ? (

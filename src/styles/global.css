@@ -742,6 +742,26 @@ main {
   margin-bottom: 1.5rem;
 }
 
+.calendar-hero h1 {
+  margin-bottom: 0;
+}
+
+.calendar-page-nav .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 5.5rem;
+  padding-inline: 0;
+}
+
+.calendar-page-nav .calendar-month-label {
+  flex: 0 0 auto;
+  width: 7.5rem;
+  min-width: 7.5rem;
+  letter-spacing: 0.04em;
+}
+
 .calendar-toolbar {
   display: flex;
   align-items: center;
