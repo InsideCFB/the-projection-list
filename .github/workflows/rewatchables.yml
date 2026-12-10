@@ -2,7 +2,8 @@ name: Update Rewatchables
 
 on:
   schedule:
-    # Tuesday afternoon UTC, after the usual new episode.
+    # Tuesday afternoon UTC. New episodes land Monday evening Eastern,
+    # which is already early Tuesday in the feed's UTC clock.
     - cron: "0 15 * * 2"
   workflow_dispatch:
 

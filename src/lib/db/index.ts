@@ -260,6 +260,82 @@ export async function ensureDatabase(): Promise<void> {
         sqlite.exec("ALTER TABLE lists ADD COLUMN description TEXT NOT NULL DEFAULT ''");
       }
 
+      // Episode dates moved back one day when the feed's UTC stamp was still the
+      // previous evening in the US. Keep "heard" marks on the corrected date.
+      const episodeDateMoves: Array<[number, string, string]> = [
+        [10096, '2026-09-29', '2026-09-28'],
+        [62, '2026-06-01', '2026-05-31'],
+        [377, '2026-10-27', '2026-10-26'],
+        [9772, '2026-11-10', '2026-11-09'],
+        [8489, '2026-07-07', '2026-07-06'],
+        [18172, '2026-11-03', '2026-11-02'],
+        [2768, '2022-11-01', '2022-10-31'],
+        [8469, '2026-05-26', '2026-05-25'],
+        [9563, '2017-08-07', '2017-08-06'],
+        [9563, '2026-12-08', '2026-12-07'],
+        [402, '2026-04-14', '2026-04-13'],
+        [19819, '2017-08-07', '2017-08-06'],
+        [496, '2026-05-19', '2026-05-18'],
+        [11456, '2026-06-23', '2026-06-22'],
+        [601, '2022-05-17', '2022-05-16'],
+        [21721, '2026-04-07', '2026-04-06'],
+        [1103, '2020-04-29', '2020-04-28'],
+        [9377, '2020-04-21', '2020-04-20'],
+        [13416, '2024-12-31', '2024-12-30'],
+        [4488, '2026-10-13', '2026-10-12'],
+        [620, '2026-04-28', '2026-04-27'],
+        [949, '2017-08-07', '2017-08-06'],
+        [8488, '2026-07-21', '2026-07-20'],
+        [270303, '2026-10-20', '2026-10-19'],
+        [9390, '2017-08-07', '2017-08-06'],
+        [951, '2026-04-21', '2026-04-20'],
+        [2118, '2026-03-31', '2026-03-30'],
+        [22803, '2026-09-22', '2026-09-21'],
+        [60308, '2017-08-07', '2017-08-06'],
+        [19494, '2026-11-17', '2026-11-16'],
+        [14362, '2025-06-03', '2025-06-02'],
+        [2990, '2026-06-30', '2026-06-29'],
+        [609, '2024-10-08', '2024-10-07'],
+        [1369, '2026-09-15', '2026-09-14'],
+        [5548, '2025-08-05', '2025-08-04'],
+        [857, '2022-09-06', '2022-09-05'],
+        [11363, '2026-07-14', '2026-07-13'],
+        [1637, '2026-08-18', '2026-08-17'],
+        [9718, '2026-09-08', '2026-09-07'],
+        [9087, '2020-11-03', '2020-11-02'],
+        [238, '2019-01-08', '2019-01-07'],
+        [9272, '2026-06-26', '2026-06-25'],
+        [11087, '2026-06-15', '2026-06-14'],
+        [290250, '2026-03-24', '2026-03-23'],
+        [2493, '2018-04-12', '2018-04-11'],
+        [30497, '2026-10-06', '2026-10-05'],
+        [544, '2026-05-05', '2026-05-04'],
+        [861, '2020-04-07', '2020-04-06'],
+        [7446, '2026-05-12', '2026-05-11'],
+        [36955, '2024-07-16', '2024-07-15'],
+        [2655, '2026-01-14', '2026-01-13'],
+        [10158, '2017-08-07', '2017-08-06'],
+      ];
+      const heardOnDate = sqlite.prepare(
+        'SELECT user_id FROM user_rewatchable_listens WHERE movie_id = ? AND episode_date = ?',
+      );
+      const heardAlready = sqlite.prepare(
+        'SELECT 1 FROM user_rewatchable_listens WHERE user_id = ? AND movie_id = ? AND episode_date = ?',
+      );
+      const moveHeard = sqlite.prepare(
+        'UPDATE user_rewatchable_listens SET episode_date = ? WHERE user_id = ? AND movie_id = ? AND episode_date = ?',
+      );
+      const dropHeard = sqlite.prepare(
+        'DELETE FROM user_rewatchable_listens WHERE user_id = ? AND movie_id = ? AND episode_date = ?',
+      );
+      for (const [movieId, fromDate, toDate] of episodeDateMoves) {
+        const rows = heardOnDate.all(movieId, fromDate) as { user_id: string }[];
+        for (const row of rows) {
+          if (heardAlready.get(row.user_id, movieId, toDate)) dropHeard.run(row.user_id, movieId, fromDate);
+          else moveHeard.run(toDate, row.user_id, movieId, fromDate);
+        }
+      }
+
       await seedBestPictureNominees(db);
       ready = true;
     })();

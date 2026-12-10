@@ -14,10 +14,15 @@ import re
 import time
 import urllib.parse
 import urllib.request
+from datetime import timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 FEED_URL = "https://feeds.megaphone.fm/the-rewatchables"
+# The feed stamps pubDate in UTC. A Monday-night episode is often already
+# Tuesday there. Spotify shows the US date, so keep the Eastern calendar day.
+AIR_TZ = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "lib" / "db" / "rewatchables.json"
 SKIP = re.compile(
@@ -106,6 +111,14 @@ def fetch_feed() -> str:
         return response.read().decode("utf-8", "replace")
 
 
+def air_date(pub: str) -> str:
+    aired = parsedate_to_datetime(pub.strip())
+    # "-0000" means UTC, but Python leaves that timezone off the datetime.
+    if aired.tzinfo is None:
+        aired = aired.replace(tzinfo=timezone.utc)
+    return aired.astimezone(AIR_TZ).date().isoformat()
+
+
 def parse_episodes(feed: str) -> list[tuple[str, str, list[str]]]:
     episodes = []
     for item in re.findall(r"<item>(.*?)</item>", feed, re.S):
@@ -117,7 +130,7 @@ def parse_episodes(feed: str) -> list[tuple[str, str, list[str]]]:
         name = movie_name(raw)
         if not name:
             continue
-        aired = parsedate_to_datetime(published.group(1).strip()).date().isoformat()
+        aired = air_date(published.group(1))
         episodes.append((name, aired, guests_from(raw)))
     return episodes
 
