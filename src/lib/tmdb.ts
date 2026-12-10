@@ -1,4 +1,5 @@
 import { TMDB_READ_ACCESS_TOKEN } from 'astro:env/server';
+import { readTmdbCache, writeTmdbCache, writeTmdbCacheMany } from './movie-cache';
 
 const API_BASE = 'https://api.themoviedb.org/3';
 export const IMAGE_BASE = 'https://image.tmdb.org/t/p';
@@ -49,6 +50,73 @@ async function tmdbFetch<T>(path: string, params: Record<string, string> = {}): 
   return response.json() as Promise<T>;
 }
 
+const DAY = 24 * 60 * 60 * 1000;
+const HOME_TTL = 6 * 60 * 60 * 1000;
+const MOVIE_TTL = 30 * DAY;
+const FILMOGRAPHY_TTL = 14 * DAY;
+
+function ageMs(fetchedAt: Date): number {
+  return Date.now() - fetchedAt.getTime();
+}
+
+function parsePayload<T>(payload: string): T | null {
+  try {
+    return JSON.parse(payload) as T;
+  } catch {
+    return null;
+  }
+}
+
+function movieIsFresh(movie: { release_date?: string }, fetchedAt: Date): boolean {
+  const today = new Date().toISOString().slice(0, 10);
+  const ttl = !movie.release_date || movie.release_date >= today ? DAY : MOVIE_TTL;
+  return ageMs(fetchedAt) < ttl;
+}
+
+function asMovieDetails(movie: MovieSummary & Partial<MovieDetails>): MovieDetails {
+  return {
+    id: movie.id,
+    title: movie.title,
+    overview: movie.overview ?? '',
+    poster_path: movie.poster_path ?? null,
+    backdrop_path: movie.backdrop_path ?? null,
+    release_date: movie.release_date ?? '',
+    vote_average: movie.vote_average ?? 0,
+    vote_count: movie.vote_count ?? 0,
+    popularity: movie.popularity ?? 0,
+    runtime: movie.runtime ?? null,
+    genres: movie.genres ?? [],
+    tagline: movie.tagline ?? null,
+    status: movie.status ?? '',
+  };
+}
+
+async function readFresh<T>(bucket: string, key: string, ttl: number): Promise<T | null> {
+  const stored = await readTmdbCache(bucket, key);
+  if (!stored || ageMs(stored.fetchedAt) >= ttl) return null;
+  return parsePayload<T>(stored.payload);
+}
+
+async function remember(bucket: string, key: string, value: unknown): Promise<void> {
+  try {
+    await writeTmdbCache(bucket, key, JSON.stringify(value));
+  } catch {
+    // A failed save still leaves the page usable. The next visit tries again.
+  }
+}
+
+async function rememberMovies(movies: Array<MovieSummary & Partial<MovieDetails>>): Promise<void> {
+  if (movies.length === 0) return;
+  try {
+    await writeTmdbCacheMany(
+      'movie',
+      movies.map((movie) => ({ key: String(movie.id), payload: JSON.stringify(asMovieDetails(movie)) })),
+    );
+  } catch {
+    // Same as remember: showing the movies matters more than saving them this time.
+  }
+}
+
 export function posterUrl(
   path: string | null,
   size: 'w92' | 'w185' | 'w342' | 'w500' | 'w780' | 'w1280' | 'original' = 'w500',
@@ -71,7 +139,14 @@ export function formatRuntime(minutes: number | null): string | null {
 }
 
 export async function getNowPlayingMovies(page = '1'): Promise<PaginatedMovies> {
-  return tmdbFetch<PaginatedMovies>('/movie/now_playing', { page, region: 'US' });
+  if (page === '1') {
+    const stored = await readFresh<PaginatedMovies>('home', 'now-playing', HOME_TTL);
+    if (stored) return stored;
+  }
+  const data = await tmdbFetch<PaginatedMovies>('/movie/now_playing', { page, region: 'US' });
+  await rememberMovies(data.results);
+  if (page === '1') await remember('home', 'now-playing', data);
+  return data;
 }
 
 function isoDate(date: Date): string {
@@ -87,6 +162,9 @@ export async function getUpcomingTheatricalMovies(limit = 8): Promise<MovieSumma
   const end = new Date(start);
   end.setDate(end.getDate() + 120);
   const today = isoDate(start);
+  const stored = await readFresh<MovieSummary[]>('home', `upcoming:${limit}`, HOME_TTL);
+  if (stored) return stored;
+
   const data = await tmdbFetch<PaginatedMovies>('/discover/movie', {
     region: 'US',
     sort_by: 'popularity.desc',
@@ -97,20 +175,35 @@ export async function getUpcomingTheatricalMovies(limit = 8): Promise<MovieSumma
     page: '1',
   });
 
-  return data.results
+  const picked = data.results
     .filter((movie) => movie.release_date >= today && (movie.vote_count >= 20 || movie.popularity >= 10))
     .sort((a, b) => a.release_date.localeCompare(b.release_date))
     .slice(0, limit);
+  await rememberMovies(picked);
+  await remember('home', `upcoming:${limit}`, picked);
+  return picked;
 }
 
 export async function searchMovies(query: string, page = '1', year?: string): Promise<PaginatedMovies> {
   const params: Record<string, string> = { query, page, include_adult: 'false' };
   if (year) params.year = year;
-  return tmdbFetch<PaginatedMovies>('/search/movie', params);
+  const data = await tmdbFetch<PaginatedMovies>('/search/movie', params);
+  await rememberMovies(data.results);
+  return data;
 }
 
 export async function getMovie(id: number): Promise<MovieDetails> {
-  return tmdbFetch<MovieDetails>(`/movie/${id}`);
+  const stored = await readTmdbCache('movie', String(id));
+  const saved = stored ? parsePayload<MovieDetails>(stored.payload) : null;
+  if (saved && stored && movieIsFresh(saved, stored.fetchedAt)) return asMovieDetails(saved);
+  try {
+    const movie = await tmdbFetch<MovieDetails>(`/movie/${id}`);
+    await rememberMovies([movie]);
+    return movie;
+  } catch (error) {
+    if (saved) return asMovieDetails(saved);
+    throw error;
+  }
 }
 
 export type MovieVideo = {
@@ -324,6 +417,22 @@ function crewGroups(crew: NonNullable<MoviePageResponse['credits']>['crew']): Mo
 }
 
 export async function getMoviePage(id: number): Promise<MoviePage> {
+  const stored = await readTmdbCache('movie-page', String(id));
+  const saved = stored ? parsePayload<MoviePage>(stored.payload) : null;
+  if (saved && stored && movieIsFresh(saved, stored.fetchedAt)) return saved;
+
+  try {
+    const page = await fetchMoviePage(id);
+    await rememberMovies([page]);
+    await remember('movie-page', String(id), page);
+    return page;
+  } catch (error) {
+    if (saved) return saved;
+    throw error;
+  }
+}
+
+async function fetchMoviePage(id: number): Promise<MoviePage> {
   const movie = await tmdbFetch<MoviePageResponse>(`/movie/${id}`, {
     append_to_response: 'credits,videos',
     include_video_language: 'en,null',
@@ -645,33 +754,65 @@ function cachedFilmography(
   return cached.movies;
 }
 
+async function savedFilmography(key: string): Promise<CreditMovie[] | null> {
+  const stored = await readTmdbCache('filmography', key);
+  if (!stored || ageMs(stored.fetchedAt) >= FILMOGRAPHY_TTL) return null;
+  return parsePayload<CreditMovie[]>(stored.payload);
+}
+
 export async function getPersonDirectedMovies(personId: number): Promise<CreditMovie[]> {
   const cached = cachedFilmography(directedMoviesCache, personId);
   if (cached) return cached;
+  const saved = await savedFilmography(`director:${personId}`);
+  if (saved) {
+    directedMoviesCache.set(personId, { at: Date.now(), movies: saved });
+    return saved;
+  }
 
-  const [credits, featureIds] = await Promise.all([
-    getPersonMovieCredits(personId),
-    discoverFeatureIds(personId, 'crew'),
-  ]);
-  const movies = selectCreditMovies(
-    credits.crew.filter((credit) => credit.job === 'Director'),
-    featureIds,
-  );
-  directedMoviesCache.set(personId, { at: Date.now(), movies });
-  return movies;
+  try {
+    const [credits, featureIds] = await Promise.all([
+      getPersonMovieCredits(personId),
+      discoverFeatureIds(personId, 'crew'),
+    ]);
+    const movies = selectCreditMovies(
+      credits.crew.filter((credit) => credit.job === 'Director'),
+      featureIds,
+    );
+    directedMoviesCache.set(personId, { at: Date.now(), movies });
+    await remember('filmography', `director:${personId}`, movies);
+    return movies;
+  } catch (error) {
+    const stale = await readTmdbCache('filmography', `director:${personId}`);
+    const movies = stale ? parsePayload<CreditMovie[]>(stale.payload) : null;
+    if (movies) return movies;
+    throw error;
+  }
 }
 
 export async function getPersonActingMovies(personId: number): Promise<CreditMovie[]> {
   const cached = cachedFilmography(actingMoviesCache, personId);
   if (cached) return cached;
+  const saved = await savedFilmography(`actor:${personId}`);
+  if (saved) {
+    actingMoviesCache.set(personId, { at: Date.now(), movies: saved });
+    return saved;
+  }
 
-  const [credits, featureIds] = await Promise.all([
-    getPersonMovieCredits(personId),
-    discoverFeatureIds(personId, 'cast'),
-  ]);
-  const movies = selectCreditMovies(credits.cast, featureIds, true);
-  actingMoviesCache.set(personId, { at: Date.now(), movies });
-  return movies;
+  try {
+    const [credits, featureIds] = await Promise.all([
+      getPersonMovieCredits(personId),
+      discoverFeatureIds(personId, 'cast'),
+    ]);
+    const movies = selectCreditMovies(credits.cast, featureIds, true);
+    actingMoviesCache.set(personId, { at: Date.now(), movies });
+    await remember('filmography', `actor:${personId}`, movies);
+    return movies;
+  } catch (error) {
+    const stale = await readTmdbCache('filmography', `actor:${personId}`);
+    const movies = stale ? parsePayload<CreditMovie[]>(stale.payload) : null;
+    if (movies) return movies;
+    throw error;
+  }
 }
 
 type PersonSearchResponse = {
@@ -706,21 +847,34 @@ type DiscoverOptions = {
   wideTheatrical?: boolean;
 };
 
-const usTheatricalDateCache = new Map<number, { type: number; date: string }[]>();
+const usTheatricalDateCache = new Map<number, { at: number; dates: { type: number; date: string }[] }>();
 
 async function usTheatricalDates(movieId: number): Promise<{ type: number; date: string }[]> {
   const cached = usTheatricalDateCache.get(movieId);
-  if (cached) return cached;
-  const data = await tmdbFetch<ReleaseDatesResponse>(`/movie/${movieId}/release_dates`);
-  const country = data.results.find((entry) => entry.iso_3166_1 === 'US')?.release_dates ?? [];
-  const dates = country
-    .filter(
-      (release) =>
-        (release.type === LIMITED_THEATRICAL || release.type === WIDE_THEATRICAL) && release.release_date,
-    )
-    .map((release) => ({ type: release.type, date: release.release_date.slice(0, 10) }));
-  usTheatricalDateCache.set(movieId, dates);
-  return dates;
+  if (cached && Date.now() - cached.at < DAY) return cached.dates;
+  const stored = await readTmdbCache('release-dates', String(movieId));
+  const saved = stored ? parsePayload<{ type: number; date: string }[]>(stored.payload) : null;
+  if (saved && stored && ageMs(stored.fetchedAt) < DAY) {
+    usTheatricalDateCache.set(movieId, { at: stored.fetchedAt.getTime(), dates: saved });
+    return saved;
+  }
+
+  try {
+    const data = await tmdbFetch<ReleaseDatesResponse>(`/movie/${movieId}/release_dates`);
+    const country = data.results.find((entry) => entry.iso_3166_1 === 'US')?.release_dates ?? [];
+    const dates = country
+      .filter(
+        (release) =>
+          (release.type === LIMITED_THEATRICAL || release.type === WIDE_THEATRICAL) && release.release_date,
+      )
+      .map((release) => ({ type: release.type, date: release.release_date.slice(0, 10) }));
+    usTheatricalDateCache.set(movieId, { at: Date.now(), dates });
+    await remember('release-dates', String(movieId), dates);
+    return dates;
+  } catch (error) {
+    if (saved) return saved;
+    throw error;
+  }
 }
 
 function theatricalDateInRange(
@@ -746,6 +900,23 @@ export type TheatricalRelease = MovieSummary & {
 
 /** US theatrical openings dated in this range, including films with no reviews yet. */
 export async function getUsTheatricalReleases(startDate: string, endDate: string): Promise<TheatricalRelease[]> {
+  const key = `${startDate}:${endDate}`;
+  const stored = await readTmdbCache('calendar', key);
+  const saved = stored ? parsePayload<TheatricalRelease[]>(stored.payload) : null;
+  if (saved && stored && ageMs(stored.fetchedAt) < DAY) return saved;
+
+  try {
+    const placed = await fetchUsTheatricalReleases(startDate, endDate);
+    await rememberMovies(placed);
+    await remember('calendar', key, placed);
+    return placed;
+  } catch (error) {
+    if (saved) return saved;
+    throw error;
+  }
+}
+
+async function fetchUsTheatricalReleases(startDate: string, endDate: string): Promise<TheatricalRelease[]> {
   const found: MovieSummary[] = [];
   let page = 1;
   let totalPages = 1;

@@ -161,6 +161,14 @@ CREATE TABLE IF NOT EXISTS user_movie_entries (
 CREATE INDEX IF NOT EXISTS user_movie_entries_user_movie
   ON user_movie_entries (user_id, movie_id);
 
+CREATE TABLE IF NOT EXISTS tmdb_cache (
+  bucket TEXT NOT NULL,
+  key TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  fetched_at INTEGER NOT NULL,
+  PRIMARY KEY (bucket, key)
+);
+
 CREATE TABLE IF NOT EXISTS letterboxd_films (
   uri TEXT PRIMARY KEY,
   movie_id INTEGER NOT NULL,

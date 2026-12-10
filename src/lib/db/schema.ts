@@ -218,6 +218,18 @@ export const userSiteListFollows = sqliteTable(
   (table) => [primaryKey({ columns: [table.userId, table.slug] })],
 );
 
+/** A TMDB response saved so the same movie, month, or filmography is not requested again. */
+export const tmdbCache = sqliteTable(
+  'tmdb_cache',
+  {
+    bucket: text('bucket').notNull(),
+    key: text('key').notNull(),
+    payload: text('payload').notNull(),
+    fetchedAt: integer('fetched_at', { mode: 'timestamp' }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.bucket, table.key] })],
+);
+
 /** Letterboxd film page to the movie id used on this site. */
 export const letterboxdFilms = sqliteTable('letterboxd_films', {
   uri: text('uri').primaryKey(),
