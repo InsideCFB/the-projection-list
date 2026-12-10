@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "start": "HOST=0.0.0.0 node ./dist/server/entry.mjs",
+    "start": "node --import ./scripts/graceful-shutdown.mjs ./dist/server/entry.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "db:reset": "rm -f data/projection-list.db data/projection-list.db-wal data/projection-list.db-shm",
