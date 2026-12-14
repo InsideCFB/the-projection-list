@@ -107,9 +107,13 @@ async function summarizeListCards(
   });
 }
 
-export async function getCustomListSummaries(userId: string) {
+export async function getCustomListSummaries(
+  userId: string,
+  viewerId = userId,
+  omitNames: string[] = [],
+) {
   await ensureDatabase();
-  return summarizeListCards(userId, await getEditableLists(userId));
+  return summarizeListCards(viewerId, await getEditableLists(userId), omitNames);
 }
 
 export async function getFollowedListSummaries(userId: string) {
@@ -185,15 +189,13 @@ export async function getAccessibleList(userId: string, listId: string) {
     return { list, role: members[0].role === 'co-owner' ? ('co-owner' as const) : ('member' as const) };
   }
   if (members[0]?.status === 'invited') return { list, role: 'invited' as const };
-  if (list.visibility === 'public') {
-    const followed = await db
-      .select({ userId: listFollows.userId })
-      .from(listFollows)
-      .where(and(eq(listFollows.listId, listId), eq(listFollows.userId, userId)))
-      .limit(1);
-    return { list, role: followed[0] ? ('follower' as const) : ('viewer' as const) };
-  }
-  return null;
+  const followed = await db
+    .select({ userId: listFollows.userId })
+    .from(listFollows)
+    .where(and(eq(listFollows.listId, listId), eq(listFollows.userId, userId)))
+    .limit(1);
+  if (followed[0] && list.visibility === 'public') return { list, role: 'follower' as const };
+  return { list, role: 'viewer' as const };
 }
 
 export async function setListVisibility(
@@ -646,10 +648,10 @@ export async function getBestPictureNomineesForYear(year: number) {
     .orderBy(desc(bestPictureNominees.won), asc(bestPictureNominees.sortOrder));
 }
 
-export const LIST_SECTION_KEYS = ['watchlist', 'mine', 'directors', 'actors', 'site'] as const;
+export const LIST_SECTION_KEYS = ['watchlist', 'mine', 'directors', 'actors', 'site', 'followed'] as const;
 export type ListSectionKey = (typeof LIST_SECTION_KEYS)[number];
 
-const DEFAULT_LIST_ORDER: ListSectionKey[] = ['watchlist', 'mine', 'directors', 'actors', 'site'];
+const DEFAULT_LIST_ORDER: ListSectionKey[] = ['watchlist', 'mine', 'directors', 'actors', 'site', 'followed'];
 
 export function parseListSectionOrder(value: string | null | undefined): ListSectionKey[] {
   const picked = String(value ?? '')

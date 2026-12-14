@@ -10,11 +10,12 @@ if (!user) return Astro.redirect('/login');
 
 const username = Astro.params.username?.trim().toLowerCase() ?? '';
 const profile = username ? await getUserByUsername(username) : null;
-if (!profile || profile.id !== user.id) {
+if (!profile) {
   return new Response(null, { status: 404, statusText: 'Not found' });
 }
 
-const movies = await getSeenMovies(user.id);
+const isYou = profile.id === user.id;
+const movies = await getSeenMovies(profile.id);
 ---
 
 <Layout title="Seen">
@@ -23,7 +24,7 @@ const movies = await getSeenMovies(user.id);
     <p>
       {movies.length === 1 ? '1 movie marked seen.' : `${movies.length} movies marked seen.`}
     </p>
-    <p><a href={`/u/${user.username}`}>← Profile</a></p>
+    <p><a href={`/u/${profile.username}`}>← Profile</a></p>
   </section>
 
   {
@@ -51,9 +52,13 @@ const movies = await getSeenMovies(user.id);
                   <p>{year ?? 'TBA'}</p>
                 </div>
               </a>
-              <div class="filmography-status">
-                <StatePill on reload />
-              </div>
+              {
+                isYou ? (
+                  <div class="filmography-status">
+                    <StatePill on reload />
+                  </div>
+                ) : null
+              }
             </li>
           );
         })}

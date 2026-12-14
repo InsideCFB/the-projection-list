@@ -7,24 +7,25 @@ if (!user) return Astro.redirect('/login');
 
 const username = Astro.params.username?.trim().toLowerCase() ?? '';
 const profile = username ? await getUserByUsername(username) : null;
-if (!profile || profile.id !== user.id) {
+if (!profile) {
   return new Response(null, { status: 404, statusText: 'Not found' });
 }
 
-const people = await getFollowers(user.id);
+const isYou = profile.id === user.id;
+const people = await getFollowers(profile.id);
 ---
 
 <Layout title="Followers">
   <section class="hero">
     <h1>Followers</h1>
     <p>{people.length === 1 ? '1 person' : `${people.length} people`}</p>
-    <p><a href={`/u/${user.username}`}>← Your profile</a></p>
+    <p><a href={`/u/${profile.username}`}>← Profile</a></p>
   </section>
 
   {
     people.length === 0 ? (
       <div class="empty-state">
-        <p>No one is following you yet.</p>
+        <p>{isYou ? 'No one is following you yet.' : `No one is following ${profile.displayName} yet.`}</p>
       </div>
     ) : (
       <ul class="member-list">

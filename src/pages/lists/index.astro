@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import {
   getCustomListSummaries,
+  getFollowedListSummaries,
   getListSectionOrder,
   getPendingInvites,
   getPinnedActors,
@@ -16,7 +17,7 @@ if (!user) {
   return Astro.redirect('/login');
 }
 
-const [customLists, pinnedDirectors, pinnedActors, watchlistIds, invites, followedSiteLists, order] =
+const [customLists, pinnedDirectors, pinnedActors, watchlistIds, invites, followedSiteLists, followedLists, order] =
   await Promise.all([
     getCustomListSummaries(user.id),
     getPinnedDirectors(user.id),
@@ -24,6 +25,7 @@ const [customLists, pinnedDirectors, pinnedActors, watchlistIds, invites, follow
     getWatchlistMovieIds(user.id),
     getPendingInvites(user.id),
     getFollowedSiteListSlugs(user.id),
+    getFollowedListSummaries(user.id),
     getListSectionOrder(user.id),
   ]);
 
@@ -37,6 +39,7 @@ const sectionLabels: Record<ListSectionKey, string> = {
   directors: 'Directors',
   actors: 'Actors',
   site: 'Site Lists',
+  followed: 'Followed Lists',
 };
 
 const shown: Record<ListSectionKey, boolean> = {
@@ -45,6 +48,7 @@ const shown: Record<ListSectionKey, boolean> = {
   directors: pinnedDirectors.length > 0,
   actors: pinnedActors.length > 0,
   site: true,
+  followed: followedLists.length > 0,
 };
 ---
 
@@ -154,10 +158,20 @@ const shown: Record<ListSectionKey, boolean> = {
             </a>
           );
         }
+        if (key === 'site') {
+          return (
+            <a href="/lists/site" class="folder-card">
+              <span class="folder-label">Site Lists</span>
+              <span class="folder-meta">{followedSiteLists.size} lists</span>
+            </a>
+          );
+        }
         return (
-          <a href="/lists/site" class="folder-card">
-            <span class="folder-label">Site Lists</span>
-            <span class="folder-meta">{followedSiteLists.size} lists</span>
+          <a href="/lists/followed" class="folder-card">
+            <span class="folder-label">Followed Lists</span>
+            <span class="folder-meta">
+              {followedLists.length} {followedLists.length === 1 ? 'list' : 'lists'}
+            </span>
           </a>
         );
       })

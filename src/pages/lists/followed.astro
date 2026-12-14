@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ListFolderCard from '../../components/ListFolderCard.astro';
+import { getFollowedListSummaries } from '../../lib/lists';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const lists = (await getFollowedListSummaries(user.id)).sort((left, right) =>
+  left.name.localeCompare(right.name, undefined, { sensitivity: 'base' }),
+);
+---
+
+<Layout title="Followed Lists">
+  <section class="hero lists-hero">
+    <div class="lists-heading">
+      <h1>Followed Lists</h1>
+    </div>
+  </section>
+
+  {
+    lists.length === 0 ? (
+      <p class="folder-meta">You are not following any lists yet.</p>
+    ) : (
+      <div class="folder-grid">
+        {lists.map((list) => (
+          <ListFolderCard list={list} following />
+        ))}
+      </div>
+    )
+  }
+</Layout>

@@ -56,6 +56,8 @@ function roleLabel(person: { role: string; status: string }): string {
   return 'Member';
 }
 const membership = new Map(participants.map((person) => [person.userId, person.status]));
+const owner = participants.find((person) => person.role === 'owner') ?? null;
+const showOwner = owner !== null && owner.userId !== user.id;
 
 const emptySeen = new Map();
 const [statuses, seenByMovie, addedByMovie, movies] = await Promise.all([
@@ -120,21 +122,38 @@ const arrangedMovies = arrangeListMovies(movieRows, seenIds, view, onServices);
       {list.image ? <img class="list-hero-photo" src={`/api/lists/${list.id}/photo`} alt="" /> : null}
       <div>
         <h1>{list.name}</h1>
-        <p><a href="/lists">← All lists</a></p>
+        {
+          showOwner && owner ? (
+            <p class="list-byline">
+              <a class="list-byline-name" href={`/u/${owner.username}`}>{owner.displayName}</a>
+              <span class="list-byline-dot" aria-hidden="true"></span>
+              <a class="list-byline-user" href={`/u/${owner.username}`}>@{owner.username}</a>
+            </p>
+          ) : null
+        }
         {list.description ? <p class="list-description">{list.description}</p> : null}
       </div>
     </div>
     {
-      role === 'viewer' || role === 'follower' ? (
+      role === 'viewer' && list.visibility === 'public' ? (
         <form method="post" action={`/api/lists/${list.id}/follow`} class="inline-form">
-          <input type="hidden" name="action" value={role === 'follower' ? 'unfollow' : 'follow'} />
-          <button class="button" type="submit">{role === 'follower' ? 'Unfollow' : 'Follow'}</button>
+          <input type="hidden" name="action" value="follow" />
+          <button class="button" type="submit">Follow</button>
         </form>
       ) : null
     }
     {
       tab === 'movies' ? (
-        <ListOptions path={`/lists/custom/${list.id}`} view={view} />
+        <ListOptions path={`/lists/custom/${list.id}`} view={view}>
+          {
+            role === 'follower' ? (
+              <form method="post" action={`/api/lists/${list.id}/follow`}>
+                <input type="hidden" name="action" value="unfollow" />
+                <button class="button button-secondary button-small" type="submit">Unfollow</button>
+              </form>
+            ) : null
+          }
+        </ListOptions>
       ) : null
     }
     {tab === 'movies' && view.stream === 'mine' && onServices === null ? <p class="streaming-count"><a href={`/u/${user.username}/streaming`}>Select streaming</a></p> : null}

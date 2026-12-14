@@ -19,20 +19,22 @@ if (!user) return Astro.redirect('/login');
 
 const username = Astro.params.username?.trim().toLowerCase() ?? '';
 const profile = username ? await getUserByUsername(username) : null;
-if (!profile || profile.id !== user.id) {
+if (!profile) {
   return new Response(null, { status: 404, statusText: 'Not found' });
 }
+
+const isYou = profile.id === user.id;
 
 const view = Astro.url.searchParams.get('view') === 'calendar' ? 'calendar' : 'list';
 const { year, month } = parseMonthParam(Astro.url.searchParams.get('month'));
 const { start, end } = getMonthRange(year, month);
 const prev = shiftMonth(year, month, -1);
 const next = shiftMonth(year, month, 1);
-const entries = await getWatchEntries(user.id);
+const entries = await getWatchEntries(profile.id);
 
 function logHref(nextView: 'list' | 'calendar', nextYear = year, nextMonth = month): string {
-  if (nextView === 'list') return `/u/${user.username}/log`;
-  return `/u/${user.username}/log?view=calendar&month=${formatMonthParam(nextYear, nextMonth)}`;
+  if (nextView === 'list') return `/u/${profile.username}/log`;
+  return `/u/${profile.username}/log?view=calendar&month=${formatMonthParam(nextYear, nextMonth)}`;
 }
 
 const groups = new Map<string, typeof entries>();
@@ -65,8 +67,8 @@ for (const entry of monthEntries) {
 <Layout title="Log">
   <section class="hero">
     <h1>Log</h1>
-    <p>Movies you gave a watch date.</p>
-    <p><a href={`/u/${user.username}`}>← Profile</a></p>
+    <p>{isYou ? 'Movies you gave a watch date.' : `Movies ${profile.displayName} gave a watch date.`}</p>
+    <p><a href={`/u/${profile.username}`}>← Profile</a></p>
   </section>
 
   <div class="calendar-toolbar">
@@ -108,7 +110,13 @@ for (const entry of monthEntries) {
       <WatchCalendar days={buildCalendarGrid(year, month)} byDate={byDate} />
     ) : dates.length === 0 ? (
       <div class="empty-state">
-        <p>No watch dates yet. Add a date on a movie and it will show up here.</p>
+        <p>
+          {
+            isYou
+              ? 'No watch dates yet. Add a date on a movie and it will show up here.'
+              : 'No watch dates yet.'
+          }
+        </p>
       </div>
     ) : (
       dates.map((date) => (

@@ -21,9 +21,16 @@ const { list, following = false } = Astro.props;
     <span class="folder-label">{list.name}</span>
     <span class="folder-meta">
       {list.seen} / {list.total} seen
-      {list.visibility === 'public' ? ' · Public' : ' · Private'}
-      {list.collaborators.length > 0 ? ' · Shared' : ''}
-      {following ? ' · Following' : ''}
+      {
+        following ? (
+          list.collaborators[0] ? ` · ${list.collaborators[0]}` : ''
+        ) : (
+          <>
+            {list.visibility === 'public' ? ' · Public' : ' · Private'}
+            {list.collaborators.length > 0 ? ' · Shared' : ''}
+          </>
+        )
+      }
     </span>
   </span>
 </a>
