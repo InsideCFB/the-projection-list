@@ -13,7 +13,13 @@ const { query, movies, includedIds, addQuery } = Astro.props;
 const included = new Set(includedIds);
 ---
 
-<form class="inline-form" method="get" data-suggest="movies" data-suggest-query={addQuery}>
+<form
+  class="inline-form"
+  method="get"
+  data-suggest="movies"
+  data-suggest-query={addQuery}
+  data-added-ids={includedIds.join(',')}
+>
   <div class="suggest">
     <input
       class="search-input"
@@ -52,7 +58,15 @@ const included = new Set(includedIds);
                 <p>{year ?? 'TBA'}</p>
               </div>
             </a>
-            {included.has(movie.id) ? <span class="status-badge status-badge--seen">Added</span> : null}
+            {
+              included.has(movie.id) ? (
+                <span class="status-badge status-badge--seen">Added</span>
+              ) : (
+                <button class="button button-secondary button-small" type="button" data-add-movie={movie.id}>
+                  Add
+                </button>
+              )
+            }
           </li>
         );
       })}

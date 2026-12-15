@@ -177,7 +177,19 @@ const onProfile =
       window.addEventListener('pagehide', () => {
         if (sessionStorage.getItem(homeSearchClear) === '1') discardHomeSearch();
       });
-      window.addEventListener('pageshow', () => {
+      window.addEventListener('pageshow', (event) => {
+        const staleList = sessionStorage.getItem('list-stale');
+        if (staleList === window.location.pathname) {
+          sessionStorage.removeItem('list-stale');
+          const navigation = performance.getEntriesByType('navigation')[0];
+          const fromHistory =
+            event.persisted || (navigation instanceof PerformanceNavigationTiming && navigation.type === 'back_forward');
+          if (fromHistory) {
+            showPageLoading();
+            window.location.reload();
+            return;
+          }
+        }
         hidePageLoading();
         if (window.location.pathname === '/' && sessionStorage.getItem(homeSearchClear) === '1') {
           sessionStorage.removeItem(homeSearchClear);
@@ -194,6 +206,7 @@ const onProfile =
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const target = event.target;
         if (!(target instanceof Element)) return;
+        if (target.closest('[data-add-movie]')) return;
         const anchor = target.closest('a');
         if (!(anchor instanceof HTMLAnchorElement)) return;
         if (anchor.target && anchor.target !== '_self') return;
@@ -246,6 +259,64 @@ const onProfile =
         let timer = 0;
         let request: AbortController | null = null;
         let composing = false;
+        const addMatch = /^add=([\w-]+)$/.exec(form.dataset.suggestQuery ?? '');
+        const addedMovies = new Set(
+          (form.dataset.addedIds ?? '')
+            .split(',')
+            .map((id) => Number(id))
+            .filter((id) => Number.isFinite(id)),
+        );
+
+        function addedMark(inSuggest: boolean): HTMLSpanElement {
+          const badge = document.createElement('span');
+          badge.className = inSuggest ? 'suggest-added' : 'status-badge status-badge--seen';
+          badge.textContent = 'Added';
+          return badge;
+        }
+
+        async function saveMovie(movieId: number): Promise<boolean> {
+          if (!addMatch) return false;
+          const url = addMatch[1] === 'watchlist' ? '/api/watchlist' : `/api/lists/${addMatch[1]}/movies`;
+          const body = new FormData();
+          body.set('movieId', String(movieId));
+          const response = await fetch(url, {
+            method: 'POST',
+            body,
+            headers: { Accept: 'application/json' },
+          });
+          if (response.status === 401) {
+            window.location.href = '/login';
+            return false;
+          }
+          if (!response.ok) return false;
+          addedMovies.add(movieId);
+          sessionStorage.setItem(
+            'list-stale',
+            addMatch[1] === 'watchlist' ? '/lists/watchlist' : `/lists/custom/${addMatch[1]}`,
+          );
+          return true;
+        }
+
+        if (addMatch) {
+          document.addEventListener('click', async (event) => {
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+            const button = target.closest('[data-add-movie]');
+            if (!(button instanceof HTMLButtonElement) || button.disabled) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const movieId = Number(button.dataset.addMovie);
+            if (!Number.isFinite(movieId)) return;
+            button.disabled = true;
+            const saved = await saveMovie(movieId);
+            if (!saved) {
+              button.disabled = false;
+              return;
+            }
+            button.replaceWith(addedMark(Boolean(button.closest('.suggest-option'))));
+            input.focus();
+          });
+        }
 
         function setActive(next: number, scroll = false) {
           active = next;
@@ -314,6 +385,19 @@ const onProfile =
             copy.append(meta);
           }
           option.append(copy);
+          const movieId = row.href?.match(/^\/movie\/(\d+)$/)?.[1];
+          if (addMatch && movieId) {
+            if (addedMovies.has(Number(movieId))) {
+              option.append(addedMark(true));
+            } else {
+              const button = document.createElement('button');
+              button.type = 'button';
+              button.className = 'suggest-add';
+              button.dataset.addMovie = movieId;
+              button.textContent = 'Add';
+              option.append(button);
+            }
+          }
           return option;
         }
 
@@ -449,6 +533,10 @@ const onProfile =
         panel.addEventListener('click', (event) => {
           const target = event.target;
           if (!(target instanceof Element)) return;
+          if (target.closest('[data-add-movie]')) {
+            event.preventDefault();
+            return;
+          }
           const option = target.closest('.suggest-option');
           if (!(option instanceof HTMLElement)) return;
           event.preventDefault();

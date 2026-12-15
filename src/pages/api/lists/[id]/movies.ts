@@ -1,8 +1,22 @@
 import type { APIRoute } from 'astro';
 import { addMovieToList, canEditList, canManageList, getAccessibleList, removeMovieFromList } from '../../../../lib/lists';
 
+function wantsJson(request: Request): boolean {
+  return (request.headers.get('accept') ?? '').includes('application/json');
+}
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
 export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
-  if (!locals.user) return redirect('/login');
+  if (!locals.user) {
+    if (wantsJson(request)) return json({ error: 'Unauthorized' }, 401);
+    return redirect('/login');
+  }
 
   const listId = params.id;
   if (!listId) return new Response('Bad request', { status: 400 });
@@ -22,6 +36,7 @@ export const POST: APIRoute = async ({ params, locals, request, redirect }) => {
 
   if (!canEditList(access.role)) return new Response('Not found', { status: 404 });
   await addMovieToList(listId, movieId, locals.user.id);
+  if (wantsJson(request)) return json({ ok: true });
   const listPath = `/lists/custom/${listId}`;
   if (String(form.get('returnTo') ?? '') === listPath) return redirect(listPath);
   const referer = request.headers.get('referer');

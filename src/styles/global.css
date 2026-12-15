@@ -221,6 +221,7 @@ img {
 
 .suggest-copy {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
 }
@@ -251,6 +252,26 @@ img {
 .suggest-option:hover .suggest-meta,
 .suggest-option.is-active .suggest-meta {
   color: rgba(0, 0, 0, 0.62);
+}
+
+.suggest-add,
+.suggest-added {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.suggest-add {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
 }
 
 .button {
