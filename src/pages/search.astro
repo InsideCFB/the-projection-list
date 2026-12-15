@@ -12,7 +12,7 @@ let errorMessage: string | null = null;
 
 if (query) {
   try {
-    const [movieData, people] = await Promise.all([searchMovies(query), searchPeople(query, 20)]);
+    const [movieData, people] = await Promise.all([searchMovies(query), searchPeople(query, 80)]);
     movies = movieData.results.slice(0, 18);
     directors = people.filter((person) => person.knownForDepartment === 'Directing').slice(0, 6);
     actors = people.filter((person) => person.knownForDepartment === 'Acting').slice(0, 6);

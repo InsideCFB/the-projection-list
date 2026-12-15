@@ -18,6 +18,7 @@ interface Props {
 const { query, pagePath, pinAction, pinnedIds, results, title, placeholder, suggest, suggestNav, suggestFrom } =
   Astro.props;
 const pinned = new Set(pinnedIds);
+const personBase = suggest === 'actors' ? '/lists/actors' : '/lists/directors';
 ---
 
 <section class="list-section">
@@ -29,6 +30,8 @@ const pinned = new Set(pinnedIds);
     data-suggest={suggest}
     data-suggest-nav={suggestNav}
     data-suggest-from={suggestFrom}
+    data-pin-action={pinAction}
+    data-added-ids={pinnedIds.join(',')}
   >
     <div class="suggest">
       <input
@@ -56,24 +59,25 @@ const pinned = new Set(pinnedIds);
       <div class="folder-grid person-results">
         {results.map((person) => {
           const detail = [person.knownForDepartment, person.knownFor.join(', ')].filter(Boolean).join(' · ');
-          return pinned.has(person.id) ? (
-            <a class="folder-card person-hit" href={`${pagePath}/${person.id}`}>
-              <PersonFace profilePath={person.profile_path} />
-              <span class="folder-label">{person.name}</span>
-              <span class="folder-meta">Pinned · view films</span>
-            </a>
-          ) : (
+          return (
             <div class="folder-card folder-card--static person-hit">
               <PersonFace profilePath={person.profile_path} />
-              <span class="folder-label">{person.name}</span>
+              <a class="folder-label" href={`${personBase}/${person.id}`}>
+                {person.name}
+              </a>
               {detail ? <span class="folder-meta">{detail}</span> : null}
-              <form method="post" action={pinAction}>
-                <input type="hidden" name="personId" value={person.id} />
-                <input type="hidden" name="personName" value={person.name} />
-                <button class="button button-secondary button-small" type="submit">
-                  Pin
+              {pinned.has(person.id) ? (
+                <span class="status-badge status-badge--seen">Added</span>
+              ) : (
+                <button
+                  class="button button-secondary button-small"
+                  type="button"
+                  data-add-person={person.id}
+                  data-person-name={person.name}
+                >
+                  Add
                 </button>
-              </form>
+              )}
             </div>
           );
         })}

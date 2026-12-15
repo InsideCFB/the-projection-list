@@ -1,21 +1,42 @@
 import type { APIRoute } from 'astro';
 import { pinActor, unpinActor } from '../../../lib/lists';
 
+function wantsJson(request: Request): boolean {
+  return (request.headers.get('accept') ?? '').includes('application/json');
+}
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
 export const POST: APIRoute = async ({ locals, request, redirect }) => {
-  if (!locals.user) return redirect('/login');
+  if (!locals.user) {
+    if (wantsJson(request)) return json({ error: 'Unauthorized' }, 401);
+    return redirect('/login');
+  }
 
   const form = await request.formData();
   const personId = Number(form.get('personId'));
   const personName = String(form.get('personName') ?? '').trim();
-  if (!Number.isFinite(personId)) return redirect('/lists/actors?error=1');
+  if (!Number.isFinite(personId)) {
+    if (wantsJson(request)) return json({ error: 'Bad request' }, 400);
+    return redirect('/lists/actors?error=1');
+  }
 
   if (form.get('action') === 'unpin') {
     await unpinActor(locals.user.id, personId);
     return redirect(backTo(request, '/lists/actors'));
   }
-  if (!personName) return redirect('/lists/actors?error=1');
+  if (!personName) {
+    if (wantsJson(request)) return json({ error: 'Bad request' }, 400);
+    return redirect('/lists/actors?error=1');
+  }
 
   await pinActor(locals.user.id, personId, personName);
+  if (wantsJson(request)) return json({ ok: true });
   return redirect(backTo(request, '/lists/actors'));
 };
 

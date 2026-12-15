@@ -815,19 +815,40 @@ export async function getPersonActingMovies(personId: number): Promise<CreditMov
   }
 }
 
-type PersonSearchResponse = {
-  results: (PersonSummary & {
-    known_for_department?: string;
-    known_for?: { title?: string; name?: string }[];
-  })[];
+type PersonSearchHit = PersonSummary & {
+  popularity?: number;
+  known_for_department?: string;
+  known_for?: { title?: string; name?: string }[];
 };
 
-export async function searchPeople(query: string, limit = 8): Promise<PersonSearchResult[]> {
-  const data = await tmdbFetch<PersonSearchResponse>('/search/person', {
-    query,
-    include_adult: 'false',
-  });
-  return data.results.slice(0, limit).map((person) => ({
+type PersonSearchResponse = {
+  page: number;
+  total_pages: number;
+  results: PersonSearchHit[];
+};
+
+const PEOPLE_SEARCH_PAGES = 4;
+const PEOPLE_SEARCH_CACHE_MS = 60_000;
+const peopleSearchCache = new Map<string, { at: number; people: PersonSearchResult[] }>();
+
+function nameParts(name: string): string[] {
+  return name
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .map((part) => part.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''))
+    .filter(Boolean);
+}
+
+function personScore(name: string, popularity: number, query: string, index: number): number {
+  const needle = query.toLowerCase();
+  const parts = nameParts(name);
+  const word = parts.some((part) => part.startsWith(needle));
+  const closeness = word ? 2 : name.toLowerCase().includes(needle) ? 1 : 0;
+  return closeness * 1_000_000 + popularity - index * 0.001;
+}
+
+function toPersonResult(person: PersonSearchHit): PersonSearchResult {
+  return {
     id: person.id,
     name: person.name,
     profile_path: person.profile_path,
@@ -836,7 +857,52 @@ export async function searchPeople(query: string, limit = 8): Promise<PersonSear
       .map((item) => item.title || item.name)
       .filter((title): title is string => Boolean(title))
       .slice(0, 3),
-  }));
+  };
+}
+
+async function fetchPersonPage(query: string, page: number): Promise<PersonSearchResponse> {
+  return tmdbFetch<PersonSearchResponse>('/search/person', {
+    query,
+    page: String(page),
+    include_adult: 'false',
+  });
+}
+
+async function findPeople(query: string): Promise<PersonSearchResult[]> {
+  const first = await fetchPersonPage(query, 1);
+  let hits = first.results;
+  const popularHit = hits.some(
+    (person) => nameParts(person.name).some((part) => part.startsWith(query.toLowerCase())) && (person.popularity ?? 0) >= 5,
+  );
+  const pages = Math.min(PEOPLE_SEARCH_PAGES, first.total_pages || 1);
+  if (!popularHit && pages > 1) {
+    const rest = await Promise.all(
+      Array.from({ length: pages - 1 }, (_, index) => fetchPersonPage(query, index + 2)),
+    );
+    hits = hits.concat(rest.flatMap((page) => page.results));
+  }
+
+  const seen = new Set<number>();
+  const unique = hits.filter((person) => {
+    if (seen.has(person.id)) return false;
+    seen.add(person.id);
+    return true;
+  });
+  return unique
+    .map((person, index) => ({ person, score: personScore(person.name, person.popularity ?? 0, query, index) }))
+    .sort((a, b) => b.score - a.score)
+    .map((item) => toPersonResult(item.person));
+}
+
+export async function searchPeople(query: string, limit = 8): Promise<PersonSearchResult[]> {
+  const key = query.trim().toLowerCase();
+  const cached = peopleSearchCache.get(key);
+  const ranked =
+    cached && Date.now() - cached.at < PEOPLE_SEARCH_CACHE_MS ? cached.people : await findPeople(query.trim());
+  if (!cached || cached.people !== ranked) {
+    peopleSearchCache.set(key, { at: Date.now(), people: ranked });
+  }
+  return ranked.slice(0, limit);
 }
 
 type DiscoverOptions = {

@@ -174,13 +174,39 @@ const onProfile =
         clearHomeSearch.forEach((reset) => reset());
       }
 
+      const staleListsKey = 'list-stale';
+
+      function readStaleLists(): string[] {
+        const raw = sessionStorage.getItem(staleListsKey);
+        if (!raw) return [];
+        if (raw.startsWith('/')) return [raw];
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter((path) => typeof path === 'string' && path.startsWith('/'));
+        } catch {
+          return [];
+        }
+      }
+
+      function markStaleLists(paths: string[]) {
+        const stale = readStaleLists();
+        for (const path of paths) {
+          if (path.startsWith('/') && !stale.includes(path)) stale.push(path);
+        }
+        if (stale.length) sessionStorage.setItem(staleListsKey, JSON.stringify(stale));
+      }
+
       window.addEventListener('pagehide', () => {
         if (sessionStorage.getItem(homeSearchClear) === '1') discardHomeSearch();
       });
       window.addEventListener('pageshow', (event) => {
-        const staleList = sessionStorage.getItem('list-stale');
-        if (staleList === window.location.pathname) {
-          sessionStorage.removeItem('list-stale');
+        const stale = readStaleLists();
+        const staleIndex = stale.indexOf(window.location.pathname);
+        if (staleIndex !== -1) {
+          stale.splice(staleIndex, 1);
+          if (stale.length) sessionStorage.setItem(staleListsKey, JSON.stringify(stale));
+          else sessionStorage.removeItem(staleListsKey);
           const navigation = performance.getEntriesByType('navigation')[0];
           const fromHistory =
             event.persisted || (navigation instanceof PerformanceNavigationTiming && navigation.type === 'back_forward');
@@ -206,7 +232,7 @@ const onProfile =
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const target = event.target;
         if (!(target instanceof Element)) return;
-        if (target.closest('[data-add-movie]')) return;
+        if (target.closest('[data-add-movie], [data-add-person]')) return;
         const anchor = target.closest('a');
         if (!(anchor instanceof HTMLAnchorElement)) return;
         if (anchor.target && anchor.target !== '_self') return;
@@ -260,7 +286,9 @@ const onProfile =
         let request: AbortController | null = null;
         let composing = false;
         const addMatch = /^add=([\w-]+)$/.exec(form.dataset.suggestQuery ?? '');
-        const addedMovies = new Set(
+        const pinAction = form.dataset.pinAction ?? '';
+        const pinList = pinAction === '/api/actors/pin' ? '/lists/actors' : pinAction === '/api/directors/pin' ? '/lists/directors' : '';
+        const addedIds = new Set(
           (form.dataset.addedIds ?? '')
             .split(',')
             .map((id) => Number(id))
@@ -289,26 +317,48 @@ const onProfile =
             return false;
           }
           if (!response.ok) return false;
-          addedMovies.add(movieId);
-          sessionStorage.setItem(
-            'list-stale',
-            addMatch[1] === 'watchlist' ? '/lists/watchlist' : `/lists/custom/${addMatch[1]}`,
-          );
+          addedIds.add(movieId);
+          const listPath = addMatch[1] === 'watchlist' ? '/lists/watchlist' : `/lists/custom/${addMatch[1]}`;
+          markStaleLists(addMatch[1] === 'watchlist' ? [listPath, '/lists'] : [listPath, '/lists/mine']);
           return true;
         }
 
-        if (addMatch) {
+        async function savePerson(personId: number, personName: string): Promise<boolean> {
+          if (!pinList || !personName) return false;
+          const body = new FormData();
+          body.set('personId', String(personId));
+          body.set('personName', personName);
+          const response = await fetch(pinAction, {
+            method: 'POST',
+            body,
+            headers: { Accept: 'application/json' },
+          });
+          if (response.status === 401) {
+            window.location.href = '/login';
+            return false;
+          }
+          if (!response.ok) return false;
+          addedIds.add(personId);
+          markStaleLists([pinList, '/lists']);
+          return true;
+        }
+
+        if (addMatch || pinList) {
           document.addEventListener('click', async (event) => {
             const target = event.target;
             if (!(target instanceof Element)) return;
-            const button = target.closest('[data-add-movie]');
+            const button = target.closest('[data-add-movie], [data-add-person]');
             if (!(button instanceof HTMLButtonElement) || button.disabled) return;
             event.preventDefault();
             event.stopPropagation();
-            const movieId = Number(button.dataset.addMovie);
-            if (!Number.isFinite(movieId)) return;
             button.disabled = true;
-            const saved = await saveMovie(movieId);
+            const movieId = Number(button.dataset.addMovie);
+            const personId = Number(button.dataset.addPerson);
+            const saved = Number.isFinite(movieId)
+              ? await saveMovie(movieId)
+              : Number.isFinite(personId)
+                ? await savePerson(personId, button.dataset.personName ?? '')
+                : false;
             if (!saved) {
               button.disabled = false;
               return;
@@ -386,14 +436,21 @@ const onProfile =
           }
           option.append(copy);
           const movieId = row.href?.match(/^\/movie\/(\d+)$/)?.[1];
-          if (addMatch && movieId) {
-            if (addedMovies.has(Number(movieId))) {
+          const personId = row.href?.match(/^\/lists\/(?:actors|directors)\/(\d+)$/)?.[1];
+          const quickId = addMatch && movieId ? movieId : pinList && personId ? personId : '';
+          if (quickId) {
+            const already = addedIds.has(Number(quickId));
+            if (already) {
               option.append(addedMark(true));
             } else {
               const button = document.createElement('button');
               button.type = 'button';
               button.className = 'suggest-add';
-              button.dataset.addMovie = movieId;
+              if (movieId && addMatch) button.dataset.addMovie = quickId;
+              else {
+                button.dataset.addPerson = quickId;
+                button.dataset.personName = row.title;
+              }
               button.textContent = 'Add';
               option.append(button);
             }
@@ -533,7 +590,7 @@ const onProfile =
         panel.addEventListener('click', (event) => {
           const target = event.target;
           if (!(target instanceof Element)) return;
-          if (target.closest('[data-add-movie]')) {
+          if (target.closest('[data-add-movie], [data-add-person]')) {
             event.preventDefault();
             return;
           }

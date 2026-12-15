@@ -39,7 +39,8 @@ function rankMovies(movies: MovieSummary[], query: string): MovieSummary[] {
   return movies
     .map((movie, index) => {
       const title = movie.title.toLowerCase();
-      const closeness = title.startsWith(needle) ? 2 : title.includes(needle) ? 1 : 0;
+      const word = title.split(/[\s-]+/).some((part) => part.startsWith(needle));
+      const closeness = word ? 2 : title.includes(needle) ? 1 : 0;
       return { movie, score: closeness * 1_000_000 + movie.popularity - index * 0.001 };
     })
     .sort((a, b) => b.score - a.score)
@@ -87,7 +88,7 @@ export const GET: APIRoute = async ({ url }) => {
     const wantPeople = kind !== 'movies';
     const [movieData, people] = await Promise.all([
       wantMovies ? searchMovies(query) : Promise.resolve(null),
-      wantPeople ? searchPeople(query, 20) : Promise.resolve([]),
+      wantPeople ? searchPeople(query, 80) : Promise.resolve([]),
     ]);
 
     const movieLimit = kind === 'movies' ? 8 : 5;

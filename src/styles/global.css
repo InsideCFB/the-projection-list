@@ -1418,8 +1418,16 @@ main {
   background: var(--bg-card);
 }
 
-.person-hit form {
+.person-hit form,
+.person-hit .button,
+.person-hit .status-badge {
   margin-top: 0.25rem;
+  justify-self: start;
+}
+
+a.folder-label {
+  color: inherit;
+  text-decoration: none;
 }
 
 .person-hit .folder-meta {
