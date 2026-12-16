@@ -1,8 +1,9 @@
-import { and, asc, desc, eq, inArray, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import { db, ensureDatabase } from './db';
 import { deleteListPhoto } from './list-photo';
 import { getMovieStatusesForUser } from './movie-status';
+import { getMovie, getPersonActingMovies, getPersonDirectedMovies, type MovieSummary } from './tmdb';
 import {
   bestPictureNominees,
   listFollows,
@@ -449,48 +450,86 @@ export async function deleteUserList(userId: string, listId: string): Promise<bo
   return true;
 }
 
-/** Unseen movies the user wants to watch, or has saved on any list. */
+/** Movies the user specifically marked to watch. */
 export async function getWatchlistMovieIds(userId: string): Promise<number[]> {
   await ensureDatabase();
-  const [wanted, saved, seen] = await Promise.all([
+  const rows = await db
+    .select({ movieId: userMovieStates.movieId })
+    .from(userMovieStates)
+    .where(and(eq(userMovieStates.userId, userId), eq(userMovieStates.status, 'want')))
+    .orderBy(desc(userMovieStates.updatedAt));
+  return rows.map((row) => row.movieId);
+}
+
+/** Unseen movies from the watchlist, the user's lists, lists they follow, and people they follow. */
+async function collectUnseenMovies(userId: string): Promise<{ ids: number[]; known: Map<number, MovieSummary> }> {
+  await ensureDatabase();
+  const [editable, followed, directors, actors, wanted, seen] = await Promise.all([
+    getEditableLists(userId),
     db
-      .select({ movieId: userMovieStates.movieId, updatedAt: userMovieStates.updatedAt })
+      .select({ listId: listFollows.listId })
+      .from(listFollows)
+      .innerJoin(lists, eq(listFollows.listId, lists.id))
+      .where(and(eq(listFollows.userId, userId), eq(lists.visibility, 'public'))),
+    getPinnedDirectors(userId),
+    getPinnedActors(userId),
+    db
+      .select({ movieId: userMovieStates.movieId })
       .from(userMovieStates)
       .where(and(eq(userMovieStates.userId, userId), eq(userMovieStates.status, 'want'))),
-    db
-      .select({ movieId: listMovies.movieId, addedAt: listMovies.addedAt })
-      .from(listMovies)
-      .innerJoin(lists, eq(listMovies.listId, lists.id))
-      .leftJoin(
-        listMembers,
-        and(
-          eq(listMembers.listId, lists.id),
-          eq(listMembers.userId, userId),
-          eq(listMembers.status, 'active'),
-        ),
-      )
-      .where(or(eq(lists.userId, userId), eq(listMembers.status, 'active'))),
     db
       .select({ movieId: userMovieStates.movieId })
       .from(userMovieStates)
       .where(and(eq(userMovieStates.userId, userId), eq(userMovieStates.status, 'seen'))),
   ]);
 
-  const seenIds = new Set(seen.map((row) => row.movieId));
-  const latest = new Map<number, number>();
-  for (const row of wanted) {
-    if (seenIds.has(row.movieId)) continue;
-    latest.set(row.movieId, row.updatedAt?.getTime() ?? 0);
-  }
-  for (const row of saved) {
-    if (seenIds.has(row.movieId)) continue;
-    const addedAt = row.addedAt?.getTime() ?? 0;
-    latest.set(row.movieId, Math.max(latest.get(row.movieId) ?? 0, addedAt));
-  }
+  const listIds = [...new Set([...editable.map((list) => list.id), ...followed.map((row) => row.listId)])];
+  const [saved, directed, acting] = await Promise.all([
+    listIds.length
+      ? db
+          .select({ movieId: listMovies.movieId })
+          .from(listMovies)
+          .where(inArray(listMovies.listId, listIds))
+      : Promise.resolve([]),
+    Promise.all(directors.map((person) => getPersonDirectedMovies(person.personId).catch(() => []))),
+    Promise.all(actors.map((person) => getPersonActingMovies(person.personId).catch(() => []))),
+  ]);
 
-  return [...latest.entries()]
-    .sort((left, right) => right[1] - left[1])
-    .map(([movieId]) => movieId);
+  const seenIds = new Set(seen.map((row) => row.movieId));
+  const ids = new Set<number>();
+  const known = new Map<number, MovieSummary>();
+  for (const row of [...wanted, ...saved]) {
+    if (!seenIds.has(row.movieId)) ids.add(row.movieId);
+  }
+  for (const movies of [...directed, ...acting]) {
+    for (const movie of movies) {
+      if (seenIds.has(movie.id)) continue;
+      ids.add(movie.id);
+      known.set(movie.id, movie);
+    }
+  }
+  return { ids: [...ids], known };
+}
+
+export async function getUnseenMovieIds(userId: string): Promise<number[]> {
+  return (await collectUnseenMovies(userId)).ids;
+}
+
+export async function getUnseenMovies(userId: string): Promise<MovieSummary[]> {
+  const { ids, known } = await collectUnseenMovies(userId);
+  const missing = ids.filter((id) => !known.has(id));
+  for (let index = 0; index < missing.length; index += 6) {
+    const loaded = await Promise.all(missing.slice(index, index + 6).map((id) => getMovie(id).catch(() => null)));
+    for (const movie of loaded) {
+      if (movie) known.set(movie.id, movie);
+    }
+  }
+  return ids
+    .flatMap((id) => {
+      const movie = known.get(id);
+      return movie ? [movie] : [];
+    })
+    .sort((left, right) => (right.release_date || '').localeCompare(left.release_date || ''));
 }
 
 export async function getListMovieIds(listId: string): Promise<number[]> {

@@ -319,7 +319,11 @@ const onProfile =
           if (!response.ok) return false;
           addedIds.add(movieId);
           const listPath = addMatch[1] === 'watchlist' ? '/lists/watchlist' : `/lists/custom/${addMatch[1]}`;
-          markStaleLists(addMatch[1] === 'watchlist' ? [listPath, '/lists'] : [listPath, '/lists/mine']);
+          markStaleLists(
+            addMatch[1] === 'watchlist'
+              ? [listPath, '/lists', '/lists/unseen']
+              : [listPath, '/lists/mine', '/lists', '/lists/unseen'],
+          );
           return true;
         }
 
@@ -339,7 +343,7 @@ const onProfile =
           }
           if (!response.ok) return false;
           addedIds.add(personId);
-          markStaleLists([pinList, '/lists']);
+          markStaleLists([pinList, '/lists', '/lists/unseen']);
           return true;
         }
 

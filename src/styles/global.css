@@ -1514,6 +1514,10 @@ a.folder-label {
   margin-bottom: 0.85rem;
 }
 
+.list-stack--foot {
+  margin-top: 1.75rem;
+}
+
 .simple-list,
 .year-list {
   list-style: none;

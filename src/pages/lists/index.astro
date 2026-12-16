@@ -7,6 +7,7 @@ import {
   getPendingInvites,
   getPinnedActors,
   getPinnedDirectors,
+  getUnseenMovieIds,
   getWatchlistMovieIds,
   type ListSectionKey,
 } from '../../lib/lists';
@@ -17,12 +18,13 @@ if (!user) {
   return Astro.redirect('/login');
 }
 
-const [customLists, pinnedDirectors, pinnedActors, watchlistIds, invites, followedSiteLists, followedLists, order] =
+const [customLists, pinnedDirectors, pinnedActors, watchlistIds, unseenIds, invites, followedSiteLists, followedLists, order] =
   await Promise.all([
     getCustomListSummaries(user.id),
     getPinnedDirectors(user.id),
     getPinnedActors(user.id),
     getWatchlistMovieIds(user.id),
+    getUnseenMovieIds(user.id),
     getPendingInvites(user.id),
     getFollowedSiteListSlugs(user.id),
     getFollowedListSummaries(user.id),
@@ -176,6 +178,15 @@ const shown: Record<ListSectionKey, boolean> = {
         );
       })
     }
+  </div>
+
+  <div class="list-stack list-stack--foot">
+    <a href="/lists/unseen" class="folder-card">
+      <span class="folder-label">All unseen</span>
+      <span class="folder-meta">
+        {unseenIds.length} {unseenIds.length === 1 ? 'movie' : 'movies'}
+      </span>
+    </a>
   </div>
 
   <script>
