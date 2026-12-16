@@ -63,6 +63,22 @@
     ]
   },
   {
+    "movieId": 64688,
+    "title": "21 Jump Street",
+    "year": 2012,
+    "posterPath": "/8v3Sqv9UcIUC4ebmpKWROqPBINZ.jpg",
+    "episodes": [
+      {
+        "date": "2026-12-14",
+        "guests": [
+          "Bill Simmons",
+          "Chris Ryan",
+          "Craig Horlbeck"
+        ]
+      }
+    ]
+  },
+  {
     "movieId": 1429,
     "title": "25th Hour",
     "year": 2002,
