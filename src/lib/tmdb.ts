@@ -1132,3 +1132,20 @@ export async function getMoviesReleasingBetween(
     return true;
   });
 }
+
+/** Popular, feature-length movies from one calendar year. Used by the seen/unseen swipe deck. */
+export async function discoverFamiliarMovies(year: number, minVotes: number): Promise<MovieSummary[]> {
+  const today = isoDate(new Date());
+  const end = `${year}-12-31` < today ? `${year}-12-31` : today;
+  const data = await tmdbFetch<PaginatedMovies>('/discover/movie', {
+    sort_by: 'popularity.desc',
+    include_adult: 'false',
+    'vote_count.gte': String(minVotes),
+    'with_runtime.gte': '80',
+    without_genres: String(TV_MOVIE_GENRE_ID),
+    'primary_release_date.gte': `${year}-01-01`,
+    'primary_release_date.lte': end,
+    page: '1',
+  });
+  return data.results.filter((movie) => movie.poster_path && movie.release_date);
+}

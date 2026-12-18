@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+---
+
+<Layout title="Have you seen it?">
+  <section class="hero lists-hero">
+    <h1>Have you seen it?</h1>
+    <p>Swipe right if you have, swipe left if you haven't.</p>
+  </section>
+
+  <div class="swipe-deck" data-swipe-deck>
+    <div class="swipe-stage">
+      <article class="swipe-card" data-swipe-card hidden>
+        <span class="swipe-stamp swipe-stamp--seen">Seen</span>
+        <span class="swipe-stamp swipe-stamp--no">Haven't</span>
+        <img data-swipe-poster alt="" />
+        <div class="swipe-card-copy">
+          <h2 data-swipe-title></h2>
+          <p data-swipe-year></p>
+        </div>
+      </article>
+      <p class="swipe-empty" data-swipe-empty hidden>Nothing new to show right now.</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const deck = document.querySelector('[data-swipe-deck]');
+  const card = document.querySelector('[data-swipe-card]');
+  const poster = document.querySelector('[data-swipe-poster]');
+  const title = document.querySelector('[data-swipe-title]');
+  const year = document.querySelector('[data-swipe-year]');
+  const empty = document.querySelector('[data-swipe-empty]');
+  if (
+    !(deck instanceof HTMLElement) ||
+    !(card instanceof HTMLElement) ||
+    !(poster instanceof HTMLImageElement) ||
+    !(title instanceof HTMLElement) ||
+    !(year instanceof HTMLElement) ||
+    !(empty instanceof HTMLElement)
+  ) {
+    throw new Error('Swipe deck is missing');
+  }
+
+  type CardMovie = { id: number; title: string; year: string | null; poster: string | null };
+
+  const skip: number[] = [];
+  let current: CardMovie | null = null;
+  let upcoming: CardMovie | null = null;
+  let busy = false;
+  let dragX = 0;
+  let pointerId: number | null = null;
+  let startX = 0;
+
+  async function pull(extra: number[] = []): Promise<CardMovie | null> {
+    const ids = [...skip, ...extra].slice(-80);
+    const response = await fetch(`/api/swipe?skip=${ids.join(',')}`);
+    if (response.status === 401) {
+      window.location.href = '/login';
+      return null;
+    }
+    if (!response.ok) return null;
+    const payload = (await response.json()) as { movie: CardMovie | null };
+    return payload.movie;
+  }
+
+  function preload(movie: CardMovie | null) {
+    if (!movie?.poster) return;
+    const img = new Image();
+    img.src = movie.poster;
+  }
+
+  function paint(movie: CardMovie | null) {
+    current = movie;
+    card.style.transition = 'none';
+    card.style.transform = '';
+    card.querySelectorAll('.swipe-stamp').forEach((stamp) => {
+      if (stamp instanceof HTMLElement) stamp.style.opacity = '0';
+    });
+    if (!movie) {
+      card.hidden = true;
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+    card.hidden = false;
+    title.textContent = movie.title;
+    year.textContent = movie.year ?? 'TBA';
+    if (movie.poster) {
+      poster.src = movie.poster;
+      poster.hidden = false;
+    } else {
+      poster.removeAttribute('src');
+      poster.hidden = true;
+    }
+  }
+
+  function posterReady(): Promise<void> {
+    if (poster.hidden || (poster.complete && poster.naturalWidth > 0)) return Promise.resolve();
+    return new Promise((resolve) => {
+      const done = () => {
+        poster.removeEventListener('load', done);
+        poster.removeEventListener('error', done);
+        resolve();
+      };
+      poster.addEventListener('load', done);
+      poster.addEventListener('error', done);
+    });
+  }
+
+  function setDrag(x: number) {
+    dragX = x;
+    card.style.transition = 'none';
+    const rotate = Math.max(-12, Math.min(12, x / 18));
+    card.style.transform = `translateX(${x}px) rotate(${rotate}deg)`;
+    const seenStamp = card.querySelector('.swipe-stamp--seen');
+    const noStamp = card.querySelector('.swipe-stamp--no');
+    if (seenStamp instanceof HTMLElement) seenStamp.style.opacity = x > 16 ? '1' : '0';
+    if (noStamp instanceof HTMLElement) noStamp.style.opacity = x < -16 ? '1' : '0';
+  }
+
+  async function choose(seen: boolean) {
+    if (!current || busy) return;
+    const movie = current;
+    busy = true;
+    const direction = seen ? 1 : -1;
+    card.style.transition = 'transform 0.18s ease';
+    card.style.transform = `translateX(${direction * 120}%) rotate(${direction * 12}deg)`;
+    if (seen) {
+      void fetch(`/api/movies/${movie.id}/status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'seen' }),
+      }).then((response) => {
+        if (response.status === 401) window.location.href = '/login';
+      });
+    }
+    skip.push(movie.id);
+    if (skip.length > 60) skip.shift();
+    const readyPromise = upcoming ? Promise.resolve(upcoming) : pull();
+    upcoming = null;
+    await new Promise((resolve) => window.setTimeout(resolve, 180));
+    const ready = await readyPromise;
+    card.style.transition = 'none';
+    card.style.opacity = '0';
+    paint(ready);
+    await posterReady();
+    card.style.opacity = '1';
+    busy = false;
+    upcoming = await pull(current ? [current.id] : []);
+    preload(upcoming);
+  }
+
+  card.addEventListener('pointerdown', (event) => {
+    if (busy || !current) return;
+    pointerId = event.pointerId;
+    startX = event.clientX;
+    card.setPointerCapture(event.pointerId);
+  });
+  card.addEventListener('pointermove', (event) => {
+    if (pointerId !== event.pointerId) return;
+    setDrag(event.clientX - startX);
+  });
+  function endDrag(event: PointerEvent) {
+    if (pointerId !== event.pointerId) return;
+    pointerId = null;
+    if (dragX > 90) void choose(true);
+    else if (dragX < -90) void choose(false);
+    else {
+      card.style.transition = 'transform 0.18s ease';
+      dragX = 0;
+      card.style.transform = '';
+      card.querySelectorAll('.swipe-stamp').forEach((stamp) => {
+        if (stamp instanceof HTMLElement) stamp.style.opacity = '0';
+      });
+    }
+  }
+  card.addEventListener('pointerup', endDrag);
+  card.addEventListener('pointercancel', endDrag);
+
+  void (async () => {
+    paint(await pull());
+    upcoming = await pull(current ? [current.id] : []);
+    preload(upcoming);
+  })();
+</script>

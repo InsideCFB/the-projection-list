@@ -164,6 +164,14 @@ function tally(count: number, singular: string, plural: string): string {
       </a>
       {
         isYou ? (
+          <a href="/swipe" class="folder-card">
+            <span class="folder-label">Have you seen it?</span>
+            <span class="folder-meta">Swipe through movies</span>
+          </a>
+        ) : null
+      }
+      {
+        isYou ? (
           <a href={`/u/${user.username}/streaming`} class="folder-card">
             <span class="folder-label">Select streaming</span>
             <span class="folder-meta">

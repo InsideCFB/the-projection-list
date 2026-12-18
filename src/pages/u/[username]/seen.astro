@@ -25,6 +25,13 @@ const movies = await getSeenMovies(profile.id);
       {movies.length === 1 ? '1 movie marked seen.' : `${movies.length} movies marked seen.`}
     </p>
     <p><a href={`/u/${profile.username}`}>← Profile</a></p>
+    {
+      isYou ? (
+        <p>
+          <a class="button button-small" href="/swipe">Have you seen it?</a>
+        </p>
+      ) : null
+    }
   </section>
 
   {
