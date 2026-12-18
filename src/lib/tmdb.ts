@@ -67,13 +67,23 @@ function parsePayload<T>(payload: string): T | null {
   }
 }
 
-function movieIsFresh(movie: { release_date?: string }, fetchedAt: Date): boolean {
+/** Bump when a saved movie must be fetched again. 1 let the calendar overwrite release years. */
+const MOVIE_CACHE_REVISION = 2;
+
+type StoredMovie = MovieDetails & { cacheRevision?: number };
+
+function movieIsFresh(
+  movie: { release_date?: string; cacheRevision?: number },
+  fetchedAt: Date,
+  revisioned = false,
+): boolean {
+  if (revisioned && movie.cacheRevision !== MOVIE_CACHE_REVISION) return false;
   const today = new Date().toISOString().slice(0, 10);
   const ttl = !movie.release_date || movie.release_date >= today ? DAY : MOVIE_TTL;
   return ageMs(fetchedAt) < ttl;
 }
 
-function asMovieDetails(movie: MovieSummary & Partial<MovieDetails>): MovieDetails {
+function asMovieDetails(movie: MovieSummary & Partial<MovieDetails>): StoredMovie {
   return {
     id: movie.id,
     title: movie.title,
@@ -88,6 +98,7 @@ function asMovieDetails(movie: MovieSummary & Partial<MovieDetails>): MovieDetai
     genres: movie.genres ?? [],
     tagline: movie.tagline ?? null,
     status: movie.status ?? '',
+    cacheRevision: MOVIE_CACHE_REVISION,
   };
 }
 
@@ -194,8 +205,8 @@ export async function searchMovies(query: string, page = '1', year?: string): Pr
 
 export async function getMovie(id: number): Promise<MovieDetails> {
   const stored = await readTmdbCache('movie', String(id));
-  const saved = stored ? parsePayload<MovieDetails>(stored.payload) : null;
-  if (saved && stored && movieIsFresh(saved, stored.fetchedAt)) return asMovieDetails(saved);
+  const saved = stored ? parsePayload<StoredMovie>(stored.payload) : null;
+  if (saved && stored && movieIsFresh(saved, stored.fetchedAt, true)) return asMovieDetails(saved);
   try {
     const movie = await tmdbFetch<MovieDetails>(`/movie/${id}`);
     await rememberMovies([movie]);
@@ -745,6 +756,50 @@ function selectCreditMovies(credits: PersonCredit[], featureIds: Set<number>, ac
   return movies;
 }
 
+function todayIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** Upcoming features can be added after a filmography was saved. Check the newest page, not the whole career. */
+async function discoverUpcomingIds(personId: number, role: 'cast' | 'crew'): Promise<Set<number>> {
+  const page = await tmdbFetch<PaginatedMovies>('/discover/movie', {
+    [role === 'cast' ? 'with_cast' : 'with_crew']: String(personId),
+    'with_runtime.gte': String(MIN_FEATURE_RUNTIME),
+    without_genres: String(TV_MOVIE_GENRE_ID),
+    'primary_release_date.gte': todayIso(),
+    include_adult: 'true',
+    sort_by: 'primary_release_date.asc',
+    page: '1',
+  });
+  return new Set(page.results.map((movie) => movie.id));
+}
+
+async function withUpcoming(
+  movies: CreditMovie[],
+  personId: number,
+  role: 'cast' | 'crew',
+): Promise<CreditMovie[]> {
+  try {
+    const [credits, upcomingIds] = await Promise.all([
+      getPersonMovieCredits(personId),
+      discoverUpcomingIds(personId, role),
+    ]);
+    const pool = role === 'cast' ? credits.cast : credits.crew.filter((credit) => credit.job === 'Director');
+    const additions = selectCreditMovies(pool, upcomingIds, role === 'cast');
+    const byId = new Map(movies.map((movie) => [movie.id, movie]));
+    let changed = false;
+    for (const movie of additions) {
+      if (byId.has(movie.id)) continue;
+      byId.set(movie.id, movie);
+      changed = true;
+    }
+    if (!changed) return movies;
+    return [...byId.values()].sort((a, b) => (b.release_date || '').localeCompare(a.release_date || ''));
+  } catch {
+    return movies;
+  }
+}
+
 function cachedFilmography(
   cache: Map<number, { at: number; movies: CreditMovie[] }>,
   personId: number,
@@ -765,8 +820,10 @@ export async function getPersonDirectedMovies(personId: number): Promise<CreditM
   if (cached) return cached;
   const saved = await savedFilmography(`director:${personId}`);
   if (saved) {
-    directedMoviesCache.set(personId, { at: Date.now(), movies: saved });
-    return saved;
+    const movies = await withUpcoming(saved, personId, 'crew');
+    directedMoviesCache.set(personId, { at: Date.now(), movies });
+    if (movies.length !== saved.length) await remember('filmography', `director:${personId}`, movies);
+    return movies;
   }
 
   try {
@@ -794,8 +851,10 @@ export async function getPersonActingMovies(personId: number): Promise<CreditMov
   if (cached) return cached;
   const saved = await savedFilmography(`actor:${personId}`);
   if (saved) {
-    actingMoviesCache.set(personId, { at: Date.now(), movies: saved });
-    return saved;
+    const movies = await withUpcoming(saved, personId, 'cast');
+    actingMoviesCache.set(personId, { at: Date.now(), movies });
+    if (movies.length !== saved.length) await remember('filmography', `actor:${personId}`, movies);
+    return movies;
   }
 
   try {
@@ -973,7 +1032,7 @@ export async function getUsTheatricalReleases(startDate: string, endDate: string
 
   try {
     const placed = await fetchUsTheatricalReleases(startDate, endDate);
-    await rememberMovies(placed);
+    // The placed date is only for the calendar. Saving it on the movie would show a re-release year on lists.
     await remember('calendar', key, placed);
     return placed;
   } catch (error) {
