@@ -7262,6 +7262,21 @@
     ]
   },
   {
+    "movieId": 8491,
+    "title": "Weekend at Bernie's",
+    "year": 1989,
+    "posterPath": "/xhjZPqqefyZQawSCnVUmCwkpaIw.jpg",
+    "episodes": [
+      {
+        "date": "2026-12-28",
+        "guests": [
+          "Bill Simmons",
+          "Kyle Brandt"
+        ]
+      }
+    ]
+  },
+  {
     "movieId": 11814,
     "title": "Weird Science",
     "year": 1985,
