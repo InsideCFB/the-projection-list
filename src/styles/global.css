@@ -1345,6 +1345,20 @@ main {
   width: 100%;
 }
 
+.profile-hero-top {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.profile-hero-photo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
 .list-hero-top {
   display: flex;
   gap: 1rem;

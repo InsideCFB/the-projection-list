@@ -8,6 +8,16 @@ export type PublicUser = {
   displayName: string;
   firstName: string;
   lastName: string;
+  image: string | null;
+};
+
+const publicUserColumns = {
+  id: users.id,
+  username: users.username,
+  displayName: users.displayName,
+  firstName: users.firstName,
+  lastName: users.lastName,
+  image: users.image,
 };
 
 function searchNeedle(query: string): string {
@@ -20,13 +30,7 @@ export async function searchUsers(currentUserId: string, query: string): Promise
   if (!needle) return [];
 
   return db
-    .select({
-      id: users.id,
-      username: users.username,
-      displayName: users.displayName,
-      firstName: users.firstName,
-      lastName: users.lastName,
-    })
+    .select(publicUserColumns)
     .from(users)
     .where(
       and(
@@ -43,13 +47,7 @@ export async function getUserByUsername(username: string): Promise<PublicUser | 
   const normalized = username.trim().toLowerCase();
   if (!normalized) return null;
   const rows = await db
-    .select({
-      id: users.id,
-      username: users.username,
-      displayName: users.displayName,
-      firstName: users.firstName,
-      lastName: users.lastName,
-    })
+    .select(publicUserColumns)
     .from(users)
     .where(eq(users.username, normalized))
     .limit(1);
@@ -59,13 +57,7 @@ export async function getUserByUsername(username: string): Promise<PublicUser | 
 export async function getFollowers(userId: string): Promise<PublicUser[]> {
   await ensureDatabase();
   return db
-    .select({
-      id: users.id,
-      username: users.username,
-      displayName: users.displayName,
-      firstName: users.firstName,
-      lastName: users.lastName,
-    })
+    .select(publicUserColumns)
     .from(userFollows)
     .innerJoin(users, eq(userFollows.followerId, users.id))
     .where(eq(userFollows.followingId, userId))
@@ -91,13 +83,7 @@ export async function getFollowCounts(userId: string): Promise<{ following: numb
 export async function getFollowing(userId: string): Promise<PublicUser[]> {
   await ensureDatabase();
   return db
-    .select({
-      id: users.id,
-      username: users.username,
-      displayName: users.displayName,
-      firstName: users.firstName,
-      lastName: users.lastName,
-    })
+    .select(publicUserColumns)
     .from(userFollows)
     .innerJoin(users, eq(userFollows.followingId, users.id))
     .where(eq(userFollows.followerId, userId))

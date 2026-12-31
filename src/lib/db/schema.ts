@@ -12,6 +12,8 @@ export const users = sqliteTable('users', {
   isAdmin: integer('is_admin', { mode: 'boolean' }).notNull().default(false),
   /** Comma-separated lists-page order: watchlist, mine, directors, actors, site. */
   listOrder: text('list_order'),
+  /** jpg, png, or webp when this user has a profile picture. */
+  image: text('image'),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
 });
 

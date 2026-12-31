@@ -124,6 +124,14 @@ export async function updateProfile(
   return { ...user, firstName, lastName, username, displayName };
 }
 
+export async function updateUserImage(userId: string, image: string | null): Promise<boolean> {
+  await ensureDatabase();
+  const current = await db.select({ id: users.id }).from(users).where(eq(users.id, userId)).limit(1);
+  if (!current[0]) return false;
+  await db.update(users).set({ image }).where(eq(users.id, userId));
+  return true;
+}
+
 export async function loginUser(login: string, password: string): Promise<User | null> {
   await ensureDatabase();
   const value = login.trim().toLowerCase();

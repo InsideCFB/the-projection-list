@@ -44,100 +44,148 @@ function tally(count: number, singular: string, plural: string): string {
 
 <Layout title={profile.displayName}>
   <section class="hero">
-    <h1>{editing ? 'Edit profile' : profile.displayName}</h1>
-    {
-      editing ? (
-        <form method="post" action="/api/auth/profile" class="auth-form">
-          {profileError ? <p class="auth-error">{profileError}</p> : null}
-          <label>
-            First name
-            <input
-              class="search-input"
-              type="text"
-              name="firstName"
-              value={profile.firstName}
-              maxlength="40"
-              autocomplete="given-name"
-            />
-          </label>
-          <label>
-            Last name
-            <input
-              class="search-input"
-              type="text"
-              name="lastName"
-              value={profile.lastName}
-              maxlength="40"
-              autocomplete="family-name"
-            />
-          </label>
-          <label>
-            Username
-            <input
-              class="search-input"
-              type="text"
-              name="username"
-              value={profile.username}
-              required
-              minlength="3"
-              maxlength="20"
-              pattern="[A-Za-z0-9_]+"
-              autocomplete="username"
-              spellcheck="false"
-            />
-          </label>
-          <div class="inline-form">
-            <button class="button" type="submit">Save</button>
-            <a class="button button-secondary" href={`/u/${user.username}`}>Cancel</a>
-          </div>
-          <a class="button button-secondary" href={`/u/${user.username}/import`}>Import movie data</a>
-        </form>
-      ) : (
-        <>
-          <p>@{profile.username}</p>
-          <div class="profile-stats">
-            <a class="profile-stat" href={`/u/${profile.username}/following`}>
-              <span class="profile-stat-count">{followCounts.following}</span>
-              Following
-            </a>
-            <a class="profile-stat" href={`/u/${profile.username}/followers`}>
-              <span class="profile-stat-count">{followCounts.followers}</span>
-              Followers
-            </a>
-            {
-              isYou ? (
-                <a
-                  class:list={['profile-stat', 'profile-bell', inviteCount > 0 && 'has-note']}
-                  href={`/u/${user.username}/notifications`}
-                  aria-label={
-                    inviteCount > 0
-                      ? `${inviteCount} list ${inviteCount === 1 ? 'invite' : 'invites'}`
-                      : 'Notifications'
-                  }
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M6.2 9.2a5.8 5.8 0 0 1 11.6 0c0 4.6 1.5 6.3 1.5 6.3H4.7s1.5-1.7 1.5-6.3"></path>
-                    <path d="M10 18.2a2 2 0 0 0 4 0"></path>
-                  </svg>
-                  {inviteCount > 0 ? <span class="nav-dot" aria-hidden="true"></span> : null}
-                </a>
-              ) : null
-            }
-          </div>
-          {
-            !isYou ? (
-              <form method="post" action="/api/follows" class="inline-form">
-                <input type="hidden" name="userId" value={profile.id} />
-                <input type="hidden" name="action" value={followed ? 'unfollow' : 'follow'} />
-                <button class:list={['button', followed && 'button-secondary']} type="submit">
-                  {followed ? 'Unfollow' : 'Follow'}
-                </button>
+    <div class="profile-hero-top">
+      {
+        profile.image ? (
+          <img class="profile-hero-photo" src={`/api/users/${profile.username}/photo`} alt="" />
+        ) : null
+      }
+      <div>
+        <h1>{editing ? 'Edit profile' : profile.displayName}</h1>
+        {
+          editing ? (
+            <>
+              <form method="post" action="/api/auth/profile" class="auth-form">
+                {profileError ? <p class="auth-error">{profileError}</p> : null}
+                <label>
+                  First name
+                  <input
+                    class="search-input"
+                    type="text"
+                    name="firstName"
+                    value={profile.firstName}
+                    maxlength="40"
+                    autocomplete="given-name"
+                  />
+                </label>
+                <label>
+                  Last name
+                  <input
+                    class="search-input"
+                    type="text"
+                    name="lastName"
+                    value={profile.lastName}
+                    maxlength="40"
+                    autocomplete="family-name"
+                  />
+                </label>
+                <label>
+                  Username
+                  <input
+                    class="search-input"
+                    type="text"
+                    name="username"
+                    value={profile.username}
+                    required
+                    minlength="3"
+                    maxlength="20"
+                    pattern="[A-Za-z0-9_]+"
+                    autocomplete="username"
+                    spellcheck="false"
+                  />
+                </label>
+                <div class="inline-form">
+                  <button class="button" type="submit">Save</button>
+                  <a class="button button-secondary" href={`/u/${user.username}`}>Cancel</a>
+                </div>
+                <a class="button button-secondary" href={`/u/${user.username}/import`}>Import movie data</a>
               </form>
-            ) : null
-          }
-        </>
-      )
-    }
+              <form
+                method="post"
+                action={`/api/users/${user.username}/photo`}
+                class="auth-form"
+                enctype="multipart/form-data"
+                data-photo-form
+              >
+                <label>
+                  Photo
+                  <input
+                    class="search-input"
+                    type="file"
+                    name="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                    data-photo-input
+                  />
+                </label>
+                <div class="photo-crop" data-photo-crop hidden>
+                  <div class="photo-crop-frame" data-photo-frame>
+                    <img alt="" data-photo-preview draggable="false" />
+                  </div>
+                  <p class="folder-meta">Drag the photo. This square is the thumbnail.</p>
+                  <label>
+                    Zoom
+                    <input type="range" min="1" max="3" step="0.01" value="1" data-photo-zoom />
+                  </label>
+                </div>
+                <button class="button" type="submit">Save photo</button>
+              </form>
+              {
+                profile.image ? (
+                  <form method="post" action={`/api/users/${user.username}/photo`}>
+                    <input type="hidden" name="action" value="remove" />
+                    <button class="button button-secondary button-small" type="submit">Remove photo</button>
+                  </form>
+                ) : null
+              }
+            </>
+          ) : (
+            <>
+              <p>@{profile.username}</p>
+              <div class="profile-stats">
+                <a class="profile-stat" href={`/u/${profile.username}/following`}>
+                  <span class="profile-stat-count">{followCounts.following}</span>
+                  Following
+                </a>
+                <a class="profile-stat" href={`/u/${profile.username}/followers`}>
+                  <span class="profile-stat-count">{followCounts.followers}</span>
+                  Followers
+                </a>
+                {
+                  isYou ? (
+                    <a
+                      class:list={['profile-stat', 'profile-bell', inviteCount > 0 && 'has-note']}
+                      href={`/u/${user.username}/notifications`}
+                      aria-label={
+                        inviteCount > 0
+                          ? `${inviteCount} list ${inviteCount === 1 ? 'invite' : 'invites'}`
+                          : 'Notifications'
+                      }
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6.2 9.2a5.8 5.8 0 0 1 11.6 0c0 4.6 1.5 6.3 1.5 6.3H4.7s1.5-1.7 1.5-6.3"></path>
+                        <path d="M10 18.2a2 2 0 0 0 4 0"></path>
+                      </svg>
+                      {inviteCount > 0 ? <span class="nav-dot" aria-hidden="true"></span> : null}
+                    </a>
+                  ) : null
+                }
+              </div>
+              {
+                !isYou ? (
+                  <form method="post" action="/api/follows" class="inline-form">
+                    <input type="hidden" name="userId" value={profile.id} />
+                    <input type="hidden" name="action" value={followed ? 'unfollow' : 'follow'} />
+                    <button class:list={['button', followed && 'button-secondary']} type="submit">
+                      {followed ? 'Unfollow' : 'Follow'}
+                    </button>
+                  </form>
+                ) : null
+              }
+            </>
+          )
+        }
+      </div>
+    </div>
   </section>
 
   <section class="list-section">
@@ -192,6 +240,15 @@ function tally(count: number, singular: string, plural: string): string {
           <button class="button button-secondary" type="submit">Sign out</button>
         </form>
       </div>
+    ) : null
+  }
+  {
+    editing ? (
+      <script>
+        import { bindPhotoCrop } from '../../scripts/photo-crop';
+        const photoForm = document.querySelector('[data-photo-form]');
+        if (photoForm instanceof HTMLFormElement) bindPhotoCrop(photoForm);
+      </script>
     ) : null
   }
 </Layout>
