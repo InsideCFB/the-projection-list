@@ -1348,7 +1348,15 @@ main {
 .profile-hero-top {
   display: flex;
   gap: 1rem;
-  align-items: flex-start;
+  align-items: center;
+}
+
+.profile-hero-copy {
+  min-width: 0;
+}
+
+.profile-hero-copy h1 {
+  margin-bottom: 0.35rem;
 }
 
 .profile-hero-photo {
