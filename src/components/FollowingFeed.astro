@@ -1,0 +1,81 @@
+---
+import RewatchBadge from './RewatchBadge.astro';
+import StarReadout from './StarReadout.astro';
+import type { FeedItem } from '../lib/feed';
+import { posterUrl } from '../lib/tmdb';
+
+interface Props {
+  followingCount: number;
+  items: FeedItem[];
+  showHeading?: boolean;
+}
+
+const { followingCount, items, showHeading = true } = Astro.props;
+
+function formatWhen(date: Date): string {
+  return date.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+---
+
+<section class="section following-feed">
+  {
+    showHeading ? (
+      <div class="section-header">
+        <h2 class="section-title">Following</h2>
+      </div>
+    ) : null
+  }
+  {
+    followingCount === 0 ? (
+      <div class="empty-state">
+        <p>You are not following anyone yet.</p>
+        <p><a href="/people">Find people</a></p>
+      </div>
+    ) : items.length === 0 ? (
+      <div class="empty-state">
+        <p>No logs, ratings, or reviews from people you follow yet.</p>
+      </div>
+    ) : (
+      <ul class="feed-list">
+        {items.map((item) => {
+          const poster = posterUrl(item.movie.posterPath, 'w92');
+          const review = item.body.trim();
+          return (
+            <li class="feed-item">
+              <a class="feed-actor" href={`/u/${item.actor.username}`}>
+                {item.actor.image ? (
+                  <img class="feed-avatar" src={`/api/users/${item.actor.username}/photo`} alt="" />
+                ) : (
+                  <span class="feed-avatar feed-avatar-fallback" aria-hidden="true"></span>
+                )}
+                <span class="feed-actor-name">{item.actor.displayName}</span>
+              </a>
+              <div class="feed-copy">
+                <p class="feed-action">
+                  <a href={`/movie/${item.movie.id}`}>{item.movie.title}</a>
+                  {item.rewatch ? <RewatchBadge /> : null}
+                </p>
+                {item.rating !== null ? <StarReadout rating={item.rating} /> : null}
+                {review ? <p class="activity-review">{review}</p> : null}
+                <p class="feed-when">{formatWhen(item.createdAt)}</p>
+              </div>
+              <a class="feed-poster" href={`/movie/${item.movie.id}`}>
+                {poster ? (
+                  <img src={poster} alt="" loading="lazy" width="92" height="138" />
+                ) : (
+                  <span class="poster-placeholder">No poster</span>
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</section>

@@ -2308,6 +2308,90 @@ button.star-slot {
   white-space: pre-wrap;
 }
 
+.feed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.feed-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px;
+  gap: 0.75rem 0.9rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.feed-actor {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  color: inherit;
+}
+
+.feed-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #1a1a1a;
+}
+
+.feed-avatar-fallback {
+  display: block;
+}
+
+.feed-actor-name {
+  font-weight: 650;
+}
+
+.feed-copy {
+  min-width: 0;
+}
+
+.feed-action {
+  margin: 0;
+}
+
+.feed-action a {
+  font-weight: 650;
+}
+
+.feed-when {
+  margin: 0.4rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.feed-copy .activity-review {
+  margin: 0.45rem 0 0;
+  color: var(--text);
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+
+.feed-poster {
+  display: block;
+  width: 52px;
+}
+
+.feed-poster img,
+.feed-poster .poster-placeholder {
+  display: block;
+  width: 52px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
 .log-day {
   margin-top: 1.6rem;
 }
@@ -2790,6 +2874,10 @@ button.star-slot {
     padding: 0.2rem 0.35rem calc(0.2rem + env(safe-area-inset-bottom));
     background: rgba(0, 0, 0, 0.94);
     border-top: 1px solid var(--border);
+  }
+
+  .tab-dock-social {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .tab-dock a {

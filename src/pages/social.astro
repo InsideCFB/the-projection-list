@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FollowingFeed from '../components/FollowingFeed.astro';
+import { getFollowingFeed } from '../lib/feed';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+
+const feed = await getFollowingFeed(user.id);
+---
+
+<Layout title="Social">
+  <section class="hero">
+    <h1>Social</h1>
+    <p>What people you follow have logged, rated, and reviewed.</p>
+  </section>
+
+  <FollowingFeed followingCount={feed.followingCount} items={feed.items} showHeading={false} />
+</Layout>
