@@ -7,6 +7,7 @@ import { arrangeListMovies, listEmptyMessage, listViewSearch, parseListView } fr
 import { canEditList, canManageList, getAccessibleList, getListMovieAddedBy, getListMovieIds, getListParticipants } from '../../../../lib/lists';
 import { movieIdsOnUserServices } from '../../../../lib/user-streaming';
 import { getMovieStatusesForUser, getSeenUserIdsByMovie } from '../../../../lib/movie-status';
+import { hasListPhoto } from '../../../../lib/list-photo';
 import { getMovie, posterUrl, yearFromDate } from '../../../../lib/tmdb';
 
 const user = Astro.locals.user;
@@ -19,6 +20,7 @@ const access = await getAccessibleList(user.id, listId);
 if (!access) return Astro.redirect('/lists');
 
 const { list, role } = access;
+const showListPhoto = await hasListPhoto(list.id, list.image);
 const canEdit = canEditList(role);
 const canManage = canManageList(role);
 const tab = Astro.url.searchParams.get('tab') === 'details' ? 'details' : 'movies';
@@ -119,7 +121,7 @@ const arrangedMovies = arrangeListMovies(movieRows, seenIds, view, onServices);
 <Layout title={list.name}>
   <section class="hero">
     <div class="list-hero-top">
-      {list.image ? <img class="list-hero-photo" src={`/api/lists/${list.id}/photo`} alt="" /> : null}
+      {showListPhoto ? <img class="list-hero-photo" src={`/api/lists/${list.id}/photo`} alt="" onerror="this.remove()" /> : null}
       <div>
         <h1>{list.name}</h1>
         {

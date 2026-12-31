@@ -1,13 +1,12 @@
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname } from 'node:path';
 import * as schema from './schema';
 import { seedBestPictureNominees } from './seed';
+import { getDatabasePath } from './data-dir';
 
-const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..');
-const dbPath = process.env.DATABASE_PATH ?? join(rootDir, 'data', 'projection-list.db');
+const dbPath = getDatabasePath();
 
 mkdirSync(dirname(dbPath), { recursive: true });
 

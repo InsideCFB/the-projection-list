@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { getActivityCounts } from '../../lib/activity';
 import { getFollowCounts, getUserByUsername, isFollowing } from '../../lib/follows';
 import { countPendingInvites, getEditableLists } from '../../lib/lists';
+import { hasProfilePhoto } from '../../lib/profile-photo';
 import { getUserStreamingServiceIds } from '../../lib/user-streaming';
 
 const user = Astro.locals.user;
@@ -36,6 +37,7 @@ const [yourLists, theirLists, followed, followCounts, streamingIds, activity, in
     isYou ? countPendingInvites(user.id) : Promise.resolve(0),
   ]);
 const listCount = (isYou ? yourLists : theirLists).length;
+const showPhoto = await hasProfilePhoto(profile.id, profile.image);
 
 function tally(count: number, singular: string, plural: string): string {
   return `${count} ${count === 1 ? singular : plural}`;
@@ -46,8 +48,13 @@ function tally(count: number, singular: string, plural: string): string {
   <section class="hero">
     <div class="profile-hero-top">
       {
-        profile.image ? (
-          <img class="profile-hero-photo" src={`/api/users/${profile.username}/photo`} alt="" />
+        showPhoto ? (
+          <img
+            class="profile-hero-photo"
+            src={`/api/users/${profile.username}/photo`}
+            alt=""
+            onerror="this.remove()"
+          />
         ) : null
       }
       <div class="profile-hero-copy">

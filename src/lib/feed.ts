@@ -13,6 +13,7 @@ export type FeedMovie = {
 export type FeedItem = {
   id: string;
   actor: {
+    id: string;
     username: string;
     displayName: string;
     image: string | null;
@@ -50,6 +51,7 @@ export async function getFollowingFeed(userId: string): Promise<{ followingCount
       body: userMovieEntries.body,
       rewatch: userMovieEntries.rewatch,
       createdAt: userMovieEntries.createdAt,
+      userId: users.id,
       username: users.username,
       displayName: users.displayName,
       image: users.image,
@@ -73,6 +75,7 @@ export async function getFollowingFeed(userId: string): Promise<{ followingCount
     items: rows.map((row) => ({
       id: row.id,
       actor: {
+        id: row.userId,
         username: row.username,
         displayName: row.displayName,
         image: row.image,

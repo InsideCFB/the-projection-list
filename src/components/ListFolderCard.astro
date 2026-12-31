@@ -1,4 +1,6 @@
 ---
+import { hasListPhoto } from '../lib/list-photo';
+
 interface Props {
   list: {
     id: string;
@@ -13,10 +15,11 @@ interface Props {
 }
 
 const { list, following = false } = Astro.props;
+const showListPhoto = await hasListPhoto(list.id, list.image);
 ---
 
 <a href={`/lists/custom/${list.id}`} class="folder-card">
-  {list.image ? <img class="folder-thumb" src={`/api/lists/${list.id}/photo`} alt="" /> : null}
+  {showListPhoto ? <img class="folder-thumb" src={`/api/lists/${list.id}/photo`} alt="" onerror="this.remove()" /> : null}
   <span class="folder-card-copy">
     <span class="folder-label">{list.name}</span>
     <span class="folder-meta">

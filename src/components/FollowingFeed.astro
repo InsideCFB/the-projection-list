@@ -2,6 +2,7 @@
 import RewatchBadge from './RewatchBadge.astro';
 import StarReadout from './StarReadout.astro';
 import type { FeedItem } from '../lib/feed';
+import { hasProfilePhoto } from '../lib/profile-photo';
 import { posterUrl } from '../lib/tmdb';
 
 interface Props {
@@ -11,6 +12,11 @@ interface Props {
 }
 
 const { followingCount, items, showHeading = true } = Astro.props;
+const photoVisible = new Map(
+  await Promise.all(
+    items.map(async (item) => [item.actor.id, await hasProfilePhoto(item.actor.id, item.actor.image)] as const),
+  ),
+);
 
 function formatWhen(date: Date): string {
   return date.toLocaleString('en-US', {
@@ -49,8 +55,13 @@ function formatWhen(date: Date): string {
           return (
             <li class="feed-item">
               <a class="feed-actor" href={`/u/${item.actor.username}`}>
-                {item.actor.image ? (
-                  <img class="feed-avatar" src={`/api/users/${item.actor.username}/photo`} alt="" />
+                {photoVisible.get(item.actor.id) ? (
+                  <img
+                    class="feed-avatar"
+                    src={`/api/users/${item.actor.username}/photo`}
+                    alt=""
+                    onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'feed-avatar feed-avatar-fallback' }))"
+                  />
                 ) : (
                   <span class="feed-avatar feed-avatar-fallback" aria-hidden="true"></span>
                 )}

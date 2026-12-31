@@ -1,8 +1,35 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getDataDir } from './db/data-dir';
 
-const photoDir = join(dirname(fileURLToPath(import.meta.url)), '../../data/list-photos');
+const kinds = ['jpg', 'png', 'webp'] as const;
+
+function photoDir(): string {
+  return join(getDataDir(), 'list-photos');
+}
+
+function legacyPhotoDirs(): string[] {
+  return [join(dirname(fileURLToPath(import.meta.url)), '../../data/list-photos')];
+}
+
+function photoName(listId: string, kind: string): string {
+  return `${listId}.${kind}`;
+}
+
+async function existingPhotoPath(listId: string, kind: string): Promise<string | null> {
+  const name = photoName(listId, kind);
+  const candidates = [join(photoDir(), name), ...legacyPhotoDirs().map((dir) => join(dir, name))];
+  for (const path of candidates) {
+    try {
+      await access(path);
+      return path;
+    } catch {
+      // Try the next location.
+    }
+  }
+  return null;
+}
 
 export type ListImageKind = 'jpg' | 'png' | 'webp';
 
@@ -25,18 +52,33 @@ export function listImageType(kind: string): string {
   return 'image/jpeg';
 }
 
+export async function hasListPhoto(listId: string, kind: string | null | undefined): Promise<boolean> {
+  if (!kind) return false;
+  return (await existingPhotoPath(listId, kind)) !== null;
+}
+
 export async function saveListPhoto(listId: string, bytes: Buffer, kind: ListImageKind): Promise<void> {
-  await mkdir(photoDir, { recursive: true });
+  const dir = photoDir();
+  await mkdir(dir, { recursive: true });
   await deleteListPhoto(listId);
-  await writeFile(join(photoDir, `${listId}.${kind}`), bytes);
+  await writeFile(join(dir, photoName(listId, kind)), bytes);
 }
 
 export async function readListPhoto(listId: string, kind: string): Promise<Buffer> {
-  return readFile(join(photoDir, `${listId}.${kind}`));
+  const path = await existingPhotoPath(listId, kind);
+  if (!path) throw new Error('List photo missing');
+  const bytes = await readFile(path);
+  const primary = join(photoDir(), photoName(listId, kind));
+  if (path !== primary) {
+    await mkdir(photoDir(), { recursive: true });
+    await writeFile(primary, bytes);
+  }
+  return bytes;
 }
 
 export async function deleteListPhoto(listId: string): Promise<void> {
+  const dirs = [photoDir(), ...legacyPhotoDirs()];
   await Promise.all(
-    ['jpg', 'png', 'webp'].map((kind) => rm(join(photoDir, `${listId}.${kind}`), { force: true })),
+    dirs.flatMap((dir) => kinds.map((kind) => rm(join(dir, photoName(listId, kind)), { force: true }))),
   );
 }
